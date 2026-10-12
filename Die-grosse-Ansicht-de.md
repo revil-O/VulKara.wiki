@@ -1,0 +1,16 @@
+# Die große Ansicht
+
+![Große Ansicht](images/screenshots/de/viewer.jpg)
+
+Ein Klick auf ein Ergebnis öffnet es in einem **eigenen Fenster**. Du kannst mehrere große Ansichten neben der App
+offen halten. Ist die App im Vollbildmodus, öffnet sich die große Ansicht als Fenster darüber im selben Space (statt in
+einem eigenen Vollbild-Space ohne Titelleiste), so verdeckt sie die App nie unerreichbar.
+
+- **←/→** (oder die Pfeile an den Seiten) gehen zum vorigen oder nächsten Bild derselben Seite.
+- Das **×** in der rechten oberen Ecke oder **Esc** schließt das Fenster; es hat eine eigene Schließen-Taste, weil ein
+  Fenster über einer Vollbild-App keine Titelleiste hat.
+- Die Seitenleiste zeigt Prompt, Modell, Größe, Schritte, Seed und Stil.
+- **Speichern unter**, **Im Finder anzeigen**.
+- **Diese Einstellungen verwenden**: Prompt, Einstellungen und Seed zurück ins Formular.
+- **Bild zu Bild**, **Inpainting**, **Bild zu Video**, **Vergrößern** schicken das Bild an diese Seite des
+  Hauptfensters.

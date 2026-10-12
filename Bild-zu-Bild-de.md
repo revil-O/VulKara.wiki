@@ -1,0 +1,28 @@
+# Bild zu Bild
+
+![Bild zu Bild](images/screenshots/de/image.jpg)
+
+Macht aus einem vorhandenen Bild ein neues: eine andere Jahreszeit, ein anderer Stil, eine Skizze, die zum Gemälde
+wird.
+
+- **Bild auswählen**: Klicke auf das Feld oder zieh eine Bilddatei darauf (PNG, JPEG, WebP oder BMP). Der Klick öffnet
+  die Bildauswahl: deine Ergebnisse aus dem Verlauf, die neuesten zuerst, mit einer Suche (Prompt, Modell, Seite) und
+  einem Filter *Favoriten*; ein Klick übernimmt ein Bild. **Vom Datenträger …** öffnet stattdessen den Dateidialog.
+- **In das Bild zoomen** (hier und bei Inpainting, Verbessern, Vergrößern und Restaurieren, auch beim Malen einer
+  Maske oder beim Auswählen von Objekten): ⌘-Scrollen oder Zusammenziehen/Aufziehen zoomt zum Zeiger hin, bis 800 %;
+  Scrollen verschiebt dann das Bild, ebenso Ziehen mit gedrückter Leertaste oder die mittlere Maustaste. Die kleinen
+  Bedienelemente unten rechts (sie erscheinen, wenn der Zeiger über dem Bild steht) zoomen heraus, hinein und passen
+  das Bild wieder ein. Malen und Klicken funktionieren auch im Zoom.
+- **Veränderung** (0,05–1): wie weit sich das Ergebnis vom Bild entfernt. Bei 0,3 ändern sich Farben und Details; bei
+  0,6 ändert sich das Motiv, während der Bildaufbau bleibt; über 0,8 bleibt wenig vom Bild übrig. FLUX.2- und
+  Qwen-Image-2.1-Modelle nutzen diesen Regler nicht; sie nehmen das Bild als Referenz.
+- Das Ergebnis hat die Proportionen des Bildes. Für eine andere Größe aktiviere **Eigene Größe statt der Proportionen
+  des Bildes**.
+- Alle anderen Einstellungen funktionieren wie bei [Text zu Bild](Text-zu-Bild-de#3-text-zu-bild).
+
+<table>
+<tr>
+<td><img src="images/lighthouse.jpg" alt="vorher"><br><sub>Text zu Bild</sub></td>
+<td><img src="images/lighthouse_snow.jpg" alt="nachher"><br><sub>Bild zu Bild, Veränderung 0,6: <i>the same lighthouse in a snow storm</i></sub></td>
+</tr>
+</table>

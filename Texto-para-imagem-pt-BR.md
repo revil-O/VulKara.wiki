@@ -1,0 +1,86 @@
+# Texto para imagem
+
+![Texto para imagem](images/screenshots/pt-BR/text.jpg)
+
+Descreva a imagem no campo de prompt e pressione **Gerar** (ou ⌘↩). Os resultados aparecem abaixo do prompt como
+miniaturas. Uma tarefa em andamento mostra o progresso na sua miniatura, e uma tarefa em espera mostra sua posição na
+fila. Clique numa miniatura para abri-la na [visualização grande](A-visualizacao-grande-pt-BR#18-a-visualização-grande).
+
+- O **×** no canto de uma miniatura a tira da lista (a imagem continua no histórico); numa tarefa em andamento, ele a
+  cancela. Tarefas canceladas e com falha são removidas da mesma forma.
+- Uma miniatura de tarefa mostra o essencial. O ponteiro sobre o seu **ⓘ** abre todos os detalhes: o prompt completo,
+  tamanho, passos e seed, uma nota sobre como foi feita e o erro completo de uma tarefa que falhou.
+- Um **ⓘ** numa imagem abre a nota dela da mesma forma, por exemplo quando foi feita com Diffusers em vez de MLX.
+- **Selo de IA da UE** (ao lado de Gerar): coloca, de forma visível, o ícone da Comissão Europeia para conteúdo de IA no
+  canto inferior direito de cada imagem. *AI GENERATED* para imagens feitas a partir de um prompt (Texto, Ilusão),
+  *AI MODIFIED* quando uma imagem sua é alterada (Imagem, Inpainting), ou o *AI* redondo. **Tom automático** usa o
+  ícone preto num canto claro e o branco num canto escuro; *Escuro* e *Claro* o fixam. Tamanhos pequeno, médio e
+  grande; **Discreto** é o ícone com 50 % de transparência. Uma prévia mostra o ícone escolhido. Ele é colocado depois
+  que o filtro de conteúdo aprova a imagem; de qualquer forma, toda imagem leva a nota no próprio arquivo. Não vale
+  para vídeos.
+- Uma imagem com selo guarda uma cópia sem o selo (na pasta oculta `.unlabelled` ao lado dela). Quando usada como
+  entrada de Imagem, Inpainting, Melhorar, Ampliar ou Restaurar, é essa cópia que é usada, então a nova imagem recebe
+  um só selo, sem o antigo aparecendo por baixo. Mover um item do histórico com seus arquivos para a Lixeira move a
+  cópia também.
+
+  ![O botão do selo](images/screenshots/pt-BR/ai_label.jpg)
+
+  ![Os detalhes de uma tarefa, abertos pelo ponteiro sobre o seu ⓘ](images/screenshots/pt-BR/job_details.jpg)
+
+| Ajuste | Faixa | O que faz |
+| --- | --- | --- |
+| **Modelo** | modelos de imagem instalados | O modelo define a maior parte do visual. Veja [Trocar de modelo](#trocar-de-modelo) para saber o que muda com ele. |
+| **Estilo** | 20 estilos em 4 grupos | Envolve o prompt num modelo de estilo, veja [Estilos](Estilos-pt-BR#4-estilos). |
+| **Tamanho** | 1:1, 4:3, 3:2, 16:9, 3:4, 2:3, 9:16 | Cada miniatura mostra suas proporções. O tamanho é escolhido para corresponder ao número de pixels para o qual o modelo foi treinado. Largura e altura também podem ser escolhidas diretamente. |
+| **Passos** | 1–80 | Mais passos dão mais detalhes, até certo ponto. 20–30 serve para a maioria dos modelos; modelos turbo precisam de 4–8, e mais passos só demoram mais. |
+| **Guidance** | 0–20, em passos de 0,1 | O quanto a imagem segue o prompt. A régua acima do controle deslizante marca 0, 5, 10, 15 e 20. SDXL funciona melhor com 5–7, SD 1.5 com 7–9, FLUX com 3–4. |
+| **Controle** | Nenhum, Pose, Profundidade, Bordas, Line art, Rabisco, Tile | Guia a composição com uma imagem de controle, veja abaixo. Só aparece quando o modelo tem suporte. |
+| **Sampler** | depende da família | O método que remove o ruído passo a passo. *Padrão* é o do próprio modelo. A segunda lista define o agendamento de ruído (Karras, Exponential, Beta); ela fica desativada enquanto o sampler é *Padrão*. |
+| **Seed** | número ou vazio | A mesma seed com os mesmos ajustes dá a mesma imagem. Vazio significa aleatório; o botão do dado volta para aleatório. |
+| **Imagens** | 1–20 | Quantas imagens são feitas, cada uma com sua própria seed. |
+| **LoRAs** | até 3 | Complementos que ensinam ao modelo um estilo, uma pessoa ou um objeto, cada um com seu próprio peso (−2 a 2). Só são oferecidas LoRAs da família do modelo. |
+| **Fora da imagem** | texto | O prompt negativo: o que não deve aparecer. Só aparece quando o modelo tem suporte. |
+
+### Trocar de modelo
+
+O primeiro modelo de uma página traz seus próprios passos, guidance e tamanho. Depois disso, escolher outro modelo
+mantém os ajustes, para que os modelos possam ser comparados com os mesmos valores:
+
+- **Passos, guidance, seed e tamanho** ficam como estão. Quando diferem do que o novo modelo sugere, um **!** laranja
+  aparece acima dos controles deslizantes ao lado de **Padrões do modelo**: o ponteiro sobre ele mostra a sugestão
+  (*Este modelo sugere 4 passos e guidance 0, 1024×1024*), e o botão a aplica.
+- **Valores para os quais o modelo não foi feito** recebem um **!** laranja ao lado de *Passos* ou *Guidance*, com um
+  botão que aplica o valor próprio do modelo: passos acima do dobro do que um modelo destilado espera (*Feito para 4
+  passos: mais passos demoram mais sem dar uma imagem melhor.*), guidance num modelo que não tem guidance (FLUX.1
+  [schnell], um FLUX.2 [klein] destilado) e guidance acima de 1 num modelo feito sem ela (SDXL Turbo, Z-Image-Turbo,
+  Chroma1-Flash), em que cada passo roda duas vezes. Na Tela, o **!** aparece ao lado de *Passos*.
+- Só muda um **tamanho** que o novo modelo não consegue calcular, para o mais próximo que ele consegue nas mesmas
+  proporções (SD 1.5 vai até 768 px). De volta a um modelo que consegue, o tamanho escolhido antes retorna, a menos que
+  você o tenha mudado nesse meio-tempo.
+- **Sampler**: o sampler escolhido continua escolhido. Um modelo que não o tem roda com o seu padrão; um **!** laranja
+  ao lado de *Sampler* avisa isso quando o ponteiro está sobre ele. Voltar ao modelo anterior o traz de volta.
+- O que o novo modelo não aceita é retirado: LoRAs de outra família e um tipo de controle que ele não tem. O prompt
+  negativo próprio de um modelo só é preenchido quando o campo está vazio.
+- Um modelo que o app reconheceu, mas ainda não consegue executar, avisa isso na página antes que qualquer coisa seja
+  enviada.
+
+### Imagens de controle (ControlNet)
+
+**Controle** mantém a composição de uma imagem de controle:
+
+![Uma pose desenhada no Editor de pose (esquerda) e a imagem SDXL feita com ela (direita)](images/controlnet_example.jpg)
+
+
+| Tipo | Imagem de controle | SD 1.5 | SDXL | SD 3.5 M | SD 3.5 L | FLUX.1 |
+| --- | --- | :-: | :-: | :-: | :-: | :-: |
+| Pose | um esqueleto do [Editor de pose](Editor-de-pose-pt-BR#11-editor-de-pose) ou uma foto cuja pose é detectada | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | | | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> |
+| Profundidade | um mapa de profundidade ou uma foto cuja profundidade é estimada | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> |
+| Bordas (Canny) | bordas brancas sobre preto ou uma foto cujas bordas são traçadas | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> |
+| Line art | um desenho de linhas ou uma foto transformada em um | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | | | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> |
+| Rabisco | um esboço rápido ou uma foto reduzida a um | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | | | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> |
+| Tile | uma imagem cujo conteúdo é mantido enquanto os detalhes são repintados | | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | | <img src="images/icons/check.svg" width="14" height="14" alt="sim"> | |
+
+- Deixe **É uma foto: prepará-la antes** ativado quando a imagem de controle for uma foto normal. Desative quando a
+  imagem de controle já for um esqueleto, um mapa de profundidade ou uma imagem de bordas.
+- **Peso** (0–2) define o quanto o resultado segue rigorosamente a imagem de controle.
+- O modelo de controle é baixado na primeira vez que é usado.

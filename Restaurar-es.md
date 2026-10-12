@@ -1,0 +1,68 @@
+# Restaurar
+
+![Restaurar](images/screenshots/es/restore.jpg)
+
+![Una foto hecha con IA envejecida y restaurada por VulKara: polvo y arañazos eliminados, detalles reparados, la cara restaurada](images/restore_example.jpg)
+
+Restaura fotos antiguas: dominantes de color, colores desvaídos, imágenes y caras suaves o borrosas, arañazos, pliegues,
+manchas, agujeros, y blanco y negro. Elige la foto (o suéltala sobre el campo) y pulsa **Restaurar** o ⌘↩. Una foto en
+blanco y negro o virada se reconoce y se le activa *Colorear una foto en blanco y negro*.
+
+Una foto con perfil de color (Display P3, Adobe RGB o HDR como *Rec. 2020 PQ*, que escriben algunas apps de ampliación
+y los iPhone) se convierte primero a sRGB; leída sin su perfil saldría plana y gris. Esto vale para todas las páginas que
+admiten una imagen.
+
+**Pasos** (cualquier combinación):
+
+| Paso | Cómo |
+| --- | --- |
+| **Corregir dominante de color y contraste** | Sin modelo: balance de blancos (una dominante roja o amarilla se neutraliza; una foto en blanco y negro virada pasa a gris neutro), niveles y contraste local solo sobre la luminosidad. Los tonos claros se comprimen en lugar de recortarse, así que un vestido blanco conserva sus pliegues. **Intensidad** 20–100 % (por defecto 80 %). |
+| **Reparar daños (IA)** | Un modelo FLUX.2 edita la foto (Modelos → Recomendados: FLUX.2 [klein]). **Pasos del modelo** 2–12. Sin pintura, repinta toda la foto: la ropa suave, las hojas y los fondos reciben detalle real, pero las caras pueden convertirse en las de otras personas; por eso, cuando *Restaurar caras (IA)* está activado, las caras se toman de la foto antes de la reparación. |
+| **Quitar polvo y arañazos** | Sin ningún modelo tuyo: las motas pequeñas y los arañazos finos que destacan sobre un entorno uniforme se detectan y se rellenan con lo que los rodea (LaMa). Las hojas y la tela no se tocan, ni tampoco los ojos y la boca. **Sensibilidad** 0–100 % (por defecto 50 %); una mayor detecta motas más tenues y, de vez en cuando, también algún detalle pequeño de la foto (la vista previa lo muestra). |
+| **Reconstruir detalles suaves (IA)** | Real-ESRGAN (el modelo auxiliar de Ampliar, 64 MB) reconstruye los bordes y las texturas de toda la foto: la reduce en la medida en que está borrosa (**Suavidad de la foto** × 1,25–3, por defecto × 2) y la vuelve a ampliar cuatro veces. **Intensidad** 20–100 %. Afina lo que la foto aún muestra; la textura que se ha perdido por completo (tela, hojas) solo la inventa *Reparar daños (IA)*. |
+| **Restaurar caras (IA)** | CodeFormer (0,4 GB, se descarga una vez) restaura caras borrosas, tomadas de la foto antes de los pasos con IA. **Fiel a la foto** 50–100 % (por defecto 90 %): los valores más bajos inventan más detalle. **Intensidad** 20–100 % (por defecto 60 %). Las caras de menos de unos 14 píxeles no se tocan. La licencia de CodeFormer solo permite el uso no comercial. |
+| **Colorear una foto en blanco y negro** | DDColor (0,9 GB, se descarga una vez) añade color a la luminosidad de la foto, así que ninguna forma ni detalle puede cambiar. **Intensidad del color** 50–150 %. |
+| **Menos grano, detalles más nítidos** | Sin modelo: se reduce el ruido de la luminosidad y se enfocan sus bordes; el color solo se suaviza un poco. **Intensidad** 10–100 %. |
+
+**Las caras** que CodeFormer va a restaurar se muestran sobre la foto como marcos redondeados y numerados. Arrastra un
+marco sobre la cara cuando la detección no acierte, u omite una cara con su **×**; **Buscar de nuevo** vuelve a poner los
+marcos. Las caras las encuentra YuNet (un pequeño detector de caras que se descarga una vez).
+
+**Tamaño del resultado**: *Como la foto* o *El doble de tamaño*.
+
+**Vista previa** restaura solo una parte de la foto, rápidamente: lo que hayas ampliado (⌘ + desplazamiento) o, si no,
+la cara más grande (o el centro), como máximo 768 píxeles. No se guarda en el historial. Encima del campo de nota, el
+**control de comparación** muestra la vista previa o el resultado más reciente de la foto sobre el original: a la
+izquierda de la línea, el cambio; a la derecha, el original. Arrastra la línea (o muévela con ← → cuando tenga el foco);
+⌘ + desplazamiento amplía ambos.
+
+**En un Mac con 16 GB** la reparación con IA también funciona: pinta a aproximadamente un megapíxel con las proporciones
+de la foto y su resultado se devuelve al tamaño de la foto, así que un escaneo grande no necesita más memoria que una
+imagen normal de FLUX.2 [klein] (una foto de 768 × 1024 con 12 GB reservados: 5 minutos en un M2).
+
+**Pinta los daños**: con el pincel (como en Inpainting) pinta sobre arañazos, pliegues, manchas y agujeros. Ahí repara la
+IA; en el resto, la foto se queda como está. Antes de que la IA vea la foto, los lugares pintados se rellenan con su
+entorno mediante LaMa (un pequeño modelo de relleno, Apache 2.0, se descarga una vez; sin él se usa un relleno más
+sencillo), así que el modelo solo tiene que refinarlos. Sin pintura, la IA puede tocar toda la foto, dentro del cambio
+permitido.
+
+**Límites de seguridad** para el paso con IA:
+
+- **Conservar el original fuera de los daños pintados**: el resultado se compone del original y de los lugares
+  reparados.
+- **Rechazar resultados con caras cambiadas**: las caras del resultado se comparan con las de la foto.
+- **Cambio permitido** (1–30 %, por defecto 6 %): cuánto puede cambiar la estructura de la foto.
+- **Reglas para la IA**: reglas fijas que se envían siempre (solo quitar daños; conservar la composición, cada persona,
+  cara, expresión, pose y peinado, la ropa, los objetos y los textos; no añadir, quitar ni inventar nada), y tus
+  **reglas propias**, p. ej. *Conservar el número de la casa*. Las reglas propias se conservan para todas las restauraciones.
+
+Una reparación que incumple un límite de seguridad se rechaza indicando el motivo.
+
+Las **plantillas** fijan los pasos, los límites de seguridad y la nota para los tipos habituales de fotos antiguas:
+*Blanco y negro, dañada*, *De blanco y negro a color*, *Dominante de color (roja o amarilla)*, *Foto en color desvaída*,
+*Solo colorear* y *Daños graves (pliegues, agujeros)*. Debajo del campo de nota, **Guardar como plantilla** guarda los
+pasos, los límites de seguridad y la nota actuales con un nombre propio; las plantillas propias aparecen después de las
+incluidas y se eliminan con su **×**.
+
+La **nota** es un campo de texto de tres líneas (se puede agrandar desde su esquina inferior derecha) para lo que muestra
+la foto, p. ej. *una foto de boda de los años 50*; ayuda a la IA.

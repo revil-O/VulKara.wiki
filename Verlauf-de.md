@@ -1,0 +1,35 @@
+# Verlauf
+
+![Verlauf](images/screenshots/de/history.jpg)
+
+Jeder fertige Auftrag, der neueste zuerst, mit allen seinen Einstellungen.
+
+- **Suchen** findet Wörter in Prompts, Modellnamen und Bezeichnungen.
+- **Auswählen**: Ein Klick wählt einen Eintrag aus, ⌘-Klick fügt einen hinzu oder nimmt ihn heraus, ⇧-Klick wählt einen
+  Bereich, ⌘A wählt alle und Esc hebt die Auswahl auf.
+- **Öffnen**: Doppelklick, ↩ oder die Leertaste öffnet die große Ansicht.
+- **⌫** legt die ausgewählten Einträge nach einer Rückfrage **in den Papierkorb**, samt ihren Dateien.
+
+Das Feld eines einzelnen Eintrags zeigt das Bild mit **Speichern unter** und **Im Finder anzeigen**, den Prompt und
+alle Einstellungen. Es hat drei Tasten:
+
+- **Diese Einstellungen verwenden** übernimmt Prompt, Modell, Stil, Größe, Seed, LoRAs und alle anderen Einstellungen
+  wieder in die Seite, von der der Auftrag kam. Das Modell wird auch dann wiedergefunden, wenn sein Ordner verschoben
+  wurde.
+- **Eintrag entfernen** nimmt den Eintrag aus dem Verlauf; die Dateien bleiben.
+- **In den Papierkorb legen** entfernt den Eintrag und legt seine Dateien in den Papierkorb von macOS.
+
+Der Verlauf liegt in einem eigenen Ordner, der sich in den Einstellungen ändern lässt.
+
+### Favoriten
+
+![Favoriten](images/screenshots/de/favorites.jpg)
+
+Jedes Bild hat in seiner linken oberen Ecke ein kleines **Herz**, in den Ergebnissen der Seiten und im Verlauf. Es
+erscheint, wenn der Zeiger über dem Bild ist; ein Klick markiert das Bild als Favorit, und das Herz bleibt, gefüllt.
+Ein weiterer Klick nimmt die Markierung wieder weg. Hat ein Auftrag mehrere Bilder erstellt, wird jedes einzeln
+markiert; im Feld des Verlaufs hat jedes Bild seine eigene Taste **Favorit**.
+
+Die Seite **Favoriten**, ein eigener Eintrag in der *Bibliothek* der Navigationsleiste, zeigt nur die markierten Bilder, die neuesten zuerst, und funktioniert wie der Verlauf:
+Suche, Auswahl, große Ansicht und Feld sind dieselben. Ein Bild, dessen Herz entfernt wird, verschwindet von der Seite.
+Die Markierungen werden mit dem Verlauf gespeichert, ein entfernter Eintrag nimmt seine Favoriten also mit.

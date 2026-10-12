@@ -1,0 +1,34 @@
+# History
+
+![History](images/screenshots/history.jpg)
+
+Every finished job, newest first, with all its settings.
+
+- **Search** finds words in prompts, model names and labels.
+- **Select**: click selects one entry, ⌘-click adds or removes one, ⇧-click selects a range, ⌘A selects all and
+  Esc clears the selection.
+- **Open**: double-click, ↩ or Space opens the large view.
+- **⌫** moves the selected entries **to the Trash**, files included, after a confirmation.
+
+The panel of a single entry shows the picture with **Save as** and **Show in Finder**, the prompt and all settings.
+It has three buttons:
+
+- **Use these settings** puts prompt, model, style, size, seed, LoRAs and all other settings back into the page the
+  job came from. The model is found again even when its folder has moved.
+- **Remove entry** takes the entry out of the history; the files stay.
+- **Move to Trash** removes the entry and moves its files to the macOS Trash.
+
+The history is kept in its own folder, which can be changed in Settings.
+
+### Favorites
+
+![Favorites](images/screenshots/favorites.jpg)
+
+Every picture has a small **heart** in its upper left corner, in the results of the pages and in the history. It
+shows when the pointer is over the picture; a click marks the picture as a favourite and the heart stays, filled.
+Another click takes the mark away. When a job made several pictures, each one is marked on its own; in the panel of
+the history every picture has its own **Favourite** button.
+
+The **Favorites** page, an entry of its own in the *Library* of the navigation rail, shows only the marked pictures, newest first, and works like the history:
+search, selection, the large view and the panel are the same. A picture whose heart is cleared leaves the page.
+The marks are kept with the history, so a removed entry takes its favourites with it.

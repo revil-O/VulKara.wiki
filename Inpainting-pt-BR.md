@@ -1,0 +1,14 @@
+# Inpainting
+
+![Inpainting](images/screenshots/pt-BR/inpaint.jpg)
+
+Repinta uma parte de uma imagem e mantém o resto.
+
+1. Escolha a imagem.
+2. **Pintar** sobre a parte que deve mudar. **Apagar** retira a pintura. **Tamanho** define o pincel (1–30 % do lado
+   menor da imagem). O botão de seta desfaz o último traço, e a lixeira remove toda a pintura.
+3. Descreva o que deve aparecer na parte pintada, ou deixe o prompt vazio para apenas remover algo.
+4. **Alteração** (padrão 100 %): valores menores mantêm mais do que já existe.
+
+Os modelos que fazem inpainting são SD 1.x, SD 2.x, SDXL, SD 3.5, FLUX.1, Chroma, Qwen-Image e Z-Image. Modelos especiais de inpainting como o *SD 1.5
+Inpainting* dão as bordas mais limpas.

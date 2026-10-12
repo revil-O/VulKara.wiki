@@ -1,0 +1,1 @@
+VulKara · free · [source](https://github.com/revil-O/VulKara) · [releases](https://github.com/revil-O/VulKara/releases) · [changelog](https://github.com/revil-O/VulKara/blob/main/CHANGELOG.md) · [Buy Me a Coffee](https://buymeacoffee.com/revil.0) · pictures made with VulKara carry the EU icon *AI GENERATED*

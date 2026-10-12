@@ -1,0 +1,27 @@
+# Imagem para imagem
+
+![Imagem para imagem](images/screenshots/pt-BR/image.jpg)
+
+Transforma uma imagem existente numa nova: outra estação do ano, outro estilo, um esboço transformado em pintura.
+
+- **Escolher uma imagem**: clique no campo ou solte um arquivo de imagem nele (PNG, JPEG, WebP ou BMP). O clique abre o
+  seletor de imagens: seus resultados do histórico, os mais novos primeiro, com uma busca (prompt, modelo, página) e um
+  filtro *Favoritos*; um clique escolhe uma imagem. **Do disco …** abre a caixa de diálogo de arquivos em vez disso.
+- **Ampliar a visualização da imagem** (aqui e em Inpainting, Melhorar, Ampliar e Restaurar, também ao pintar uma
+  máscara ou selecionar objetos): ⌘ + rolagem ou pinça aproxima em direção ao ponteiro, até 800 %; a rolagem então move
+  a imagem, assim como arrastar com Espaço pressionado ou o botão do meio do mouse. Os pequenos controles no canto
+  inferior direito (aparecem quando o ponteiro está sobre a imagem) afastam, aproximam e ajustam de novo. Pintar e
+  clicar continuam funcionando com a imagem aproximada.
+- **Alteração** (0,05–1): o quanto o resultado se afasta da imagem. Com 0,3 as cores e os detalhes mudam; com 0,6 o
+  motivo muda enquanto a composição se mantém; acima de 0,8 resta pouco da imagem. Os modelos FLUX.2 e Qwen-Image 2.1
+  não usam este controle deslizante; eles usam a imagem como referência.
+- O resultado tem as proporções da imagem. Para um tamanho diferente, marque **Tamanho próprio em vez das proporções da
+  imagem**.
+- Todos os outros ajustes funcionam como em [Texto para imagem](Texto-para-imagem-pt-BR#3-texto-para-imagem).
+
+<table>
+<tr>
+<td><img src="images/lighthouse.jpg" alt="antes"><br><sub>Texto para imagem</sub></td>
+<td><img src="images/lighthouse_snow.jpg" alt="depois"><br><sub>Imagem para imagem, alteração 0,6: <i>the same lighthouse in a snow storm</i></sub></td>
+</tr>
+</table>

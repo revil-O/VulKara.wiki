@@ -1,0 +1,172 @@
+# Models
+
+**Recommended** starts with the Mac it runs on (for example *MacBook Pro (13-inch, M2, 2022) · 24 GB*); a model that
+fits only streamed from the SSD shows *SSD streaming* with a **!**.
+
+The Models page has three tabs: **Installed**, **Recommended** and **Add**. Downloads and imports run one after the
+other and are shown at the top of the page with their progress.
+
+### Installed
+
+![Installed models](images/screenshots/models.jpg)
+
+#### Helper models
+
+![Helper models](images/screenshots/models_helpers.jpg)
+
+**Helpers** (or *All*, below the models and LoRAs) shows the small models the app's tools use, in a tint of their own,
+each with a picture of what it does: the **content filter** (nudity and age estimate), **Restore** (LaMa fills
+damage, DDColor colours), **pose and depth detection** (DWPose, Depth Anything), the **ControlNets** of every model
+family, **Real-ESRGAN** for Upscale and the **photo tools** of Enhance. The count says how many of them are on this Mac.
+
+- Each is downloaded when it is first needed anyway; **Download** fetches it ahead (useful before going offline).
+- **Move to Trash** frees its space; it comes back the next time it is needed. The content filter is *Required*: it
+  checks every result and can not be removed.
+- Every helper is fetched at a fixed, checked version (commit and SHA-256), never a newer one unseen; one that was
+  downloaded before is checked once.
+
+**Installed** lists everything on this Mac, grouped by kind: **Image models**, **Video models** and **LoRAs**, each
+group with its own tint and its count. *All / Models / LoRAs* and the search narrow the list. A model card shows its
+architecture and the memory it needs, a LoRA card the family (and sub-base) it is for and its trigger words, and a
+*ComfyUI* or *Video* tag where it applies. The buttons on a card:
+
+- **LoRAs** (models only): LoRAs for this model on Civitai or Hugging Face, see [LoRAs for a model](#loras-for-a-model).
+- the arrow opens its source page on Hugging Face or Civitai;
+- the pencil gives it a name of its own in the app, see [Names in the app](#names-in-the-app);
+- **Show in Finder** shows its folder, and **Move to Trash** removes it (it can be put back from the Trash). A model
+  that was added as a folder in place is only unlinked; its files stay where they are.
+
+### Models copied from another Mac
+
+An import decides for the Mac it runs on: the memory plan, whether an FP8 file is stored as 8 bit GGUF, the
+compressed copies kept for later. A model folder copied from another Mac (for example imported on a Mac with 24 GB
+and copied to one with 16 GB) was not imported here, so it does not run here: its card says *Imported on another
+Mac* with a **!** that tells which Mac (by its memory), and a job, a bake or a training with it is refused with the
+same advice. Two buttons on its card:
+
+- **Import again** moves the copy to the Trash and imports the model again on this Mac from where it came from, under
+  the same name: the file on this Mac (when it is still at the same place), the Hugging Face repository or the Civitai
+  page. It is checked first; a model that can not be imported here (too large for this Mac) is left as it is.
+- **Remove** moves it to the Trash.
+
+Without its original file (a file that is not on this Mac, a baked model) there is only **Remove**: remove it and
+import the model from its file under **Add**. Each import notes the Mac it was made on in `model.json`
+(`imported_on`: an id made from the Mac, not its serial number or UUID, and its memory); older imports are told by
+the memory their plan was made for.
+
+### Model families
+
+| Family | Runtime | Notes | Model / pictures commercially |
+| --- | --- | --- | --- |
+| Stable Diffusion 1.5, 2.x | Diffusers | also inpainting checkpoints | yes / yes (Open RAIL, use restrictions) |
+| SDXL, incl. Turbo, Pony, Illustrious, NoobAI | Diffusers | LoRAs of Pony, Illustrious and NoobAI are told apart from plain SDXL ones | yes / yes (Open RAIL++) |
+| Stable Diffusion 3.5 Medium / Large | Diffusers | | with conditions (below USD 1 million revenue) |
+| FLUX.1 [schnell] / [dev] | Diffusers or MLX | also GGUF files | schnell yes / yes; dev no / yes |
+| Chroma (Chroma1-HD, -Base, -Flash, fine-tunes) | Diffusers | true guidance with a negative prompt (two passes per step, so slower than FLUX.1; Chroma1-Flash needs 12 steps and no guidance – about 7 minutes per picture at 1024 px on an M2 with 24 GB instead of about 52); computed in float16 on M1/M2, about 40 % faster than bfloat16; safetensors and GGUF; single files take FLUX.1's T5 and VAE | yes / yes (Apache 2.0) |
+| FLUX.2 [klein] 4B / 9B, FLUX.2 [dev] | Diffusers; [klein] also MLX | image to image takes the picture as a reference; LoRAs kept apart by size | 4B yes / yes; 9B and [dev] no / yes |
+| Qwen-Image (and its 2512 update) | Diffusers | GGUF files or the repository; true guidance | yes / yes (Apache 2.0) |
+| Qwen-Image 2.1 | Diffusers (diffusers 0.41, Settings → Runtimes → Update) | GGUF files or the repository; generates and edits | no / no (Qwen Research License) |
+| Z-Image (Z-Image-Turbo, Z-Image Base, fine-tunes) | Diffusers; the repository also MLX (text to image) | Turbo: 9 steps without guidance; Base: about 30 steps with guidance 3–5 and a negative prompt (the name or Civitai's base model tells which; guidance up to 1 is off); safetensors (also FP8) and GGUF, single files get the Qwen3 text encoder and VAE from the Turbo or Base repository; image to image and inpainting with Diffusers. Tested on an M2 with 24 GB: Turbo about 5½ minutes per picture at 1024 px with MLX (8 bit), 6½ with Diffusers; Base about 33 minutes at 30 steps with guidance (MLX); LoRAs in kohya and ComfyUI names in both runtimes | yes / yes (Apache 2.0) |
+| Krea 2 | MLX | | with conditions (below USD 1 million revenue, content filter required) |
+| Ideogram 4 | MLX | refuses nudity by itself | no / no |
+| Anima | ComfyUI | | no / yes |
+| Wan 2.2 5B / 14B (video) | ComfyUI | Image to video | yes / yes (Apache 2.0) |
+
+The Licenses page has the full terms. *Preferred runtime* in Settings decides between Diffusers and MLX where both can
+run a model.
+
+### Names in the app
+
+The pencil on a card (and in the LoRA panel) gives a model or LoRA a name of its own, for example
+*Juggernaut XL – photos* for `JuggernautXL_v7_f8_SDXL`. Only the app uses this name, in the model lists, the job bar,
+the history and the large view. The folder and its files keep their names, so jobs, the history and *Use these
+settings* still find the model. The card shows the folder's name below the new one, and the search finds both
+names. Leave the field empty and save to bring back the folder's name. The name is kept as `display_name` in the
+model's `model.json` (`lora.json` for LoRAs), so it is not lost when the app is installed again.
+
+### LoRAs for a model
+
+![LoRAs for a model](images/screenshots/lora_finder.jpg)
+
+**LoRAs** on a model's card lists LoRAs made for that model on Civitai or Hugging Face, the most downloaded first.
+**Find LoRAs** above the cards does the same without picking a model first. The list follows the model's base: a
+Pony or Illustrious checkpoint gets Pony or Illustrious LoRAs (taken from what Civitai says about the checkpoint, or
+from its name), a FLUX.1 [dev] model gets FLUX.1 [dev] LoRAs, a FLUX.2 [klein] 9B model gets [klein] 9B LoRAs. The menu
+next to the source switch picks another base, and the search field (Return) narrows the list.
+
+Each card shows a preview, the makers, the base, downloads, likes, trigger words, the size and a line on the licence.
+**Install** puts the LoRA into the downloads at the top of the page; it then appears under LoRAs and on the LoRA page.
+For a Hugging Face repository with several files, the menu on the card picks the file. Some LoRAs need an access token
+or a licence accepted on their page; the card says so. The arrow opens the LoRA's page in the browser.
+
+While nudity is not allowed (Settings → Content), LoRAs and pictures for adults are left out: those Civitai marks as
+adult or tags or names so, and Hugging Face repositories tagged *not-for-all-audiences*. With nudity allowed, previews
+marked as adult are blurred until clicked. The lists are read from the public pages of both sites without a token and
+kept for ten minutes; a search sends nothing but the base and the search words.
+
+### Recommended
+
+![Recommended models](images/screenshots/models_recommended.jpg)
+
+**Recommended** lists tested models, with the memory they need compared to this Mac's memory and their download
+size. A model that needs more memory than the Mac has is marked so:
+
+| Group | Models |
+| --- | --- |
+| **Base models** | Stable Diffusion 1.5 (+ Inpainting), SD 2.1, SDXL 1.0, SDXL Turbo, SD 3.5 Medium / Large, FLUX.1 schnell (4/8 bit), FLUX.1 dev (16/4 bit), Chroma1-HD, Chroma1-Flash (fast), Z-Image-Turbo, FLUX.2 [klein] 4B / 9B, Wan 2.2 TI2V 5B / I2V 14B (video) |
+| **Community models** | GonzaLomo Chroma, DreamShaper 8, Realistic Vision 5.1, epiCPhotoGasm, Counterfeit, DreamShaper XL Turbo, Juggernaut XL v7, epiCRealism XL, JANKU Illustrious XL, Anima Turbo … |
+| **Explicit models** | only listed when nudity is allowed in Settings |
+
+Some models need an access token (Settings → Access tokens) or a licence accepted on their Hugging Face page. The
+row says so and links to the page. Accepting the licence is up to you; the app never does it for you.
+
+### Add
+
+![Add a model](images/screenshots/models_add.jpg)
+
+**Add** imports a model or LoRA that is not on the list:
+
+| Source | Input |
+| --- | --- |
+| **Hugging Face** | repository, e.g. `stabilityai/sdxl-turbo`, optionally one file in it (`.safetensors`, `.gguf`) |
+| **Civitai** | the model's page URL (with `modelVersionId` for a specific version); `.safetensors` and `.gguf` files |
+| **File** | a `.safetensors`, `.gguf` or `.ckpt` file on the Mac |
+| **Folder** | a model folder in diffusers layout, or a model folder of this app. It is used in place and not copied. |
+
+**Check** shows, before anything is downloaded, what the model is (model or LoRA, architecture), the download size, how
+much memory it needs, whether it will be compressed, whether its licence has to be accepted first, and the trigger
+words of a LoRA. A Hugging Face repository without a complete model (no diffusers layout, only single files such as
+GGUF quantizations) answers with the list of its model files and their sizes; a click on a file checks that one.
+**Download** (Hugging Face, Civitai) or **Import** (file, folder) then starts it; the name field and the compression
+menu next to it are optional.
+
+What happens on import:
+
+- **Names**: without a name of your own, a file import is named after the file, which often tells the variant
+  (`flux1-schnell-Q4_K_S`). A file with a generic name (`model.safetensors`, `pytorch_lora_weights.safetensors`,
+  `adapter_model.safetensors` …) is named after its Hugging Face repository instead.
+- **Files already there**: text encoders, VAEs and other parts that another installed model already has (the same
+  file, the same size) are linked or copied from there instead of being downloaded again. A single-file Chroma
+  checkpoint, for example, takes FLUX.1's T5 text encoder and VAE.
+- **Memory planning**: the importer works out how much memory the model needs at most (*GB RAM* on its card) and
+  compares it with this Mac's memory minus the reserve (Settings → *Memory kept free*). When it does not fit,
+  **Compression** stores large parts in 8 or 4 bit; when even that is not enough and the model allows it, the model is
+  marked for SSD streaming (see below). A model that still does not fit is marked *Needs more memory than this Mac
+  has*, and **Import anyway** imports it all the same.
+- **SSD streaming**: a 16 bit model that does not fit into memory can run anyway: its denoiser is written once, block
+  by block, into the *SSD streaming cache* (about twice the model's size, in the model's folder or in the folder set in
+  Settings), and while a picture is made each block is loaded right before it runs. It is slow, as every step reads the
+  whole denoiser from the SSD, but it runs where nothing else fits. A fast internal SSD is much quicker than an external
+  disk. When the text encoder alone leaves no room (Qwen-Image 2.1 on a 16 GB Mac), it is compressed to 4 bit once and
+  cached; the first picture takes several minutes longer for that. GGUF files (and FP8 files, which become GGUF on
+  import) stream too: the first time, the file is unpacked into the streaming cache, which takes a few minutes and
+  as much disk space as the 16 bit model.
+- **MLX hands over to Diffusers**: the MLX runtime can not stream. When it has too little memory for a FLUX.1,
+  FLUX.2 [klein] or Z-Image model (e.g. FLUX.1 [dev] on a 16 GB Mac), the job goes on with Diffusers, which streams it
+  from the SSD; later jobs on that model go there directly. The job tile says so while it runs, its pictures carry an
+  **ⓘ** that shows it when the pointer is on it, and the large view and the history show it as *Note*. Krea 2, which only MLX runs, frees its text encoder
+  after reading the prompt on a small Mac: it fits 16 GB, and a new prompt loads the model again. That takes about
+  12 seconds, as the 4 bit model is saved once next to it (`mlx_q4` in the model's folder, about 9 GB) on the first
+  start, when the disk has room.
+
+  ![Note in the history: made with Diffusers instead of MLX](images/screenshots/history_note.jpg)

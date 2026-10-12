@@ -1,0 +1,60 @@
+# Ampliar
+
+![Ampliar](images/screenshots/es/upscale.jpg)
+
+Amplía una imagen 2× o 4× y añade detalle, con Real-ESRGAN x4plus (64 MB, BSD-3, se descarga la primera vez que se
+usa) a través del runtime ComfyUI.
+
+- **Ampliar**: botones predefinidos ×1,5, ×2, ×2,2, ×2,5, ×3, ×3,5 y ×4, y un control deslizante en pasos de 0,1
+  para cualquier valor intermedio. El modelo siempre trabaja a 4×; un factor menor reduce su resultado después (más
+  limpio que ampliar de forma normal).
+- Una imagen de más de 2048 px en el lado más largo se reduce primero a 2048; el resultado sigue siendo el factor
+  elegido por tu imagen, hasta cuatro veces la reducida (la nota del resultado lo indica).
+- La vista grande de cualquier imagen tiene un botón **Ampliar** que envía la imagen aquí.
+
+### Mejorar: herramientas de fotos
+
+![Mejorar](images/screenshots/es/enhance.jpg)
+
+**Mejorar** (en Editar) trabaja sobre una foto con modelos pequeños en este Mac: sin prompt, sin modelo de
+difusión, y cada resultado pasa por la cola, el filtro de contenido y el historial como cualquier otro. La lista de la
+derecha muestra cada herramienta con unas pocas palabras y dónde se ejecuta: **GPU** (los pesos originales de PyTorch
+a través de spandrel) o **CPU** (un modelo ONNX), en una etiqueta violeta o turquesa. Su insignia (i) tiene el resto:
+el modelo, lo que hace en detalle, los límites de tamaño y el tamaño de descarga, y, bajo una línea, la licencia, su
+nota y el origen.
+
+| Herramienta | Qué hace | Se ejecuta en | Tamaño · licencia |
+| --- | --- | --- | --- |
+| **Enfocar (NAFNet)** | elimina el desenfoque de fotos movidas o ligeramente desenfocadas | CPU | 92 MB · MIT |
+| **Reducir ruido (SCUNet)** | elimina el ruido de fotos reales (ISO alto, poca luz) | GPU | 72 MB · Apache-2.0 |
+| **Ampliar ×4 (SwinIR)** | amplía fotos reales cuatro veces y recrea el detalle fino; una imagen de más de 2048 px en el lado más largo se reduce primero a 2048 (la nota del resultado lo indica), así que los resultados llegan como máximo a 8192 px | GPU | 67 MB · Apache-2.0 |
+| **Limpiar JPEG (FBCNN)** | elimina los bloques y halos de una compresión JPEG fuerte; detecta la calidad por sí misma | GPU | 288 MB · Apache-2.0 |
+| **Quitar fondo (BiRefNet)** | el sujeto principal sobre un fondo transparente, o su máscara | CPU | 115 MB · MIT |
+| **Seleccionar objetos (SAM 2.1)** | haz clic en lo que quieres seleccionar (⌥-clic en lo que no forma parte de ello) | CPU | 155 MB · Apache-2.0 |
+
+- **Descargar** obtiene una herramienta una sola vez de su editor en una versión fija y comprobada (un commit de
+  Hugging Face o un archivo de una release de GitHub con su suma de verificación); las seis son de uso libre, también
+  comercial. El icono de la papelera traslada una herramienta instalada a la Papelera. Las herramientas de GPU
+  necesitan el runtime Diffusers con spandrel: un runtime más antiguo ofrece la actualización en Ajustes → Runtimes.
+- **Intensidad** mezcla el resultado de Enfocar, Reducir ruido o Ampliar con el original (100 % = solo el resultado de
+  la herramienta).
+- **Calidad JPEG** (Limpiar JPEG): *Auto* deja que la herramienta estime cuánto se comprimió la imagen. Los botones
+  10–90 y un control deslizante la ajustan a mano: una calidad más baja limpia con más fuerza (bloques, halos, pero
+  también detalle fino), una más alta, con más suavidad.
+- **Carácter** (Reducir ruido): *Natural* mantiene la foto fiel; *Nítido* usa los pesos GAN de SCUNet, más nítido, con
+  textura fina inventada donde había ruido. Nítido se descarga una vez (72 MB) la primera vez que se usa.
+- **Ampliar** (herramientas que amplían, como Ampliar ×4): los mismos botones predefinidos y el mismo control
+  deslizante que en la página Ampliar; el resultado tiene ese múltiplo del tamaño de tu imagen.
+- **Quitar fondo**: *Transparente* da un PNG con fondo transparente; *Máscara*, la máscara en blanco y negro.
+- **Seleccionar objetos**: cada clic afina la selección, que se muestra sobre la imagen (todo lo demás atenuado).
+  **Recortar** y **Guardar máscara** crean una imagen de ella; **Pintar en Inpainting** abre la página Inpainting con
+  la imagen y la selección ya pintada como máscara, lista para volver a pintarse.
+- **Importar un archivo de modelo**: otros modelos de fotos, si su licencia lo permite. Los pesos de PyTorch (.pth,
+  .safetensors) se ejecutan en la GPU cuando spandrel conoce la arquitectura (ESRGAN, SwinIR, HAT, DAT, NAFNet, SCUNet,
+  FBCNN, SPAN, OmniSR y otras; imagen en color de entrada y de salida, ampliando 1, 2, 3, 4 u 8 veces); los archivos
+  .pth se leen sin ejecutar el código que pudieran contener. Los modelos ONNX se ejecutan en la CPU y se comprueban
+  primero: una imagen de entrada (1 × 3 × alto × ancho), una imagen de salida (del mismo tamaño o 2, 3, 4 u 8 veces
+  mayor) o una máscara, valores 0–1 o 0–255; se rechazan los modelos con operadores propios. Las imágenes grandes se
+  procesan por partes.
+- Tiempos aproximados en un M2 para una foto de 768 × 768: Limpiar JPEG 2 s, Reducir ruido 4 s, Quitar fondo 8 s,
+  Enfocar 15 s, Ampliar ×4 35 s; un clic al seleccionar, unas centésimas de segundo.

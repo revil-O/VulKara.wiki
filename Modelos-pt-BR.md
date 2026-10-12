@@ -1,0 +1,182 @@
+# Modelos
+
+**Recomendados** começa pelo Mac em que roda (por exemplo *MacBook Pro (13-inch, M2, 2022) · 24 GB*); um modelo que
+só cabe com streaming do SSD mostra *streaming do SSD* com um **!**.
+
+A página Modelos tem três abas: **Instalados**, **Recomendados** e **Adicionar**. Downloads e importações rodam um
+após o outro e aparecem no topo da página com o progresso.
+
+### Instalados
+
+![Modelos instalados](images/screenshots/pt-BR/models.jpg)
+
+#### Modelos auxiliares
+
+![Modelos auxiliares](images/screenshots/pt-BR/models_helpers.jpg)
+
+**Auxiliares** (ou *Todos*, abaixo dos modelos e LoRAs) mostra os modelos pequenos que as ferramentas do app usam, numa
+cor própria, cada um com uma imagem do que faz: o **filtro de conteúdo** (nudez e estimativa de idade), **Restaurar**
+(o LaMa preenche danos, o DDColor colore), **detecção de pose e profundidade** (DWPose, Depth Anything), os
+**ControlNets** de cada família de modelos, o **Real-ESRGAN** para Ampliar e as **ferramentas de foto** de Melhorar. A
+contagem diz quantos deles estão neste Mac.
+
+- Cada um é baixado de qualquer forma quando for necessário pela primeira vez; **Baixar** o busca antes (útil antes de
+  ficar offline).
+- **Mover para a Lixeira** libera o espaço dele; ele volta na próxima vez que for necessário. O filtro de conteúdo é
+  *Obrigatório*: ele verifica cada resultado e não pode ser removido.
+- Cada auxiliar é baixado numa versão fixa e verificada (commit e SHA-256), nunca numa mais nova sem verificação; um
+  que já tinha sido baixado antes é verificado uma vez.
+
+**Instalados** lista tudo o que está neste Mac, agrupado por tipo: **Modelos de imagem**, **Modelos de vídeo** e
+**LoRAs**, cada grupo com sua cor e sua contagem. *Todos / Modelos / LoRAs* e a busca restringem a lista. O cartão de
+um modelo mostra a arquitetura e a memória de que ele precisa; o de uma LoRA, a família (e a sub-base) a que ela se
+destina e as palavras-gatilho; e uma tag *ComfyUI* ou *Vídeo* quando se aplica. Os botões de um cartão:
+
+- **LoRAs** (só modelos): LoRAs para este modelo no Civitai ou no Hugging Face, veja [LoRAs para um modelo](#loras-para-um-modelo).
+- a seta abre a página de origem no Hugging Face ou no Civitai;
+- o lápis dá a ele um nome próprio no app, veja [Nomes no app](#nomes-no-app);
+- **Mostrar no Finder** mostra a pasta dele, e **Mover para a Lixeira** o remove (ele pode ser recuperado da Lixeira).
+  Um modelo adicionado como pasta no local só é desvinculado; os arquivos ficam onde estão.
+
+### Modelos copiados de outro Mac
+
+Uma importação decide pelo Mac em que roda: o plano de memória, se um arquivo FP8 é armazenado como GGUF de 8 bits, as
+cópias comprimidas guardadas para depois. Uma pasta de modelo copiada de outro Mac (por exemplo, importada num Mac com
+24 GB e copiada para um com 16 GB) não foi importada aqui, então não roda aqui: o cartão dela diz *Importado em outro
+Mac* com um **!** que informa qual Mac (pela memória), e uma tarefa, uma incorporação ou um treinamento com ele é
+recusado com o mesmo conselho. Dois botões no cartão:
+
+- **Importar de novo** move a cópia para a Lixeira e importa o modelo de novo neste Mac a partir de onde veio, com o
+  mesmo nome: o arquivo neste Mac (se ainda estiver no mesmo lugar), o repositório do Hugging Face ou a página do
+  Civitai. Ele é verificado primeiro; um modelo que não pode ser importado aqui (grande demais para este Mac) fica como
+  está.
+- **Remover** o move para a Lixeira.
+
+Sem o arquivo original (um arquivo que não está neste Mac, um modelo incorporado), só existe **Remover**: remova-o e
+importe o modelo a partir do arquivo em **Adicionar**. Cada importação registra em `model.json` o Mac em que foi feita
+(`imported_on`: um ID derivado do Mac, não o número de série nem o UUID, e a memória dele); importações mais antigas
+são identificadas pela memória para a qual o plano foi feito.
+
+### Famílias de modelos
+
+| Família | Runtime | Observações | Modelo / imagens para uso comercial |
+| --- | --- | --- | --- |
+| Stable Diffusion 1.5, 2.x | Diffusers | também checkpoints de inpainting | sim / sim (Open RAIL, restrições de uso) |
+| SDXL, incl. Turbo, Pony, Illustrious, NoobAI | Diffusers | LoRAs de Pony, Illustrious e NoobAI são diferenciadas das de SDXL comum | sim / sim (Open RAIL++) |
+| Stable Diffusion 3.5 Medium / Large | Diffusers | | com condições (receita abaixo de USD 1 milhão) |
+| FLUX.1 [schnell] / [dev] | Diffusers ou MLX | também arquivos GGUF | schnell sim / sim; dev não / sim |
+| Chroma (Chroma1-HD, -Base, -Flash, fine-tunes) | Diffusers | guidance real com prompt negativo (duas passagens por passo, por isso mais lento que o FLUX.1; o Chroma1-Flash precisa de 12 passos e nenhuma guidance – cerca de 7 minutos por imagem a 1024 px num M2 com 24 GB, em vez de cerca de 52); calculado em float16 no M1/M2, cerca de 40 % mais rápido que bfloat16; safetensors e GGUF; arquivos únicos usam o T5 e o VAE do FLUX.1 | sim / sim (Apache 2.0) |
+| FLUX.2 [klein] 4B / 9B, FLUX.2 [dev] | Diffusers; [klein] também MLX | imagem para imagem usa a imagem como referência; LoRAs separadas por tamanho | 4B sim / sim; 9B e [dev] não / sim |
+| Qwen-Image (e a atualização 2512) | Diffusers | arquivos GGUF ou o repositório; guidance real | sim / sim (Apache 2.0) |
+| Qwen-Image 2.1 | Diffusers (diffusers 0.41, Ajustes → Runtimes → Atualizar) | arquivos GGUF ou o repositório; gera e edita | não / não (Qwen Research License) |
+| Z-Image (Z-Image-Turbo, Z-Image Base, fine-tunes) | Diffusers; o repositório também MLX (texto para imagem) | Turbo: 9 passos sem guidance; Base: cerca de 30 passos com guidance 3–5 e prompt negativo (o nome ou o modelo base do Civitai indica qual; guidance até 1 fica desativada); safetensors (também FP8) e GGUF, arquivos únicos recebem o codificador de texto Qwen3 e o VAE do repositório Turbo ou Base; imagem para imagem e inpainting com Diffusers. Testado num M2 com 24 GB: Turbo cerca de 5½ minutos por imagem a 1024 px com MLX (8 bits), 6½ com Diffusers; Base cerca de 33 minutos com 30 passos e guidance (MLX); LoRAs com nomes do kohya e do ComfyUI nos dois runtimes | sim / sim (Apache 2.0) |
+| Krea 2 | MLX | | com condições (receita abaixo de USD 1 milhão, filtro de conteúdo obrigatório) |
+| Ideogram 4 | MLX | recusa nudez por conta própria | não / não |
+| Anima | ComfyUI | | não / sim |
+| Wan 2.2 5B / 14B (vídeo) | ComfyUI | Imagem para vídeo | sim / sim (Apache 2.0) |
+
+A página Licenças tem os termos completos. *Runtime preferido* em Ajustes decide entre Diffusers e MLX quando os dois
+podem executar um modelo.
+
+### Nomes no app
+
+O lápis num cartão (e no painel da LoRA) dá a um modelo ou LoRA um nome próprio, por exemplo
+*Juggernaut XL – fotos* para `JuggernautXL_v7_f8_SDXL`. Só o app usa esse nome: nas listas de modelos, na barra de
+tarefas, no histórico e na visualização grande. A pasta e os arquivos mantêm os nomes, então tarefas, o histórico e
+*Usar estes ajustes* continuam encontrando o modelo. O cartão mostra o nome da pasta abaixo do novo, e a busca encontra
+os dois nomes. Deixe o campo vazio e salve para voltar ao nome da pasta. O nome é guardado como `display_name` no
+`model.json` do modelo (`lora.json` para LoRAs), então não se perde quando o app é instalado de novo.
+
+### LoRAs para um modelo
+
+![LoRAs para um modelo](images/screenshots/pt-BR/lora_finder.jpg)
+
+**LoRAs** no cartão de um modelo lista LoRAs feitas para esse modelo no Civitai ou no Hugging Face, as mais baixadas
+primeiro. **Encontrar LoRAs** acima dos cartões faz o mesmo sem escolher um modelo antes. A lista segue a base do
+modelo: um checkpoint Pony ou Illustrious recebe LoRAs de Pony ou Illustrious (com base no que o Civitai diz sobre o
+checkpoint, ou no nome dele), um modelo FLUX.1 [dev] recebe LoRAs de FLUX.1 [dev], um modelo FLUX.2 [klein] 9B recebe
+LoRAs de [klein] 9B. O menu ao lado da escolha de origem seleciona outra base, e o campo de busca (Return) restringe a
+lista.
+
+Cada cartão mostra uma prévia, os criadores, a base, downloads, curtidas, palavras-gatilho, o tamanho e uma linha sobre
+a licença. **Instalar** coloca a LoRA nos downloads no topo da página; depois ela aparece em LoRAs e na página LoRA.
+Para um repositório do Hugging Face com vários arquivos, o menu no cartão escolhe o arquivo. Algumas LoRAs precisam de
+um token de acesso ou de uma licença aceita na página delas; o cartão informa isso. A seta abre a página da LoRA no
+navegador.
+
+Enquanto a nudez não é permitida (Ajustes → Conteúdo), LoRAs e imagens para adultos ficam de fora: as que o Civitai
+marca como adultas ou que têm tags ou nomes assim, e repositórios do Hugging Face com a tag *not-for-all-audiences*.
+Com a nudez permitida, prévias marcadas como adultas ficam desfocadas até receberem um clique. As listas são lidas das
+páginas públicas dos dois sites sem token e guardadas por dez minutos; uma busca não envia nada além da base e das
+palavras buscadas.
+
+### Recomendados
+
+![Modelos recomendados](images/screenshots/pt-BR/models_recommended.jpg)
+
+**Recomendados** lista modelos testados, com a memória de que precisam comparada à memória deste Mac e o tamanho do
+download. Um modelo que precisa de mais memória do que o Mac tem é marcado assim:
+
+| Grupo | Modelos |
+| --- | --- |
+| **Modelos base** | Stable Diffusion 1.5 (+ Inpainting), SD 2.1, SDXL 1.0, SDXL Turbo, SD 3.5 Medium / Large, FLUX.1 schnell (4/8 bits), FLUX.1 dev (16/4 bits), Chroma1-HD, Chroma1-Flash (rápido), Z-Image-Turbo, FLUX.2 [klein] 4B / 9B, Wan 2.2 TI2V 5B / I2V 14B (vídeo) |
+| **Modelos da comunidade** | GonzaLomo Chroma, DreamShaper 8, Realistic Vision 5.1, epiCPhotoGasm, Counterfeit, DreamShaper XL Turbo, Juggernaut XL v7, epiCRealism XL, JANKU Illustrious XL, Anima Turbo … |
+| **Modelos explícitos** | só listados quando a nudez é permitida em Ajustes |
+
+Alguns modelos precisam de um token de acesso (Ajustes → Tokens de acesso) ou de uma licença aceita na página deles no
+Hugging Face. A linha informa isso e tem um link para a página. Aceitar a licença cabe a você; o app nunca faz isso por
+você.
+
+### Adicionar
+
+![Adicionar um modelo](images/screenshots/pt-BR/models_add.jpg)
+
+**Adicionar** importa um modelo ou LoRA que não está na lista:
+
+| Origem | Entrada |
+| --- | --- |
+| **Hugging Face** | repositório, por ex. `stabilityai/sdxl-turbo`, opcionalmente um arquivo dele (`.safetensors`, `.gguf`) |
+| **Civitai** | a URL da página do modelo (com `modelVersionId` para uma versão específica); arquivos `.safetensors` e `.gguf` |
+| **Arquivo** | um arquivo `.safetensors`, `.gguf` ou `.ckpt` no Mac |
+| **Pasta** | uma pasta de modelo no formato diffusers ou uma pasta de modelo deste app. Ela é usada no local e não é copiada. |
+
+**Verificar** mostra, antes de qualquer download, o que é o modelo (modelo ou LoRA, arquitetura), o tamanho do
+download, quanta memória ele precisa, se será comprimido, se a licença precisa ser aceita antes, e as palavras-gatilho
+de uma LoRA. Um repositório do Hugging Face sem um modelo completo (sem formato diffusers, só arquivos únicos, como
+quantizações GGUF) responde com a lista dos arquivos de modelo e seus tamanhos; um clique num arquivo verifica esse
+arquivo. **Baixar** (Hugging Face, Civitai) ou **Importar** (arquivo, pasta) então o inicia; o campo de nome e o menu de
+compressão ao lado são opcionais.
+
+O que acontece na importação:
+
+- **Nomes**: sem um nome escolhido por você, a importação de um arquivo recebe o nome do arquivo, que muitas vezes
+  indica a variante (`flux1-schnell-Q4_K_S`). Um arquivo com nome genérico (`model.safetensors`,
+  `pytorch_lora_weights.safetensors`, `adapter_model.safetensors` …) recebe em vez disso o nome do repositório do
+  Hugging Face.
+- **Arquivos já existentes**: codificadores de texto, VAEs e outras partes que outro modelo instalado já tem (o mesmo
+  arquivo, o mesmo tamanho) são vinculados ou copiados de lá em vez de serem baixados de novo. Um checkpoint Chroma de
+  arquivo único, por exemplo, usa o codificador de texto T5 e o VAE do FLUX.1.
+- **Planejamento de memória**: o importador calcula de quanta memória o modelo precisa no máximo (*GB de RAM* no
+  cartão) e compara com a memória deste Mac menos a reserva (Ajustes → *Memória mantida livre para outros apps*).
+  Quando não cabe, a **Compressão** armazena partes grandes em 8 ou 4 bits; quando nem isso basta e o modelo permite, ele
+  é marcado para streaming do SSD (veja abaixo). Um modelo que ainda assim não cabe é marcado com *Precisa de mais
+  memória do que este Mac tem*, e **Importar mesmo assim** o importa de qualquer forma.
+- **Streaming do SSD**: um modelo de 16 bits que não cabe na memória pode rodar mesmo assim: o denoiser dele é gravado
+  uma vez, bloco por bloco, no *Cache do streaming do SSD* (cerca do dobro do tamanho do modelo, na pasta do modelo ou
+  na pasta definida em Ajustes), e enquanto uma imagem é gerada cada bloco é carregado logo antes de rodar. É lento,
+  pois cada passo lê o denoiser inteiro do SSD, mas roda onde nada mais cabe. Um SSD interno rápido é bem mais rápido
+  que um disco externo. Quando o codificador de texto sozinho não deixa espaço (Qwen-Image 2.1 num Mac com 16 GB), ele
+  é comprimido para 4 bits uma vez e guardado em cache; a primeira imagem leva vários minutos a mais por isso. Arquivos
+  GGUF (e arquivos FP8, que viram GGUF na importação) também fazem streaming: na primeira vez, o arquivo é
+  descompactado no cache de streaming, o que leva alguns minutos e ocupa tanto espaço em disco quanto o modelo de 16
+  bits.
+- **O MLX passa para o Diffusers**: o runtime MLX não faz streaming. Quando ele tem memória de menos para um modelo
+  FLUX.1, FLUX.2 [klein] ou Z-Image (por ex. FLUX.1 [dev] num Mac com 16 GB), a tarefa continua com o Diffusers, que
+  faz o streaming do SSD; as tarefas seguintes com esse modelo vão direto para lá. O bloco da tarefa informa isso
+  enquanto ela roda, as imagens dela levam um **ⓘ** que mostra isso quando o ponteiro está sobre ele, e a visualização
+  grande e o histórico mostram isso como *Nota*. O Krea 2, que só o MLX executa, libera o codificador de texto
+  depois de ler o prompt num Mac pequeno: ele cabe em 16 GB, e um prompt novo carrega o modelo de novo. Isso leva cerca
+  de 12 segundos, pois o modelo de 4 bits é salvo uma vez ao lado dele (`mlx_q4` na pasta do modelo, cerca de 9 GB) na
+  primeira inicialização, quando o disco tem espaço.
+
+  ![Nota no histórico: gerada com o Diffusers em vez do MLX](images/screenshots/pt-BR/history_note.jpg)

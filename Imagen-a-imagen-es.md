@@ -1,0 +1,28 @@
+# Imagen a imagen
+
+![Imagen a imagen](images/screenshots/es/image.jpg)
+
+Convierte una imagen existente en una nueva: otra estación, otro estilo, un boceto convertido en pintura.
+
+- **Elige una imagen**: haz clic en el campo o suelta en él un archivo de imagen (PNG, JPEG, WebP o BMP). El clic abre
+  el selector de imágenes: tus resultados del historial, los más recientes primero, con búsqueda (prompt, modelo,
+  página) y un filtro *Favoritos*; un clic toma una imagen. **Desde el disco …** abre en su lugar el diálogo de
+  archivos.
+- **Hacer zoom en la imagen** (aquí y en Inpainting, Mejorar, Ampliar y Restaurar, también al pintar una máscara o
+  seleccionar objetos): ⌘-desplazamiento o pellizcar acerca hacia el puntero, hasta el 800 %; después, el
+  desplazamiento mueve la imagen, igual que arrastrar con Espacio o el botón central del ratón. Los pequeños controles
+  de la esquina inferior derecha (aparecen cuando el puntero está sobre la imagen) alejan, acercan y la vuelven a
+  ajustar. Pintar y hacer clic siguen funcionando con el zoom.
+- **Cambio** (0,05–1): cuánto se aleja el resultado de la imagen. Con 0,3 cambian los colores y los detalles; con 0,6
+  cambia el motivo y se mantiene la composición; por encima de 0,8 queda poco de la imagen. Los modelos FLUX.2 y
+  Qwen-Image 2.1 no usan este control deslizante; toman la imagen como referencia.
+- El resultado tiene las proporciones de la imagen. Para otro tamaño, marca **Tamaño propio en lugar de las
+  proporciones de la imagen**.
+- Todos los demás ajustes funcionan como en [Texto a imagen](Texto-a-imagen-es#3-texto-a-imagen).
+
+<table>
+<tr>
+<td><img src="images/lighthouse.jpg" alt="antes"><br><sub>Texto a imagen</sub></td>
+<td><img src="images/lighthouse_snow.jpg" alt="después"><br><sub>Imagen a imagen, cambio 0,6: <i>the same lighthouse in a snow storm</i></sub></td>
+</tr>
+</table>

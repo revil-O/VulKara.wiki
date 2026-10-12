@@ -1,0 +1,34 @@
+# Histórico
+
+![Histórico](images/screenshots/pt-BR/history.jpg)
+
+Todas as tarefas concluídas, as mais recentes primeiro, com todos os ajustes.
+
+- **Buscar** encontra palavras em prompts, nomes de modelos e rótulos.
+- **Selecionar**: um clique seleciona um item, ⌘ + clique adiciona ou remove um, ⇧ + clique seleciona um intervalo, ⌘A
+  seleciona tudo e Esc limpa a seleção.
+- **Abrir**: clique duplo, ↩ ou Espaço abre a visualização grande.
+- **⌫** move os itens selecionados **para a Lixeira**, junto com os arquivos, depois de uma confirmação.
+
+O painel de um item mostra a imagem com **Salvar como** e **Mostrar no Finder**, o prompt e todos os ajustes.
+Ele tem três botões:
+
+- **Usar estes ajustes** devolve prompt, modelo, estilo, tamanho, seed, LoRAs e todos os outros ajustes à página de
+  onde a tarefa veio. O modelo é encontrado mesmo quando a pasta dele foi movida.
+- **Remover item** tira o item do histórico; os arquivos ficam.
+- **Mover para a Lixeira** remove o item e move os arquivos dele para a Lixeira do macOS.
+
+O histórico fica em uma pasta própria, que pode ser alterada em Ajustes.
+
+### Favoritos
+
+![Favoritos](images/screenshots/pt-BR/favorites.jpg)
+
+Toda imagem tem um pequeno **coração** no canto superior esquerdo, nos resultados das páginas e no histórico. Ele
+aparece quando o ponteiro está sobre a imagem; um clique marca a imagem como favorita e o coração fica, preenchido.
+Outro clique tira a marca. Quando uma tarefa gerou várias imagens, cada uma é marcada separadamente; no painel do
+histórico, cada imagem tem seu próprio botão **Favorito**.
+
+A página **Favoritos**, um item próprio na *Biblioteca* da barra de navegação, mostra só as imagens marcadas, as mais recentes primeiro, e funciona como o histórico:
+busca, seleção, visualização grande e painel são iguais. Uma imagem cujo coração é desmarcado sai da página.
+As marcas ficam guardadas com o histórico, então um item removido leva seus favoritos junto.

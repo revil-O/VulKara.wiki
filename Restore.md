@@ -1,0 +1,65 @@
+# Restore
+
+![Restore](images/screenshots/restore.jpg)
+
+![An AI-made photo made old, and restored by VulKara: dust and scratches removed, details repaired, the face restored](images/restore_example.jpg)
+
+Restores old photos: colour casts, faded colours, soft and blurred pictures and faces, scratches, creases, spots, holes,
+and black and white. Choose the photo (or drop it onto the field) and press **Restore** or ⌘↩. A black-and-white or
+toned photo is recognised and gets *Colour a black-and-white photo* switched on.
+
+A photo with a colour profile (Display P3, Adobe RGB, or HDR such as *Rec. 2020 PQ*, which some upscaling apps and
+iPhones write) is converted to sRGB first; read without its profile it would come out flat and grey. This applies to
+every page that takes a picture.
+
+**Steps** (any combination):
+
+| Step | How |
+| --- | --- |
+| **Correct colour cast and contrast** | Without a model: white balance (a red or yellow cast is neutralised; a toned black-and-white photo becomes neutral grey), levels, and local contrast on the brightness only. Light tones are compressed instead of clipped, so a white dress keeps its folds. **Strength** 20–100 % (default 80 %). |
+| **Repair damage (AI)** | A FLUX.2 model edits the photo (Models → Recommended: FLUX.2 [klein]). **Steps of the model** 2–12. Without paint it repaints the whole photo: soft clothing, leaves and backgrounds get real detail, but faces may become other people's; the faces are therefore taken from the photo before the repair when *Restore faces* is on. |
+| **Remove dust and scratches** | Without a model of yours: small specks and thin scratches that stand out from calm surroundings are found and filled from what is around them (LaMa). Leaves and fabric are left alone, as are the eyes and the mouth. **Sensitivity** 0–100 % (default 50 %); a higher one finds fainter specks, now and then a small detail of the photo too (the preview shows it). |
+| **Rebuild soft details (AI)** | Real-ESRGAN (the Upscale helper, 64 MB) rebuilds edges and textures of the whole photo: it is made as much smaller as it is soft (**Softness of the photo** × 1.25–3, default × 2) and four times larger again. **Strength** 20–100 %. It sharpens what the photo still shows; texture that is lost entirely (fabric, leaves) only *Repair damage (AI)* makes up. |
+| **Restore faces (AI)** | CodeFormer (0.4 GB, downloaded once) restores blurred faces, taken from the photo before the AI steps. **Faithful to the photo** 50–100 % (default 90 %): lower values make up more detail. **Strength** 20–100 % (default 60 %). Faces smaller than about 14 pixels are left alone. CodeFormer's licence allows non-commercial use only. |
+| **Colour a black-and-white photo** | DDColor (0.9 GB, downloaded once) adds colour to the brightness of the photo, so no shape or detail can change. **Colour strength** 50–150 %. |
+| **Less grain, sharper details** | Without a model: the brightness is denoised and its edges sharpened, the colour only smoothed a little. **Strength** 10–100 %. |
+
+**The faces** CodeFormer will restore are shown as rounded frames over the photo, numbered. Drag a frame onto the face
+where the detection is off, or leave a face out with its **×**; **Find again** puts the frames back. The faces are found
+by YuNet (a small face detector, downloaded once).
+
+**Size of the result**: *As the photo* or *Twice the size*.
+
+**Preview** restores only a part of the photo, quickly: what you have zoomed in on (⌘-scroll), else the largest face (or
+the middle), at most 768 pixels. It is not kept in the history. Above the note field, the **compare slider** shows the
+newest preview or result of the photo over the original: left of the line the change, right of it the original; drag
+the line (or move it with ← → when it is focused), ⌘-scroll zooms both.
+
+**On a Mac with 16 GB** the AI repair works too: it paints at about one megapixel in the photo's proportions and its
+result is brought back to the photo's size, so a large scan needs no more memory than an ordinary FLUX.2 [klein]
+picture (a 768 × 1024 photo with 12 GB kept free: 5 minutes on an M2).
+
+**Paint the damage**: with the brush (as in Inpainting) paint over scratches, creases, spots and holes. There the AI
+repairs; everywhere else the photo stays as it is. Before the AI sees the photo, the painted places are filled from
+their surroundings by LaMa (a small fill model, Apache 2.0, downloaded once; without it a simpler filling is used), so
+the model only has to refine them. Without paint the AI may touch the whole photo, within the allowed change.
+
+**Guard rails** for the AI step:
+
+- **Keep the original outside the painted damage**: the result is put together from the original and the repaired
+  places.
+- **Refuse results whose faces changed**: the faces of the result are compared with those of the photo.
+- **Allowed change** (1–30 %, default 6 %): how much the structure of the photo may change.
+- **Rules for the AI**: fixed rules that are always sent (only remove damage; keep composition, every person, face,
+  expression, pose and hair, clothing, objects and writing; add, remove or invent nothing), and your **own rules**,
+  e.g. *Keep the house number*. Own rules are kept for all restorations.
+
+A repair that breaks a guard rail is refused with the reason.
+
+**Templates** set steps, guard rails and the note for the usual kinds of old photos: *Black and white, damaged*,
+*Black and white to colour*, *Colour cast (red or yellow)*, *Faded colour photo*, *Only colour it* and *Heavy damage
+(creases, holes)*. Under the note field, **Save as template** keeps the current steps, guard rails and note under a
+name of your own; own templates appear after the built-in ones and are deleted with their **×**.
+
+The **note** is a three-line text field (it can be made taller at its lower right corner) for what the photo shows,
+e.g. *a wedding photo from the 1950s*; it helps the AI.

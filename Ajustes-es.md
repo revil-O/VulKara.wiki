@@ -1,0 +1,117 @@
+# Ajustes
+
+![Ajustes](images/screenshots/es/settings.jpg)
+
+### Runtimes
+
+| Runtime | Tamaño | Ejecuta |
+| --- | --- | --- |
+| **Diffusers (Apple GPU)** | ~0,9 GB | SD 1.x/2.x, SDXL, SD 3.5, FLUX.1, Chroma, FLUX.2, Qwen-Image y Qwen-Image 2.1, Z-Image, archivos GGUF y FP8, LoRAs, ControlNet; además el importador, la detección de poses, la restauración de fotos y el filtro de contenido. Qwen-Image 2.1 necesita diffusers 0.41: un runtime instalado antes lo indica y lo obtiene con **Actualizar** |
+| **MLX** | ~1 GB | Modelos FLUX y Z-Image (como repositorio, texto a imagen), normalmente más rápido y ligero; Krea 2 e Ideogram 4 |
+| **ComfyUI** | ~1,5 GB | opcional: Anima, vídeo Wan, ampliación |
+
+Cada runtime es un entorno de Python independiente en la carpeta de los runtimes. **Actualizar** lo vuelve a instalar
+con los paquetes actuales. **Eliminar** borra el runtime; los modelos se quedan donde están.
+
+#### Búsqueda de actualizaciones
+
+Una vez al día (Ajustes → Privacidad, activada por defecto), unos segundos después del inicio y nunca mientras se genera o se instala algo, VulKara pregunta
+a pypi.org y GitHub si hay versiones más recientes de la pieza clave de cada runtime instalado: diffusers para
+Diffusers, mflux para MLX y el propio ComfyUI para ComfyUI. **Comprobar ahora** pregunta en el acto; el último
+resultado se guarda y se muestra al abrir la página.
+
+- *Actualización disponible: diffusers 0.41.0 → 0.42.1*: **Actualizar** instala esa versión. Un pequeño punto en el
+  icono de Ajustes indica que hay una.
+- *Actualizado (…)*: no hay nada que hacer.
+- Una actualización solo llega hasta donde permite el intervalo de versiones de esta versión de VulKara (por ejemplo,
+  diffusers por debajo de 1.0). Una versión más reciente fuera de él se menciona (*Ya se ha publicado …; esta versión de
+  VulKara usa …*) y llega con una actualización de la app.
+- *no se pudo comprobar*: no hay conexión o el servidor no respondió; al runtime no le pasa nada.
+
+No se envía ningún token ni nada sobre tus archivos; solo se leen las listas públicas de versiones.
+
+### Carpetas
+
+| Carpeta | Predeterminada | Nota |
+| --- | --- | --- |
+| Modelos | `~/VulKara/models` | |
+| LoRAs | `~/VulKara/loras` | |
+| Imágenes y vídeos | `~/VulKara/images` | Los resultados nuevos van aquí; los anteriores se quedan donde están. |
+| Historial | carpeta de datos de la app | Una carpeta nueva recibe una copia del historial actual. |
+| Modelos auxiliares | `~/VulKara` | ControlNets, detección de poses y de profundidad, filtro de contenido; se descargan la primera vez que hacen falta. |
+| Runtimes | carpeta de datos de la app | Tras un cambio, los runtimes se vuelven a instalar en la nueva carpeta. |
+| Caché del streaming desde el SSD | en la carpeta de cada modelo | Los bloques de los modelos cargados por partes desde el SSD (aproximadamente el doble del tamaño del modelo). Aquí se crea una carpeta por modelo. En un SSD interno rápido, el streaming es más rápido que en un disco externo. |
+
+Todas las carpetas pueden estar en una unidad externa. **Elegir** abre el diálogo de carpetas de macOS, la única forma
+de establecer una carpeta; **Predeterminada** vuelve a la carpeta estándar.
+
+### Motor
+
+- **Runtime preferido**: para modelos que pueden ejecutar tanto Diffusers como MLX. Las opciones son Automático,
+  Diffusers y MLX.
+- **Compresión de los modelos importados**: Si es necesario, Nunca, 8 bits o 4 bits. Se aplica a las importaciones
+  nuevas.
+- **Memoria reservada para otras apps**: 0 significa automático (20 %, al menos 4 GB).
+- **Cargar modelos grandes por partes desde el SSD**: *Si es necesario* (predeterminado), *Siempre* o *Nunca*. Permite
+  ejecutar modelos que no caben en la memoria, a menor velocidad; consulta [streaming desde el SSD](Modelos-es#añadir). Dónde van los
+  bloques se establece en Carpetas → *Caché del streaming desde el SSD*.
+- **Caché de pasos**: *Desactivada* (predeterminado), *Ligera* o *Fuerte*. Los pasos que apenas cambian la imagen
+  reutilizan el paso anterior en lugar de calcularse por completo; un modelo en streaming ni siquiera lee esos bloques
+  del SSD. FLUX.1 [dev] con 28 pasos: *Ligera* reutiliza unos 5 pasos (aproximadamente 1,2× más rápido, la imagen
+  prácticamente igual), *Fuerte* unos 15 (aproximadamente 2× más rápido, la misma imagen con algo menos de detalle fino).
+  Funciona con los modelos FLUX.1 en el runtime Diffusers; la caché de diffusers no conoce los bloques de FLUX.2,
+  Qwen-Image 2.1 y Z-Image, y SD 1.x, SDXL
+  y Chroma se calculan por completo de todos modos, así que para ellos el ajuste no cambia nada (el registro lo indica). Un resultado hecho con pasos
+  reutilizados lo indica en su nota (cuántos de cuántos).
+
+![Ajustes → Motor](images/screenshots/es/settings_engine.jpg)
+
+Las carpetas y los ajustes del motor cambiados llegan a los motores antes de la siguiente tarea: entonces se reinician,
+así que el siguiente modelo se carga de nuevo.
+
+### Apariencia
+
+**Claro u oscuro**: *Sistema* (el predeterminado) sigue el ajuste de macOS y cambia con él; *Claro* y *Oscuro*
+mantienen la app en ese modo. Las ventanas de la vista grande cambian a la vez. La pantalla de inicio sigue oscura en
+ambos casos. Las capturas de pantalla de esta guía muestran el modo claro.
+
+**Idioma**: *Sistema* (el predeterminado) toma el primero de inglés, alemán, español y portugués (Brasil, Portugal) en la lista de
+idiomas de macOS (Ajustes del Sistema → General → Idioma y región); si no hay ninguno, inglés. También puedes elegir
+uno de ellos. La app cambia al instante, en todas las ventanas, sin reiniciar. Los nombres de modelos, LoRAs y
+samplers, los prompts, los registros, el informe de problema y los mensajes de error de los motores siguen en inglés.
+Los números usan el separador decimal del idioma; con *Sistema*, las fechas siguen la región de macOS.
+
+### Contenido
+
+- **Permitir desnudos en los resultados**: desactivado por defecto. Desactivado, los resultados que muestran desnudos
+  no se muestran, y las LoRAs y las imágenes de vista previa para adultos se omiten de las listas. Con independencia de
+  este interruptor, el contenido sexual con menores se rechaza siempre. Consulta [Normas de contenido](Normas-de-contenido-es#21-normas-de-contenido).
+- **Sonido al terminar una tarea**: activado por defecto.
+
+### Privacidad
+
+![Ajustes → Privacidad](images/screenshots/es/settings_privacy.jpg)
+
+Los prompts, las imágenes y las rutas nunca salen del Mac, y los informes de uso de las bibliotecas (Hugging Face,
+diffusers, transformers) están desactivados.
+
+Las páginas de la app solo ven las imágenes de las propias carpetas de VulKara (imágenes, modelos, LoRAs), las imágenes
+del historial y las que tú mismo le has dado, elegidas en un diálogo o soltadas sobre un campo. Las demás imágenes del
+Mac quedan fuera de su alcance, también para el código que pudiera colarse en una página. Una imagen usada antes sigue
+disponible; una que nunca se eligió muestra el mensaje *no se entregó a la app: elígela de nuevo*.
+
+- **Buscar archivos en Civitai por su suma de verificación**: desactivado por defecto. Activado, los modelos y las
+  LoRAs sin origen conocido (importados desde el disco) se buscan en Civitai por su SHA-256: sus palabras clave, una
+  imagen de vista previa y la licencia en la página Licencias. Solo se envía la suma de verificación, pero le dice a
+  Civitai qué archivos hay en este Mac. Desactivado, indica tú mismo la página de ese archivo en la página Licencias.
+- **Buscar actualizaciones de runtimes una vez al día**: activado por defecto; consulta
+  [Búsqueda de actualizaciones](#búsqueda-de-actualizaciones). Desactivado, **Comprobar ahora** sigue preguntando cuando quieras.
+
+### Tokens de acceso
+
+Tokens para **Hugging Face** (modelos con una licencia que aceptar, como FLUX.1 dev y SD 3.5) y **Civitai**
+(descargas que requieren una cuenta). Se guardan cifrados con el llavero de macOS. Un token guardado no se vuelve a
+mostrar nunca; solo puede sustituirse o eliminarse. Puedes pegar sin problema un enlace de descarga de Civitai copiado
+con `?token=…`: VulKara quita el token antes de usar, mostrar o guardar el enlace.
+
+Todos los ajustes se conservan entre reinicios.

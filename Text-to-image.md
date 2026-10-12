@@ -1,0 +1,82 @@
+# Text to image
+
+![Text to image](images/screenshots/text.jpg)
+
+Describe the picture in the prompt field and press **Generate** (or ⌘↩). Results appear below the prompt as tiles. A
+running job shows its progress on its tile, and a waiting job shows its place in line. Click a tile to open it in the
+[large view](The-large-view#18-the-large-view).
+
+- **×** in the corner of a tile takes it out of the list (the picture stays in the history); on a running job it
+  cancels it. Cancelled and failed jobs are removed the same way.
+- A job tile shows the essentials. The pointer on its **ⓘ** opens all details: the full prompt, size, steps and seed,
+  a note on how it was made, and the whole error of a failed job.
+- An **ⓘ** on a picture opens its note the same way, for example when it was made with Diffusers instead of MLX.
+- **EU AI label** (next to Generate): puts the European Commission's icon for AI content into the lower right corner
+  of each picture, visibly. *AI GENERATED* for pictures made from a prompt (Text, Illusion), *AI MODIFIED* where a
+  picture of yours is changed (Image, Inpaint), or the round *AI*. **Auto tone** takes the black icon on a light corner
+  and the white one on a dark corner; *Dark* and *Light* fix it. Sizes small, medium and large; **Subtle** is the
+  icon at 50 % transparency. A preview shows the chosen icon. It is put in once the content filter passed the picture;
+  every picture carries the note in its file anyway. Not for videos.
+- A labelled picture keeps a copy without the label (in the hidden folder `.unlabelled` next to it). Used as the input
+  of Image, Inpaint, Enhance, Upscale or Restore, that copy is taken, so the new picture gets one label instead of the
+  old one showing through. Moving a history entry with its files to the Trash moves the copy too.
+
+  ![The label switch](images/screenshots/ai_label.jpg)
+
+  ![The details of a job, opened by the pointer on its ⓘ](images/screenshots/job_details.jpg)
+
+| Setting | Range | What it does |
+| --- | --- | --- |
+| **Model** | installed image models | The model decides most of the look. See [Switching the model](#switching-the-model) for what changes with it. |
+| **Style** | 20 styles in 4 groups | Wraps the prompt in a style template, see [Styles](Styles#4-styles). |
+| **Size** | 1:1, 4:3, 3:2, 16:9, 3:4, 2:3, 9:16 | Each tile shows its proportions. The size is chosen to match the number of pixels the model was trained for. Width and height can also be chosen directly. |
+| **Steps** | 1–80 | More steps give more detail, up to a point. 20–30 suits most models; turbo models need 4–8, and more only take longer. |
+| **Guidance** | 0–20, in steps of 0.1 | How closely the picture follows the prompt. The ruler above the slider marks 0, 5, 10, 15 and 20. SDXL works best at 5–7, SD 1.5 at 7–9, FLUX at 3–4. |
+| **Control** | None, Pose, Depth, Edges, Line art, Scribble, Tile | Guides the composition with a control picture, see below. Only shown when the model supports it. |
+| **Sampler** | depends on the family | The method that removes noise step by step. *Default* is the model's own. The second list sets the noise schedule (Karras, Exponential, Beta); it is off while the sampler is *Default*. |
+| **Seed** | number or empty | The same seed with the same settings gives the same picture. Empty means random; the dice button sets it back to random. |
+| **Pictures** | 1–20 | How many pictures are made, each with its own seed. |
+| **LoRAs** | up to 3 | Add-ons that teach the model a style, person or object, each with its own weight (−2 to 2). Only LoRAs of the model's family are offered. |
+| **Not in the picture** | text | The negative prompt: what should not appear. Only shown when the model supports one. |
+
+### Switching the model
+
+The first model of a page brings its own steps, guidance and size. After that, choosing another model keeps the
+settings, so that models can be compared with the same ones:
+
+- **Steps, guidance, seed and size** stay as they are. When they differ from what the new model suggests, an orange
+  **!** appears above the sliders next to **Model defaults**: the pointer on it shows the suggestion (*This model
+  suggests 4 steps and guidance 0, 1024×1024*), and the button sets it.
+- **Values the model is not made for** get an orange **!** next to *Steps* or *Guidance*, with a button that sets
+  the model's own value: steps more than twice what a distilled model is made for (*Made for 4 steps: more take
+  longer without a better picture.*), guidance on a model that has none (FLUX.1 [schnell], a distilled FLUX.2
+  [klein]), and guidance above 1 on a model made without it (SDXL Turbo, Z-Image-Turbo, Chroma1-Flash), where every
+  step runs twice. On the Canvas the **!** shows next to *Steps*.
+- Only a **size** the new model can not compute changes, to the nearest one it can in the same proportions (SD 1.5 goes
+  up to 768 px). Back on a model that can, the size chosen before returns, unless you changed it in between.
+- **Sampler**: the chosen sampler stays chosen. A model that does not have it runs with its default; an orange **!**
+  next to *Sampler* says so when the pointer is on it. Switching back brings it back.
+- What the new model can not take goes: LoRAs of another family and a control type it does not have. A model's own
+  negative prompt is filled in only when the field is empty.
+- A model the app recognised but can not run yet says so on the page before anything is sent.
+
+### Control pictures (ControlNet)
+
+**Control** keeps the composition of a control picture:
+
+![A pose drawn in the Pose editor (left) and the SDXL picture made with it (right)](images/controlnet_example.jpg)
+
+
+| Kind | Control picture | SD 1.5 | SDXL | SD 3.5 M | SD 3.5 L | FLUX.1 |
+| --- | --- | :-: | :-: | :-: | :-: | :-: |
+| Pose | a skeleton from the [Pose editor](Pose-editor#11-pose-editor), or a photo whose pose is detected | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | | | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> |
+| Depth | a depth map, or a photo whose depth is estimated | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> |
+| Edges (Canny) | white edges on black, or a photo whose edges are traced | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> |
+| Line art | a line drawing, or a photo turned into one | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | | | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> |
+| Scribble | a rough sketch, or a photo reduced to one | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | | | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> |
+| Tile | a picture whose content is kept while details are repainted | | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | | <img src="images/icons/check.svg" width="14" height="14" alt="yes"> | |
+
+- Leave **It is a photo: prepare it first** on when the control picture is a normal photo. Switch it off when the
+  control picture is already a skeleton, depth map or edge picture.
+- **Weight** (0–2) sets how strictly the result follows the control picture.
+- The control model is downloaded the first time it is used.

@@ -1,0 +1,89 @@
+# Text zu Bild
+
+![Text zu Bild](images/screenshots/de/text.jpg)
+
+Beschreibe das Bild im Prompt-Feld und drücke **Erstellen** (oder ⌘↩). Die Ergebnisse erscheinen unter dem Prompt als
+Kacheln. Ein laufender Auftrag zeigt seinen Fortschritt auf seiner Kachel, ein wartender seinen Platz in der Reihe.
+Klicke auf eine Kachel, um sie in der [großen Ansicht](Die-grosse-Ansicht-de#18-die-große-ansicht) zu öffnen.
+
+- **×** in der Ecke einer Kachel nimmt sie aus der Liste (das Bild bleibt im Verlauf); bei einem laufenden Auftrag
+  bricht es ihn ab. Abgebrochene und fehlgeschlagene Aufträge werden genauso entfernt.
+- Eine Auftragskachel zeigt das Wesentliche. Der Zeiger auf ihrem **ⓘ** öffnet alle Details: den vollständigen Prompt,
+  Größe, Schritte und Seed, einen Hinweis, wie das Bild entstanden ist, und bei einem fehlgeschlagenen Auftrag den
+  ganzen Fehler.
+- Ein **ⓘ** auf einem Bild öffnet dessen Hinweis auf dieselbe Weise, etwa wenn es mit Diffusers statt mit MLX erstellt
+  wurde.
+- **EU-KI-Kennzeichnung** (neben „Erstellen“): setzt das Symbol der Europäischen Kommission für KI-Inhalte sichtbar in
+  die rechte untere Ecke jedes Bildes. *AI GENERATED* für Bilder aus einem Prompt (Text, Illusion), *AI MODIFIED*, wo
+  ein Bild von dir verändert wird (Bild, Inpainting), oder das runde *AI*. **Automatisch** nimmt das schwarze Symbol
+  auf einer hellen Ecke und das weiße auf einer dunklen; *Dunkel* und *Hell* legen es fest. Größen klein, mittel und
+  groß; **Dezent** ist das Symbol mit 50 % Transparenz. Eine Vorschau zeigt das gewählte Symbol. Es wird eingesetzt,
+  sobald der Inhaltsfilter das Bild durchgelassen hat; den Hinweis trägt jedes Bild ohnehin in seiner Datei. Nicht
+  für Videos.
+- Ein gekennzeichnetes Bild behält eine Kopie ohne Kennzeichnung (im versteckten Ordner `.unlabelled` daneben). Dient
+  es als Eingabe für Bild, Inpainting, Verbessern, Vergrößern oder Restaurieren, wird diese Kopie genommen, sodass das
+  neue Bild eine einzige Kennzeichnung bekommt, statt dass die alte durchscheint. Wird ein Verlaufseintrag mit seinen
+  Dateien in den Papierkorb gelegt, wandert die Kopie mit.
+
+  ![Der Schalter für die Kennzeichnung](images/screenshots/de/ai_label.jpg)
+
+  ![Die Details eines Auftrags, geöffnet mit dem Zeiger auf seinem ⓘ](images/screenshots/de/job_details.jpg)
+
+| Einstellung | Bereich | Was sie bewirkt |
+| --- | --- | --- |
+| **Modell** | installierte Bildmodelle | Das Modell bestimmt den Großteil des Aussehens. Unter [Modell wechseln](#modell-wechseln) steht, was sich damit ändert. |
+| **Stil** | 20 Stile in 4 Gruppen | Bettet den Prompt in eine Stilvorlage ein, siehe [Stile](Stile-de#4-stile). |
+| **Größe** | 1:1, 4:3, 3:2, 16:9, 3:4, 2:3, 9:16 | Jede Kachel zeigt ihre Proportionen. Die Größe wird passend zur Pixelzahl gewählt, auf die das Modell trainiert wurde. Breite und Höhe lassen sich auch direkt wählen. |
+| **Schritte** | 1–80 | Mehr Schritte bringen mehr Details, bis zu einem gewissen Punkt. 20–30 passt für die meisten Modelle; Turbo-Modelle brauchen 4–8, mehr dauert nur länger. |
+| **Guidance** | 0–20, in Schritten von 0,1 | Wie genau das Bild dem Prompt folgt. Das Lineal über dem Regler markiert 0, 5, 10, 15 und 20. SDXL arbeitet am besten mit 5–7, SD 1.5 mit 7–9, FLUX mit 3–4. |
+| **Steuerung** | Keine, Pose, Tiefe, Kanten, Strichzeichnung, Skizze, Kachel | Lenkt den Bildaufbau mit einem Steuerbild, siehe unten. Nur sichtbar, wenn das Modell es unterstützt. |
+| **Sampler** | je nach Familie | Das Verfahren, das Schritt für Schritt das Rauschen entfernt. *Standard* ist der eigene des Modells. Die zweite Liste legt den Rauschverlauf fest (Karras, Exponential, Beta); sie ist aus, solange der Sampler auf *Standard* steht. |
+| **Seed** | Zahl oder leer | Derselbe Seed mit denselben Einstellungen ergibt dasselbe Bild. Leer heißt zufällig; der Würfel-Button stellt wieder auf zufällig. |
+| **Bilder** | 1–20 | Wie viele Bilder erstellt werden, jedes mit eigenem Seed. |
+| **LoRAs** | bis zu 3 | Erweiterungen, die dem Modell einen Stil, eine Person oder ein Objekt beibringen, jede mit eigener Gewichtung (−2 bis 2). Angeboten werden nur LoRAs der Familie des Modells. |
+| **Nicht im Bild** | Text | Der Negativ-Prompt: was nicht erscheinen soll. Nur sichtbar, wenn das Modell einen unterstützt. |
+
+### Modell wechseln
+
+Das erste Modell einer Seite bringt seine eigenen Schritte, seine Guidance und Größe mit. Danach behält die Wahl eines
+anderen Modells die Einstellungen bei, damit sich Modelle mit denselben Werten vergleichen lassen:
+
+- **Schritte, Guidance, Seed und Größe** bleiben, wie sie sind. Weichen sie vom Vorschlag des neuen Modells ab,
+  erscheint über den Reglern neben **Modellvorgaben** ein oranges **!**: Der Zeiger darauf zeigt den Vorschlag
+  (*Dieses Modell empfiehlt 4 Schritte und Guidance 0, 1024×1024*), und der Button stellt ihn ein.
+- **Werte, für die das Modell nicht gemacht ist**, bekommen ein oranges **!** neben *Schritte* oder *Guidance*, mit
+  einem Button, der den eigenen Wert des Modells einstellt: mehr als doppelt so viele Schritte, wie ein destilliertes
+  Modell vorsieht (*Gemacht für 4 Schritte: Mehr dauern länger, ohne das Bild zu verbessern.*), Guidance bei einem
+  Modell, das keine hat (FLUX.1 [schnell], ein destilliertes FLUX.2 [klein]), und Guidance über 1 bei einem Modell,
+  das ohne sie gemacht wurde (SDXL Turbo, Z-Image-Turbo, Chroma1-Flash), wo jeder Schritt doppelt läuft. Auf der
+  Leinwand steht das **!** neben *Schritte*.
+- Nur eine **Größe**, die das neue Modell nicht berechnen kann, ändert sich, und zwar auf die nächstliegende, die es
+  in denselben Proportionen kann (SD 1.5 geht bis 768 px). Zurück bei einem Modell, das sie kann, kehrt die zuvor
+  gewählte Größe zurück, sofern du sie zwischendurch nicht geändert hast.
+- **Sampler**: Der gewählte Sampler bleibt gewählt. Ein Modell, das ihn nicht hat, läuft mit seinem Standard; ein
+  oranges **!** neben *Sampler* sagt das, wenn der Zeiger darauf steht. Beim Zurückwechseln kommt er wieder.
+- Was das neue Modell nicht annehmen kann, entfällt: LoRAs einer anderen Familie und eine Steuerungsart, die es nicht
+  hat. Der eigene Negativ-Prompt eines Modells wird nur eingetragen, wenn das Feld leer ist.
+- Ein Modell, das die App erkannt hat, aber noch nicht ausführen kann, meldet das auf der Seite, bevor etwas gesendet
+  wird.
+
+### Steuerbilder (ControlNet)
+
+**Steuerung** behält den Bildaufbau eines Steuerbildes bei:
+
+![Eine im Pose-Editor gezeichnete Pose (links) und das damit erstellte SDXL-Bild (rechts)](images/controlnet_example.jpg)
+
+
+| Art | Steuerbild | SD 1.5 | SDXL | SD 3.5 M | SD 3.5 L | FLUX.1 |
+| --- | --- | :-: | :-: | :-: | :-: | :-: |
+| Pose | ein Skelett aus dem [Pose-Editor](Pose-Editor-de#11-pose-editor) oder ein Foto, dessen Pose erkannt wird | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | | | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> |
+| Tiefe | eine Tiefenkarte oder ein Foto, dessen Tiefe geschätzt wird | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> |
+| Kanten (Canny) | weiße Kanten auf Schwarz oder ein Foto, dessen Kanten nachgezogen werden | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> |
+| Strichzeichnung | eine Strichzeichnung oder ein Foto, das zu einer wird | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | | | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> |
+| Skizze | eine grobe Skizze oder ein Foto, das auf eine reduziert wird | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | | | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> |
+| Kachel | ein Bild, dessen Inhalt erhalten bleibt, während Details neu gemalt werden | | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | | <img src="images/icons/check.svg" width="14" height="14" alt="ja"> | |
+
+- Lass **Es ist ein Foto: zuerst aufbereiten** eingeschaltet, wenn das Steuerbild ein normales Foto ist. Schalte es
+  aus, wenn das Steuerbild schon ein Skelett, eine Tiefenkarte oder ein Kantenbild ist.
+- **Gewichtung** (0–2) legt fest, wie streng das Ergebnis dem Steuerbild folgt.
+- Das Steuerungsmodell wird beim ersten Einsatz heruntergeladen.
