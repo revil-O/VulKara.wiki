@@ -89,7 +89,52 @@ Los números usan el separador decimal del idioma; con *Sistema*, las fechas sig
 - **Permitir desnudos en los resultados**: desactivado por defecto. Desactivado, los resultados que muestran desnudos
   no se muestran, y las LoRAs y las imágenes de vista previa para adultos se omiten de las listas. Con independencia de
   este interruptor, el contenido sexual con menores se rechaza siempre. Consulta [Normas de contenido](Normas-de-contenido-es#21-normas-de-contenido).
-- **Sonido al terminar una tarea**: activado por defecto.
+- **Reproducir un sonido cuando la cola esté terminada**: activado por defecto. Suena cuando toda la cola ha
+  terminado, no después de cada tarea.
+
+### Acceso remoto
+
+![Ajustes → Acceso remoto](images/screenshots/es/settings_remote.jpg)
+
+Abre VulKara en un navegador de otro dispositivo de tu red doméstica o conectado por VPN —un móvil, una tableta, otro
+ordenador— para ver el estado actual de tus imágenes, introducir e iniciar nuevas ideas cuando estás fuera o ver y
+descargar imágenes terminadas en el historial. Solo este Mac hace el cálculo; nada sale a internet.
+
+- **Permitir acceso remoto**: desactivado por defecto. Activado, el Mac sirve las páginas y la línea de debajo indica
+  *Activo*.
+- **Puerto**: 8787 por defecto. Si está ocupado, se usa el siguiente libre; la dirección muestra el puerto que
+  realmente obtuvo.
+- **Cifrado (HTTPS)**: activado por defecto. VulKara crea una pequeña autoridad de certificación propia de este Mac y
+  con ella el certificado con el que funciona la interfaz web; los enlaces empiezan entonces por https://. Necesario
+  para **Compartir** y **Copiar imagen** en el navegador, y el token ya no cruza la red sin cifrar. Desactivado: HTTP
+  sin cifrar.
+- **Accesible en**: un enlace por cada red en la que está el Mac, con el token de acceso ya incluido. Ábrelo en el
+  otro dispositivo; el token se guarda ahí, así que se introduce una sola vez. El icono de copiar a la derecha de un
+  enlace lo copia (*Copiar enlace* mientras el puntero está encima), y el **código QR** abre el mismo enlace al
+  escanearlo con la cámara de un móvil o una tableta.
+- **Certificado para tus dispositivos**: abre este enlace una vez en cada dispositivo e instala el certificado; a
+  partir de entonces el navegador abre la interfaz web sin aviso. En un iPhone o iPad actívalo después en Ajustes →
+  General → Información → Ajustes de confianza de certificados; en Android instálalo en Ajustes → Seguridad → Cifrado
+  y credenciales → Instalar un certificado → Certificado de CA. Hasta entonces el navegador avisa una vez de que la
+  página no es de confianza. Si el Mac recibe otra dirección, VulKara crea un certificado nuevo de la misma
+  autoridad, así que no hay que instalar nada de nuevo. El certificado solo vale para direcciones de tu red local,
+  nunca para otros sitios web.
+- **Token de acceso**: una clave aleatoria creada la primera vez que se activa el acceso remoto. **Renovar token**
+  crea una nueva al instante: los enlaces antiguos dejan de funcionar y los demás dispositivos necesitan el nuevo
+  enlace.
+
+Un navegador muestra solo las páginas para generar y observar: Texto, Imagen, Vídeo, Ilusión, Inpainting, Pose, LoRA,
+Historial (ver, marcar como favorito, eliminar), Favoritos, Consejos, Cambios. Las páginas que pertenecen al Mac se
+quedan ahí (Ajustes, Modelos, Entrenamiento, Mejorar, Ampliar, Restaurar, Lienzo, Hardware, Registros, Licencias,
+Acerca de): un navegador no puede cambiar ajustes, instalar modelos ni runtimes, ni acceder a ningún archivo del Mac
+aparte de las imágenes que se le muestran. Cada dispositivo conserva su propio idioma, elegido en el navegador; el
+idioma del Mac no se toca. En el navegador, **Compartir** abre el menú de compartir del móvil (WhatsApp, Signal,
+Telegram, Threema, Mail …) y **Copiar imagen** también está disponible, ambos solo por HTTPS; con HTTPS desactivado
+los botones no se muestran.
+
+Con HTTPS desactivado la conexión es HTTP sin cifrar; úsala entonces solo en una red de confianza. Si la URL no se
+puede abrir en el dispositivo remoto, permite conexiones entrantes para VulKara en macOS (Ajustes del Sistema → Red →
+Cortafuegos).
 
 ### Privacidad
 

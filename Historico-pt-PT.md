@@ -10,13 +10,17 @@ Todas as tarefas concluídas, as mais recentes primeiro, com todas as definiçõ
 - **Abrir**: duplo clique, ↩ ou Espaço abre a vista grande.
 - **⌫** move os itens selecionados **para o Lixo**, juntamente com os ficheiros, depois de uma confirmação.
 
-O painel de um item mostra a imagem com **Guardar como** e **Mostrar no Finder**, o prompt e todas as definições.
-Tem três botões:
+O painel de um item mostra a imagem com **Guardar como**, **Mostrar no Finder**, **Partilhar** e **Copiar imagem**, o
+prompt e todas as definições. Tem três botões:
 
 - **Usar estas definições** devolve o prompt, o modelo, o estilo, o tamanho, a seed, as LoRAs e todas as outras
   definições à página de onde veio a tarefa. O modelo é encontrado mesmo quando a respetiva pasta foi movida.
 - **Remover item** retira o item do histórico; os ficheiros ficam.
 - **Mover para o Lixo** remove o item e move os respetivos ficheiros para o Lixo do macOS.
+
+**Partilhar** abre o menu de partilha do macOS: Mail, Mensagens, AirDrop e todas as apps que aí se oferecem, como o
+WhatsApp ou o Telegram. **Copiar imagem** coloca a imagem na área de transferência para a colar em qualquer app,
+também no Signal ou no Threema.
 
 O histórico fica numa pasta própria, que pode ser alterada nas Definições.
 

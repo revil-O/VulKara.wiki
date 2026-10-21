@@ -25,6 +25,28 @@ in a dialog or dropped onto a page. Code smuggled into a page could not read the
 The optional ComfyUI runtime listens only on the Mac and only accepts requests carrying a random key the app makes at
 each start; other programs and web pages in a browser are refused.
 
+## Remote access (web UI)
+
+Off by default. When you turn on **Settings → Remote access**, VulKara serves its pages to a browser on your local
+network, so you can generate and watch from a phone or tablet. It is built to stay safe:
+
+- **Behind a token.** A random access token guards every data request; without it the server answers nothing. The
+  token is made on this Mac, carried once in the link (and the QR code), then kept in the other device's browser.
+  **Renew token** replaces it at once, and the old links stop working.
+- **Only this Mac serves it**, and only on the local network: nothing is exposed to the internet, and no prompt,
+  picture or path leaves the Mac any more than it does in the app.
+- **A browser can do less than the app.** Only the pages for generating and watching are reachable; it cannot change
+  settings, install models or runtimes, open file dialogs, or reach any file on the Mac other than the pictures it is
+  shown.
+- **Encrypted by default.** The connection is HTTPS with a certificate authority made on this Mac and kept there (its
+  private key never leaves it). Each device installs that authority's certificate once, from a link in the settings.
+  That authority can vouch only for addresses in the local network (and `.local` names), never for another website.
+  With HTTPS switched off the connection is plain HTTP; then use it only on a network you trust. On an open or shared
+  network, leave remote access off.
+
+The [Remote access settings](Settings#remote-access) show the link, the QR code and the token. For developers:
+[Architecture → Remote access](Architecture#remote-access-optional).
+
 ## Content protection
 
 - **Prompt check**: prompts that combine sexual terms with terms for minors, or ask for real people in explicit

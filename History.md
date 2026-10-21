@@ -10,13 +10,16 @@ Every finished job, newest first, with all its settings.
 - **Open**: double-click, ↩ or Space opens the large view.
 - **⌫** moves the selected entries **to the Trash**, files included, after a confirmation.
 
-The panel of a single entry shows the picture with **Save as** and **Show in Finder**, the prompt and all settings.
-It has three buttons:
+The panel of a single entry shows the picture with **Save as**, **Show in Finder**, **Share** and **Copy picture**,
+the prompt and all settings. It has three buttons:
 
 - **Use these settings** puts prompt, model, style, size, seed, LoRAs and all other settings back into the page the
   job came from. The model is found again even when its folder has moved.
 - **Remove entry** takes the entry out of the history; the files stay.
 - **Move to Trash** removes the entry and moves its files to the macOS Trash.
+
+**Share** opens macOS's share menu: Mail, Messages, AirDrop and every app that offers itself there, such as WhatsApp
+or Telegram. **Copy picture** puts the picture on the clipboard, to paste it into any app, also Signal or Threema.
 
 The history is kept in its own folder, which can be changed in Settings.
 

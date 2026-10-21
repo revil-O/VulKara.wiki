@@ -27,6 +27,7 @@ flowchart LR
 | Diffusers engine | `engines/diffusers` | Most models, the importer, LoRAs, ControlNet, Restore, the photo tools, the content filter, training. |
 | MLX engine | `engines/mlx` | FLUX, Z-Image, Krea 2 and Ideogram 4 via mflux. |
 | ComfyUI engine | `engines/comfy` | Video (Wan 2.2), Anima, upscaling; builds ComfyUI graphs and talks to a locked ComfyUI. |
+| Remote web UI | `src/main/remote_server.ts` + `src/renderer` | Optional: serves the same pages to a browser on the local network, behind a token. No extra dependency — Node's built-in `http`. |
 
 ## A job
 
@@ -48,6 +49,22 @@ Every model is a folder with a `model.json` manifest: its architecture, family, 
 single checkpoint, a GGUF denoiser, ComfyUI files), its parts and their sizes, the memory plan, defaults and licence.
 LoRAs have a `lora.json` with their family, sub-base and trigger words. The importer writes them when a model comes from
 Hugging Face, Civitai, a file or a folder.
+
+## Remote access (optional)
+
+**Settings → Remote access** serves the same renderer to a browser on the local network, so jobs can be started and
+watched from a phone or tablet. A browser has no preload bridge, so a tiny HTTP server mirrors it: the renderer's
+generic `call()` becomes `POST /ipc`, its `on()` becomes a Server-Sent-Events stream (`/events`), and the pictures the
+app may show come from `/file`. Everything carries a random access token.
+
+- **No new dependency.** The server is Node's built-in `http` — no framework, no package. In the browser,
+  `remote_vk.ts` swaps `window.vk` for the same calls over HTTP and `EventSource`.
+- **Allowlist, not denylist.** Only the window-independent channels for generating and watching are reachable
+  (`src/main/remote_channels.ts`). Native things — changing settings, file dialogs, installing models and runtimes,
+  training, the logs — stay on the Mac.
+- **File access.** `/file` hands out only paths the app already granted (`allowedMedia`: absolute, a media type,
+  resolved through symlinks with `realpath`, and on the file-access allowlist).
+- **Off by default**, bound to the local network, HTTPS with a certificate authority of the Mac's own. More in [Privacy and safety](Privacy-and-safety#remote-access-web-ui).
 
 ## Building and testing
 

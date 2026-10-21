@@ -10,13 +10,17 @@ Todas las tareas terminadas, de la más reciente a la más antigua, con todos su
 - **Abrir**: doble clic, ↩ o Espacio abre la vista grande.
 - **⌫** traslada las entradas seleccionadas **a la Papelera**, con sus archivos, tras una confirmación.
 
-El panel de una entrada muestra la imagen con **Guardar como** y **Mostrar en el Finder**, el prompt y todos los
-ajustes. Tiene tres botones:
+El panel de una entrada muestra la imagen con **Guardar como**, **Mostrar en el Finder**, **Compartir** y **Copiar
+imagen**, el prompt y todos los ajustes. Tiene tres botones:
 
 - **Usar estos ajustes** devuelve el prompt, el modelo, el estilo, el tamaño, la seed, las LoRAs y todos los demás
   ajustes a la página de la que vino la tarea. El modelo se vuelve a encontrar aunque su carpeta se haya movido.
 - **Quitar entrada** saca la entrada del historial; los archivos se quedan.
 - **Trasladar a la Papelera** quita la entrada y traslada sus archivos a la Papelera de macOS.
+
+**Compartir** abre el menú de compartir de macOS: Mail, Mensajes, AirDrop y cada app que se ofrece ahí, como WhatsApp
+o Telegram. **Copiar imagen** pone la imagen en el portapapeles para pegarla en cualquier app, también en Signal o
+Threema.
 
 El historial se guarda en su propia carpeta, que puede cambiarse en Ajustes.
 

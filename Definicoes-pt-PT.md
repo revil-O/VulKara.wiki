@@ -88,7 +88,52 @@ separador decimal do idioma; com *Sistema*, as datas seguem a região do macOS.
 - **Permitir nudez nos resultados**: desativado por predefinição. Desativado, os resultados com nudez não são
   mostrados, e as LoRAs e imagens de pré-visualização para adultos ficam fora das listas. Independentemente desta
   definição, o conteúdo sexual que envolva menores é sempre recusado. Consulte [Regras de conteúdo](Regras-de-conteudo-pt-PT#21-regras-de-conteúdo).
-- **Som quando uma tarefa termina**: ativado por predefinição.
+- **Reproduzir um som quando a fila terminar**: ativado por predefinição. Toca quando toda a fila termina, não após
+  cada tarefa.
+
+### Acesso remoto
+
+![Definições → Acesso remoto](images/screenshots/pt-PT/settings_remote.jpg)
+
+Abra o VulKara num navegador noutro dispositivo na sua rede doméstica ou ligado por VPN — um telemóvel, um tablet,
+outro computador — para ver o estado atual das suas imagens, introduzir e iniciar novas ideias quando estiver fora ou
+ver e transferir imagens prontas no histórico. Só este Mac faz o cálculo; nada vai para a internet.
+
+- **Permitir acesso remoto**: desativado por predefinição. Ativado, o Mac serve as páginas e a linha abaixo mostra
+  *Ativo*.
+- **Porta**: 8787 por predefinição. Se estiver ocupada, é usada a seguinte livre; o endereço mostra a porta que
+  realmente obteve.
+- **Encriptado (HTTPS)**: ativado por predefinição. O VulKara cria uma pequena autoridade de certificação própria
+  deste Mac e com ela o certificado com que a interface web funciona; as ligações passam a começar por https://.
+  Necessário para **Partilhar** e **Copiar imagem** no navegador, e o token deixa de atravessar a rede em texto
+  simples. Desativado: HTTP simples.
+- **Acessível em**: uma ligação por cada rede em que o Mac está, com o token de acesso já incluído. Abra-a no outro
+  dispositivo; o token fica guardado aí, por isso é introduzido só uma vez. O ícone de copiar à direita de uma
+  ligação copia-a (*Copiar ligação* enquanto o ponteiro está sobre ele), e o **código QR** abre a mesma ligação ao
+  ser lido com a câmara de um telemóvel ou tablet.
+- **Certificado para os seus dispositivos**: abra esta ligação uma vez em cada dispositivo e instale o certificado; a
+  partir daí o navegador abre a interface web sem aviso. No iPhone ou iPad, ative-o depois em Definições → Geral →
+  Informações → Definições de confiança de certificados; no Android, instale-o em Definições → Segurança →
+  Encriptação e credenciais → Instalar um certificado → Certificado da AC. Até lá o navegador avisa uma vez que a
+  página não é de confiança. Quando o Mac recebe outro endereço, o VulKara cria um certificado novo da mesma
+  autoridade, por isso não é preciso instalar nada de novo. O certificado só é válido para endereços da sua rede
+  local, nunca para outros sites.
+- **Token de acesso**: uma chave aleatória criada na primeira vez que o acesso remoto é ativado. **Renovar token**
+  cria uma nova de imediato — as ligações antigas deixam de funcionar e os outros dispositivos precisam da nova
+  ligação.
+
+Um navegador mostra apenas as páginas para gerar e acompanhar — Texto, Imagem, Vídeo, Ilusão, Inpainting, Pose, LoRA,
+Histórico (ver, marcar como favorito, eliminar), Favoritos, Dicas, Alterações. As páginas que pertencem ao Mac ficam
+lá (Definições, Modelos, Treino, Melhorar, Ampliar, Restaurar, Tela, Hardware, Registos, Licenças, Acerca de): um
+navegador não pode alterar definições, instalar modelos ou runtimes, nem aceder a qualquer ficheiro do Mac além das
+imagens que lhe são mostradas. Cada dispositivo mantém o seu próprio idioma, escolhido no navegador; o idioma do Mac
+não é alterado. No navegador, **Partilhar** abre o menu de partilha do telemóvel (WhatsApp, Signal, Telegram,
+Threema, Mail …) e **Copiar imagem** também fica disponível, ambos só por HTTPS; com o HTTPS desativado os botões não
+aparecem.
+
+Com o HTTPS desativado a ligação é HTTP sem cifra; use-a então só numa rede de confiança. Se o URL não puder ser
+aberto no dispositivo remoto, permita ligações de entrada para o VulKara no macOS (Definições do Sistema → Rede →
+Firewall).
 
 ### Privacidade
 

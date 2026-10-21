@@ -19,5 +19,5 @@ canvas or a pose. Each generate page also remembers its settings after a restart
 - In the queue panel, **Cancel** stops the running job and **Remove** takes a waiting or finished job out of the list.
   **Clear finished** empties the list of finished jobs.
 - When the last waiting job is done, the Mac plays a short sound. You can switch this off in Settings → Content →
-  *Sound when a job is done*.
+  *Play a sound when the queue is finished*.
 - No job starts while a LoRA is training.

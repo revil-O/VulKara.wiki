@@ -85,7 +85,46 @@ macOS's region.
 - **Allow nudity in results**: off by default. Off, results showing nudity are not displayed, and LoRAs and preview
   pictures for adults are left out of the lists. Independent of this switch, sexual content involving minors is
   always refused. See [Content rules](Content-rules#21-content-rules).
-- **Sound when a job is done**: on by default.
+- **Play a sound when the queue is finished**: on by default. It plays once the whole queue is done, not after each
+  job.
+
+### Remote access
+
+![Settings → Remote access](images/screenshots/settings_remote.jpg)
+
+Open VulKara in a browser on another device in your home network or connected over a VPN — a phone, a tablet, a
+second computer — to see the current status of your pictures, to type in and start new ideas while you are out, or to
+look through and download finished pictures in the history. Only this Mac does the computing; nothing goes out to the
+internet.
+
+- **Allow remote access**: off by default. On, the Mac serves the pages and the line below reads *Serving*.
+- **Port**: 8787 by default. If it is taken, the next free one is used; the address shows the port it really got.
+- **Encrypted (HTTPS)**: on by default. VulKara makes a small certificate authority of this Mac's own and with it the
+  certificate the web UI runs with; the links then begin with https://. Needed for **Share** and **Copy picture** in
+  the browser, and the token no longer crosses the network in the clear. Off: plain HTTP.
+- **Reachable at**: one link per network the Mac is on, with the access token already in it. Open it on the other
+  device; the token is kept there, so it is entered only once. The copy icon on the right of a link copies it (*Copy
+  link* while the pointer is on it), and the **QR code** opens the same link when scanned with a phone or tablet
+  camera.
+- **Certificate for your devices**: open this link once on each device and install the certificate; from then on the
+  browser opens the web UI without a warning. On an iPhone or iPad switch it on afterwards under Settings → General →
+  About → Certificate Trust Settings; on Android install it under Settings → Security → Encryption & credentials →
+  Install a certificate → CA certificate. Until then the browser warns once that the page is not trusted. When the
+  Mac gets another address, VulKara makes a new certificate from the same authority, so nothing has to be installed
+  again. The certificate is only good for addresses in your local network, never for other websites.
+- **Access token**: a random key made the first time remote access is turned on. **Renew token** makes a new one at
+  once — the old links stop working and the other devices need the new link.
+
+A browser shows only the pages for generating and watching — Text, Image, Video, Illusion, Inpaint, Pose, LoRA,
+History (view, favourite, delete), Favorites, Tips, Changelog. The pages that belong on the Mac stay there (Settings,
+Models, Training, Enhance, Upscale, Restore, Canvas, Hardware, Logs, Licenses, About): a browser cannot change
+settings, install models or runtimes, or reach any file on the Mac other than the pictures it is shown. Each device
+keeps its own language, chosen in the browser; the Mac's own language is untouched. In the browser, **Share** opens
+the phone's share sheet (WhatsApp, Signal, Telegram, Threema, Mail …) and **Copy picture** is there as well, both
+only over HTTPS; with HTTPS switched off the buttons are not shown.
+
+With HTTPS switched off the connection is plain HTTP; then use it only on a network you trust. If the URL can not be
+opened on the remote device, allow incoming connections for VulKara in macOS (System Settings → Network → Firewall).
 
 ### Privacy
 

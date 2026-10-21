@@ -20,5 +20,5 @@ lienzo o una pose. Cada página de generación recuerda además sus ajustes tras
 - En el panel de la cola, **Cancelar** detiene la tarea en curso y **Eliminar** saca de la lista una tarea en espera o
   terminada. **Quitar terminadas** vacía la lista de tareas terminadas.
 - Cuando termina la última tarea en espera, el Mac reproduce un sonido corto. Puedes desactivarlo en Ajustes →
-  Contenido → *Sonido al terminar una tarea*.
+  Contenido → *Reproducir un sonido cuando la cola esté terminada*.
 - Ninguna tarea empieza mientras se entrena una LoRA.

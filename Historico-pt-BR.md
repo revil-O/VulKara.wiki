@@ -10,13 +10,17 @@ Todas as tarefas concluídas, as mais recentes primeiro, com todos os ajustes.
 - **Abrir**: clique duplo, ↩ ou Espaço abre a visualização grande.
 - **⌫** move os itens selecionados **para a Lixeira**, junto com os arquivos, depois de uma confirmação.
 
-O painel de um item mostra a imagem com **Salvar como** e **Mostrar no Finder**, o prompt e todos os ajustes.
-Ele tem três botões:
+O painel de um item mostra a imagem com **Salvar como**, **Mostrar no Finder**, **Compartilhar** e **Copiar imagem**,
+o prompt e todos os ajustes. Ele tem três botões:
 
 - **Usar estes ajustes** devolve prompt, modelo, estilo, tamanho, seed, LoRAs e todos os outros ajustes à página de
   onde a tarefa veio. O modelo é encontrado mesmo quando a pasta dele foi movida.
 - **Remover item** tira o item do histórico; os arquivos ficam.
 - **Mover para a Lixeira** remove o item e move os arquivos dele para a Lixeira do macOS.
+
+**Compartilhar** abre o menu de compartilhamento do macOS: Mail, Mensagens, AirDrop e todo app que se oferece ali,
+como WhatsApp ou Telegram. **Copiar imagem** coloca a imagem na área de transferência para colá-la em qualquer app,
+também no Signal ou no Threema.
 
 O histórico fica em uma pasta própria, que pode ser alterada em Ajustes.
 

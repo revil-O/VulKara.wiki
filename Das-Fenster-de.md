@@ -21,5 +21,5 @@ einen Neustart hinweg.
 - In der Warteschlange stoppt **Abbrechen** den laufenden Auftrag, und **Entfernen** nimmt einen wartenden oder
   fertigen Auftrag aus der Liste. **Erledigte entfernen** leert die Liste der fertigen Aufträge.
 - Wenn der letzte wartende Auftrag fertig ist, spielt der Mac einen kurzen Ton. Das lässt sich unter Einstellungen →
-  Inhalte → *Ton, wenn ein Auftrag fertig ist* ausschalten.
+  Inhalte → *Signalton abspielen, wenn die Warteschlange abgearbeitet wurde* ausschalten.
 - Während ein LoRA trainiert wird, startet kein Auftrag.

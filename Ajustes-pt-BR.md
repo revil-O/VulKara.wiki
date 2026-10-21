@@ -86,7 +86,48 @@ separador decimal do idioma; com *Sistema*, as datas seguem a região do macOS.
 - **Permitir nudez nos resultados**: desativado por padrão. Desativado, resultados com nudez não são exibidos, e LoRAs e
   imagens de prévia para adultos ficam fora das listas. Independentemente deste ajuste, conteúdo sexual envolvendo
   menores é sempre recusado. Veja [Regras de conteúdo](Regras-de-conteudo-pt-BR#21-regras-de-conteúdo).
-- **Som quando uma tarefa termina**: ativado por padrão.
+- **Tocar um som quando a fila terminar**: ativado por padrão. Ele toca quando toda a fila termina, não após cada
+  tarefa.
+
+### Acesso remoto
+
+![Ajustes → Acesso remoto](images/screenshots/pt-BR/settings_remote.jpg)
+
+Abra o VulKara em um navegador em outro dispositivo na sua rede doméstica ou conectado por VPN — um celular, um
+tablet, outro computador — para ver o status atual das suas imagens, digitar e iniciar novas ideias quando estiver
+fora ou ver e baixar imagens prontas no histórico. Só este Mac faz o cálculo; nada vai para a internet.
+
+- **Permitir acesso remoto**: desativado por padrão. Ativado, o Mac serve as páginas e a linha abaixo mostra *Ativo*.
+- **Porta**: 8787 por padrão. Se estiver ocupada, a próxima livre é usada; o endereço mostra a porta que realmente
+  obteve.
+- **Criptografado (HTTPS)**: ativado por padrão. O VulKara cria uma pequena autoridade de certificação própria deste
+  Mac e com ela o certificado com que a interface web funciona; os links passam a começar com https://. Necessário
+  para **Compartilhar** e **Copiar imagem** no navegador, e o token não passa mais pela rede em texto claro.
+  Desativado: HTTP simples.
+- **Acessível em**: um link para cada rede em que o Mac está, com o token de acesso já incluído. Abra-o no outro
+  dispositivo; o token fica guardado lá, então é digitado só uma vez. O ícone de copiar à direita de um link o copia
+  (*Copiar link* enquanto o ponteiro está sobre ele), e o **código QR** abre o mesmo link ao ser escaneado com a
+  câmera de um celular ou tablet.
+- **Certificado para seus dispositivos**: abra este link uma vez em cada dispositivo e instale o certificado; a
+  partir daí o navegador abre a interface web sem aviso. No iPhone ou iPad, depois ative-o em Ajustes → Geral → Sobre
+  → Ajustes de Confiança de Certificados; no Android, instale-o em Configurações → Segurança → Criptografia e
+  credenciais → Instalar um certificado → Certificado de CA. Até lá o navegador avisa uma vez que a página não é
+  confiável. Quando o Mac recebe outro endereço, o VulKara cria um certificado novo da mesma autoridade, então nada
+  precisa ser instalado de novo. O certificado só vale para endereços da sua rede local, nunca para outros sites.
+- **Token de acesso**: uma chave aleatória criada na primeira vez que o acesso remoto é ativado. **Renovar token**
+  cria uma nova na hora — os links antigos param de funcionar e os outros dispositivos precisam do novo link.
+
+Um navegador mostra apenas as páginas para gerar e acompanhar — Texto, Imagem, Vídeo, Ilusão, Inpainting, Pose, LoRA,
+Histórico (ver, favoritar, excluir), Favoritos, Dicas, Mudanças. As páginas que pertencem ao Mac ficam lá (Ajustes,
+Modelos, Treinamento, Melhorar, Ampliar, Restaurar, Tela, Hardware, Registros, Licenças, Sobre): um navegador não
+pode mudar ajustes, instalar modelos ou runtimes, nem acessar nenhum arquivo do Mac além das imagens que lhe são
+mostradas. Cada dispositivo mantém o próprio idioma, escolhido no navegador; o idioma do Mac não é alterado. No
+navegador, **Compartilhar** abre o menu de compartilhamento do celular (WhatsApp, Signal, Telegram, Threema, Mail …)
+e **Copiar imagem** também fica disponível, ambos só por HTTPS; com o HTTPS desativado os botões não aparecem.
+
+Com o HTTPS desativado a conexão é HTTP sem criptografia; use-a então só em uma rede confiável. Se a URL não puder
+ser aberta no dispositivo remoto, permita conexões de entrada para o VulKara no macOS (Ajustes do Sistema → Rede →
+Firewall).
 
 ### Privacidade
 

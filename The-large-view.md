@@ -10,6 +10,6 @@ its own without a title bar), so it never hides the app out of reach.
 - The **×** in the upper right corner, or **Esc**, closes the window; it has its own close button because a window
   over a full-screen app has no title bar.
 - The side panel shows prompt, model, size, steps, seed and style.
-- **Save as**, **Show in Finder**.
+- **Save as**, **Show in Finder**, **Share** (macOS's share menu) and **Copy picture** (onto the clipboard).
 - **Use these settings**: prompt, settings and seed back into the form.
 - **Image to image**, **Inpaint**, **Image to video**, **Upscale** send the picture to that page of the main window.

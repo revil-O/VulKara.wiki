@@ -20,5 +20,5 @@ uma tela ou uma pose. Cada página de geração também se lembra das suas defin
 - No painel da fila, **Cancelar** para a tarefa em curso e **Remover** retira da lista uma tarefa em espera ou
   concluída. **Limpar concluídas** esvazia a lista de tarefas concluídas.
 - Quando a última tarefa em espera termina, o Mac reproduz um som curto. Pode desativá-lo em Definições → Conteúdo →
-  *Som quando uma tarefa termina*.
+  *Reproduzir um som quando a fila terminar*.
 - Nenhuma tarefa começa enquanto uma LoRA está a ser treinada.

@@ -10,14 +10,18 @@ Jeder fertige Auftrag, der neueste zuerst, mit allen seinen Einstellungen.
 - **Öffnen**: Doppelklick, ↩ oder die Leertaste öffnet die große Ansicht.
 - **⌫** legt die ausgewählten Einträge nach einer Rückfrage **in den Papierkorb**, samt ihren Dateien.
 
-Das Feld eines einzelnen Eintrags zeigt das Bild mit **Speichern unter** und **Im Finder anzeigen**, den Prompt und
-alle Einstellungen. Es hat drei Tasten:
+Das Feld eines einzelnen Eintrags zeigt das Bild mit **Speichern unter**, **Im Finder anzeigen**, **Teilen** und
+**Bild kopieren**, den Prompt und alle Einstellungen. Es hat drei Tasten:
 
 - **Diese Einstellungen verwenden** übernimmt Prompt, Modell, Stil, Größe, Seed, LoRAs und alle anderen Einstellungen
   wieder in die Seite, von der der Auftrag kam. Das Modell wird auch dann wiedergefunden, wenn sein Ordner verschoben
   wurde.
 - **Eintrag entfernen** nimmt den Eintrag aus dem Verlauf; die Dateien bleiben.
 - **In den Papierkorb legen** entfernt den Eintrag und legt seine Dateien in den Papierkorb von macOS.
+
+**Teilen** öffnet das Teilen-Menü von macOS: Mail, Nachrichten, AirDrop und jede App, die sich dort anbietet, etwa
+WhatsApp oder Telegram. **Bild kopieren** legt das Bild in die Zwischenablage, um es in jede App einzufügen, auch in
+Signal oder Threema.
 
 Der Verlauf liegt in einem eigenen Ordner, der sich in den Einstellungen ändern lässt.
 
