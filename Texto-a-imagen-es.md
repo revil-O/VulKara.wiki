@@ -49,6 +49,11 @@ los ajustes, para poder comparar modelos con los mismos:
 - **Pasos, guidance, seed y tamaño** se quedan como están. Si difieren de lo que sugiere el modelo nuevo, aparece una
   **!** naranja sobre los controles deslizantes junto a **Valores del modelo**: el puntero sobre ella muestra la
   sugerencia (*Este modelo sugiere 4 pasos y guidance 0, 1024×1024*), y el botón la aplica.
+- **De dónde viene la sugerencia**: si la ficha del modelo los nombra, los pasos, la guidance, el sampler, el
+  recorrido de sigmas y el prompt negativo de su creador se leen al importarlo y pasan a ser los valores propios del
+  modelo; el aviso nombra entonces también el sampler (*Su creador recomienda el sampler DPM++ SDE Karras.*), y
+  **Valores del modelo** lo aplica con el resto. Un modelo cuya ficha no dice nada conserva los valores que VulKara
+  tiene para su familia.
 - **Los valores para los que el modelo no está hecho** reciben una **!** naranja junto a *Pasos* o *Guidance*, con un
   botón que aplica el valor propio del modelo: más del doble de los pasos para los que está hecho un modelo destilado
   (*Hecho para 4 pasos: más pasos tardan más sin dar una imagen mejor.*), guidance en un modelo que no tiene

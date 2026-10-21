@@ -49,6 +49,10 @@ mantém as definições, para que os modelos possam ser comparados com os mesmos
 - **Passos, guidance, seed e tamanho** ficam como estão. Quando diferem do que o novo modelo sugere, surge um **!**
   laranja por cima dos niveladores, ao lado de **Valores do modelo**: o cursor sobre ele mostra a sugestão (*Este
   modelo sugere 4 passos e guidance 0, 1024×1024*), e o botão aplica-a.
+- **De onde vem a sugestão**: se o cartão do modelo os nomear, os passos, a guidance, o sampler, o percurso de sigmas
+  e o prompt negativo de quem o fez são lidos na importação e passam a ser os valores próprios do modelo; o aviso
+  nomeia então também o sampler (*Quem o fez recomenda o sampler DPM++ SDE Karras.*), e **Valores do modelo**
+  aplica-o com o resto. Um modelo cujo cartão nada diga mantém os valores que o VulKara tem para a sua família.
 - **Valores para os quais o modelo não foi feito** recebem um **!** laranja ao lado de *Passos* ou *Guidance*, com um
   botão que aplica o valor próprio do modelo: passos acima do dobro do que um modelo destilado espera (*Feito para 4
   passos: mais passos demoram mais sem dar uma imagem melhor.*), guidance num modelo que não tem guidance (FLUX.1

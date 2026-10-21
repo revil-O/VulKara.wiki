@@ -47,6 +47,10 @@ settings, so that models can be compared with the same ones:
 - **Steps, guidance, seed and size** stay as they are. When they differ from what the new model suggests, an orange
   **!** appears above the sliders next to **Model defaults**: the pointer on it shows the suggestion (*This model
   suggests 4 steps and guidance 0, 1024×1024*), and the button sets it.
+- **Where the suggestion comes from**: when a model's card names them, the steps, guidance, sampler, sigma schedule
+  and negative prompt of its maker are read on import and become the model's own defaults; the hint then names the
+  sampler too (*Its maker recommends the sampler DPM++ SDE Karras.*), and **Model defaults** sets it with the rest. A
+  model whose card says nothing keeps the values VulKara holds for its family.
 - **Values the model is not made for** get an orange **!** next to *Steps* or *Guidance*, with a button that sets
   the model's own value: steps more than twice what a distilled model is made for (*Made for 4 steps: more take
   longer without a better picture.*), guidance on a model that has none (FLUX.1 [schnell], a distilled FLUX.2

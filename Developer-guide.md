@@ -96,6 +96,10 @@ VulKara has to work on a Mac mini M4 with 16 GB, not only on the 24 GB developme
 - Version in `package.json`, the dated `CHANGELOG.md` section, `tools/release.mjs`, the tag `vX.Y.Z` pushed, and the
   release on GitHub (and on the Gitea mirror) with the DMG and its SHA-256 in the notes.
 - Without the notarytool profile the DMG is signed but not notarized; the release notes say so.
+- The runtimes' Python packages are locked: every engine requirement is pinned (`==`) and every package of a runtime,
+  also the ones that only come in through others and ComfyUI's own, is fixed in `engines/<engine>/constraints.txt`.
+  A new version reaches users only through an accepted [dependency update](#dependency-updates) before the release
+  build; `tools/release.mjs` refuses to build otherwise (Pillow 13 broke mflux on a fresh install, 0.5.1_hf_1).
 
 ### Testing on the development Mac
 
@@ -356,6 +360,13 @@ the same API the pages use.
   without the Diffusers runtime it waits for a later start. To run it again after a detection change, raise the flag's
   number. `python main.py recheck_loras` without `--apply` prints what would change.
 
+`engines/diffusers/maker_settings.py` reads the settings a model's maker recommends out of its card (the Hugging Face
+README beside the model, a Civitai description already stored with it, and — only when `VK_HASH_LOOKUPS=1`, the
+"hash look-ups" setting — the Civitai page found by the file's SHA256): steps, guidance, sampler, sigma schedule and
+negative prompt. The importer calls it once per model and writes what it found into `manifest.maker` and over
+`manifest.defaults`. `python main.py maker_settings` reads the cards of every installed model again, `--dry` prints
+what would change.
+
 ### Adding an architecture
 
 1. `engines/diffusers/registry.py`: an `ARCHS` entry (family, label, pipelines, denoiser, base repository, dtype,
@@ -427,7 +438,7 @@ the same API the pages use.
 - Every measurement (a benchmark, a profile, a live result on the Mac mini) is recorded in
   [docs/MEASUREMENTS.md](https://github.com/revil-O/VulKara/blob/main/docs/MEASUREMENTS.md) with date, machine and conclusion, and that file is read before anything
   is measured again.
-- Every own source file starts with `SPDX-License-Identifier: AGPL-3.0-or-later` and the copyright line
+- Every own source file starts with `SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0` and the copyright line
   (a new file gets the same two lines). Third-party code that lives in the tree
   (`engines/diffusers/ddcolor`) keeps its own notice and licence file instead.
 
@@ -707,9 +718,9 @@ preview (a click opens one large, the arrow keys step through its tip's row); th
 
 ## The edition
 
-`src/shared/edition.ts` describes what the build offers. VulKara is free software, so there is one edition with
-everything; the switches (`comfyui`, `explicitContent`, `commercialModelsOnly`) stay in place so that a restricted
-build remains possible without touching the pages.
+`src/shared/edition.ts` describes what the build offers. VulKara is published free of charge, so there is one edition
+with everything; the switches (`comfyui`, `explicitContent`, `commercialModelsOnly`) stay in place so that a
+restricted build remains possible without touching the pages.
 
 ## Release
 
@@ -719,6 +730,9 @@ node tools/release.mjs
 
 The script runs these steps in order:
 
+0. `tools/check_pins.py`: every runtime package locked, and the lock is exactly what the runtimes on this Mac hold
+   (the ones the tests and test pictures ran on). Runs also with `--skip-checks`; see
+   [Dependency updates](#dependency-updates).
 1. Type check, tests and `tools/check_clean.py` (`--skip-checks` leaves them out).
 2. The notices of the bundled packages, `electron-vite build`, then electron-builder (an unsigned app bundle). Old
    release output in `dist/` is removed first, except `dist/dev`, the bundle of `npm run start:app`.
@@ -742,6 +756,37 @@ Gatekeeper judges a build.
 
 After adding models to `src/shared/data/curated_models.json`, run `npm run licenses` to update the licence data. After
 changing dependencies, run `npm run notices` to update the package licences.
+
+## Dependency updates
+
+The runtimes install a locked set: `engines/<engine>/requirements.txt` pins the direct packages, and
+`engines/<engine>/constraints.txt` every package of the runtime (`uv pip install -c`, also for ComfyUI's own
+`requirements.txt` and for **Update** in Settings → Runtimes). A fresh install today gets the same packages as one a
+month ago, and a new release of any package — direct or not — can not reach a user before it was accepted.
+
+Installing and **Update** sync a runtime to its lock (`uv pip sync`): packages that are not in it are removed, so a
+runtime an untested release had reached is whole again without deleting it. `runtime.json` keeps a fingerprint of the
+lock (and of the pinned ComfyUI); at every start `repairRuntimes()` syncs an installed runtime whose fingerprint is
+missing or another (installed by an earlier version) before a job can use it.
+
+A dependency changes only like this, before the release build:
+
+1. Raise the pin in `requirements.txt` (or add the package), then **Update** the runtime on the development Mac
+   (Settings → Runtimes), so it resolves the new set.
+2. Accept it: the engine tests (`python -m pytest` in `engines/diffusers`), and per changed runtime at least one
+   picture or video with a model of each family it runs, on the 16 GB plan too where streaming is involved.
+3. Lock it: `python3 tools/lock_runtimes.py <runtime>` freezes the accepted runtime into `constraints.txt` and the
+   pins. Review the diff (what moved, which majors), note the change in `CHANGELOG.md`, commit.
+
+`tools/check_pins.py` (step 0 of the release, and `src/main/runtime_lock.test.ts` in every `npm test`) fails when a
+requirement is not pinned, when the pins and the lock disagree, or when an installed runtime holds anything other
+than the lock — a lock edited by hand without installing and testing it does not get through. What newer versions
+exist for a runtime (candidates for the next accepted update):
+
+```bash
+~/Library/Application\ Support/VulKara/runtimes/bin/uv pip list --outdated \
+  --python ~/Library/Application\ Support/VulKara/runtimes/mlx/venv/bin/python
+```
 
 ## Landing page and release automation
 
@@ -770,6 +815,7 @@ prints `clean`, or the matches; any match makes the release fail.
 
 ## Licence
 
-GNU Affero General Public License v3.0 or later, see [LICENSE](https://github.com/revil-O/VulKara/blob/main/LICENSE): changes that are passed on or offered over
-a network stay under the same licence. Third-party components: [THIRD_PARTY_NOTICES.txt](https://github.com/revil-O/VulKara/blob/main/THIRD_PARTY_NOTICES.txt).
-Contributions are welcome under the same licence; see [CONTRIBUTING.md](https://github.com/revil-O/VulKara/blob/main/CONTRIBUTING.md).
+PolyForm Noncommercial License 1.0.0, see [LICENSE](https://github.com/revil-O/VulKara/blob/main/LICENSE): use, changes and sharing for any noncommercial
+purpose; commercial use is not allowed. Earlier versions keep the licence they were released under (see the
+changelog). Third-party components: [THIRD_PARTY_NOTICES.txt](https://github.com/revil-O/VulKara/blob/main/THIRD_PARTY_NOTICES.txt). Contributions are welcome
+under the terms in [CONTRIBUTING.md](https://github.com/revil-O/VulKara/blob/main/CONTRIBUTING.md).
