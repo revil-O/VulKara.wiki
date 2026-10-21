@@ -12,7 +12,7 @@ VulKara is free. It runs on every Mac with Apple silicon (M1 or newer) and is tu
 with 16 GB runs SDXL, FLUX.2 [klein], Z-Image and, streamed from the SSD, even the large FLUX.1 and Qwen-Image models.
 
 [Download the latest release](https://github.com/revil-O/VulKara/releases) · [Source code](https://github.com/revil-O/VulKara) ·
-[Changelog](https://github.com/revil-O/VulKara/blob/main/CHANGELOG.md) · [Buy Me a Coffee](https://buymeacoffee.com/revil.0)
+[Changelog](https://github.com/revil-O/VulKara/blob/main/CHANGELOG.md) · [Buy Me a Coffee](https://buymeacoffee.com/revil.0) · [Discord](https://discord.gg/SDnSHZfQY)
 
 ## What it does
 
