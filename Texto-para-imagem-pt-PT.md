@@ -11,6 +11,15 @@ fila. Clique numa miniatura para a abrir na [vista grande](A-vista-grande-pt-PT#
 - Uma miniatura de tarefa mostra o essencial. O cursor sobre o seu **ⓘ** abre todos os detalhes: o prompt completo,
   tamanho, passos e seed, uma nota sobre como foi feita e o erro completo de uma tarefa que falhou.
 - Um **ⓘ** numa imagem abre a respetiva nota da mesma forma, por exemplo quando foi feita com Diffusers em vez de MLX.
+- **Ampliador de prompt** (FLUX 3 Image Klein, Texto para imagem, ao lado de Gerar): o FLUX 3 foi treinado com
+  descrições completas de cenas; o ampliador da Black Forest Labs (4 bits, MLX) escreve primeiro uma a partir do seu
+  prompt – tema, ambiente, luz, câmara, cores. Um prompt que já é uma descrição completa segue como está, tal como o
+  de uma edição com imagem. É transferido uma vez (5,7 GB) com o botão ao lado da opção ou na página Modelos (modelos
+  auxiliares); ocupa a memória só para o prompt (cerca de 30 s) e depois é libertado, e a descrição que escreveu
+  passa a ser a nota da imagem.
+
+  ![Texto para imagem com FLUX 3: a opção Ampliador de prompt ao lado de Gerar](images/screenshots/pt-PT/generate_upsampler.jpg)
+
 - **Selo de IA da UE** (ao lado de Gerar): coloca, de forma visível, o ícone da Comissão Europeia para conteúdo de IA
   no canto inferior direito de cada imagem. *AI GENERATED* para imagens feitas a partir de um prompt (Texto, Ilusão),
   *AI MODIFIED* quando uma imagem sua é alterada (Imagem, Inpainting), ou o *AI* redondo. **Tom automático** utiliza o
@@ -38,7 +47,7 @@ fila. Clique numa miniatura para a abrir na [vista grande](A-vista-grande-pt-PT#
 | **Sampler** | depende da família | O método que remove o ruído passo a passo. *Predefinido* é o do próprio modelo. A segunda lista define o escalonamento do ruído (Karras, Exponential, Beta); fica desativada enquanto o sampler é *Predefinido*. |
 | **Seed** | número ou vazio | A mesma seed com as mesmas definições dá a mesma imagem. Vazio significa aleatório; o botão do dado volta a aleatório. |
 | **Imagens** | 1–20 | Quantas imagens são feitas, cada uma com a sua própria seed. |
-| **LoRAs** | até 3 | Complementos que ensinam ao modelo um estilo, uma pessoa ou um objeto, cada um com o seu próprio peso (−2 a 2). Só são oferecidas LoRAs da família do modelo. |
+| **LoRAs** | até 3 | Complementos que ensinam ao modelo um estilo, uma pessoa ou um objeto, cada um com o seu próprio peso (−2 a 2; os botões − e + ao lado mudam em décimas, também no telemóvel). Só são oferecidas LoRAs da família do modelo. |
 | **Fora da imagem** | texto | O prompt negativo: o que não deve aparecer. Só aparece quando o modelo o suporta. |
 
 ### Mudar de modelo

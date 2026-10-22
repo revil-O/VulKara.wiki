@@ -3,7 +3,7 @@
 ![LoRAs](images/screenshots/lora.jpg)
 
 A LoRA is a small add-on (usually 20–400 MB) that teaches a model a style, a character or an object. The LoRA page
-shows all installed LoRAs, sorted by family (SD 1.x, SDXL, SD 3.5, FLUX.1, Chroma, FLUX.2, Krea 2 …). You can filter them by
+shows all installed LoRAs, sorted by family (SD 1.x, SDXL, SD 3.5, FLUX.1, Chroma, FLUX.2, FLUX 3, Krea 2 …). You can filter them by
 family and search their names, trigger words and categories.
 
 **The panel of a LoRA:**

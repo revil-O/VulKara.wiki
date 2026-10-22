@@ -4,7 +4,7 @@
 
 Una LoRA es un pequeño complemento (normalmente de 20–400 MB) que enseña a un modelo un estilo, un personaje o un objeto.
 La página LoRA muestra todas las LoRAs instaladas, ordenadas por familia (SD 1.x, SDXL, SD 3.5, FLUX.1, Chroma, FLUX.2,
-Krea 2 …). Puedes filtrarlas por familia y buscar en sus nombres, palabras clave y categorías.
+FLUX 3, Krea 2 …). Puedes filtrarlas por familia y buscar en sus nombres, palabras clave y categorías.
 
 **El panel de una LoRA:**
 

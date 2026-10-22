@@ -11,6 +11,15 @@ running job shows its progress on its tile, and a waiting job shows its place in
 - A job tile shows the essentials. The pointer on its **ⓘ** opens all details: the full prompt, size, steps and seed,
   a note on how it was made, and the whole error of a failed job.
 - An **ⓘ** on a picture opens its note the same way, for example when it was made with Diffusers instead of MLX.
+- **Prompt upsampler** (FLUX 3 Image Klein, Text to image, next to Generate): FLUX 3 is trained on full scene
+  descriptions; the upsampler, Black Forest Labs' own (4 bit, MLX), first writes one from your prompt – subject,
+  setting, light, camera, colours. A prompt that already is a full description goes as written, and so does the
+  prompt of an edit with a picture. It is downloaded once (5.7 GB) with the button next to the option or on the
+  Models page (Helper models); it is loaded only for the prompt (about 30 s) and freed again, and the description it
+  wrote becomes the picture's note.
+
+  ![Text to image with FLUX 3: the Prompt upsampler option next to Generate](images/screenshots/generate_upsampler.jpg)
+
 - **EU AI label** (next to Generate): puts the European Commission's icon for AI content into the lower right corner
   of each picture, visibly. *AI GENERATED* for pictures made from a prompt (Text, Illusion), *AI MODIFIED* where a
   picture of yours is changed (Image, Inpaint), or the round *AI*. **Auto tone** takes the black icon on a light corner
@@ -36,7 +45,7 @@ running job shows its progress on its tile, and a waiting job shows its place in
 | **Sampler** | depends on the family | The method that removes noise step by step. *Default* is the model's own. The second list sets the noise schedule (Karras, Exponential, Beta); it is off while the sampler is *Default*. |
 | **Seed** | number or empty | The same seed with the same settings gives the same picture. Empty means random; the dice button sets it back to random. |
 | **Pictures** | 1–20 | How many pictures are made, each with its own seed. |
-| **LoRAs** | up to 3 | Add-ons that teach the model a style, person or object, each with its own weight (−2 to 2). Only LoRAs of the model's family are offered. |
+| **LoRAs** | up to 3 | Add-ons that teach the model a style, person or object, each with its own weight (−2 to 2; the − and + next to it step it by a tenth, also on a phone). Only LoRAs of the model's family are offered. |
 | **Not in the picture** | text | The negative prompt: what should not appear. Only shown when the model supports one. |
 
 ### Switching the model

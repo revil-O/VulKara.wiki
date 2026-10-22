@@ -29,7 +29,7 @@ A página Início mostra três passos. Cada passo recebe uma marca de verificaç
 
 1. **Instalar um runtime** (Definições → Runtimes). Um runtime é o software que executa os modelos. Comece pelo
    **Diffusers (Apple GPU)**: executa a maioria dos modelos e também o importador, a deteção de pose e o filtro de
-   conteúdo. O **MLX** é mais rápido para modelos FLUX e Z-Image e é o único runtime para Krea 2 e Ideogram 4. O **ComfyUI** é opcional
+   conteúdo. O **MLX** é mais rápido para modelos FLUX e Z-Image e é o único runtime para Krea 2, Ideogram 4 e FLUX 3 Image Klein. O **ComfyUI** é opcional
    e necessário para vídeo, ampliação e modelos Anima.
 2. **Obter um modelo** (Modelos → Recomendados). Para uma primeira experiência, utilize o *SDXL 1.0* ou o *DreamShaper XL v2 Turbo*
    num Mac com 16 GB de memória, ou o *Stable Diffusion 1.5* num com 8 GB.
@@ -42,6 +42,6 @@ Por baixo dos passos, a página conta os runtimes, modelos e LoRAs instalados.
 O menu no canto superior direito escolhe o idioma da app (*Sistema*, English, Deutsch, Español, Português (Brasil), Português (Portugal)), a mesma
 opção de **Definições → Aspeto → Idioma**.
 
-**Requisitos do sistema:** macOS em Apple silicon (M1 ou posterior), pelo menos 8 GB de memória (16 GB ou mais para
+**Requisitos do sistema:** macOS 14 (Sonoma) ou posterior em Apple silicon (M1 ou posterior), pelo menos 8 GB de memória (16 GB ou mais para
 SDXL, 32 GB ou mais para os modelos FLUX grandes) e espaço livre no SSD para os runtimes (cerca de 1–1,5 GB cada) e
 para os modelos (2–35 GB cada).
