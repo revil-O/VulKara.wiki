@@ -12,7 +12,7 @@ Every finished job, newest first, with all its settings.
 
 The panel of a single entry shows the picture large (up to half the window wide), and below it, in the left third, all its
 buttons one under the other: **Favourite**, **Save as**, **Show in Finder**, **Share** and **Copy picture** for each picture, then
-the three buttons of the entry. Beside them are the settings, the prompt and the negative prompt. While the large view
+the three buttons of the entry. Beside them, behind a line, are the settings, then the prompt and the negative prompt under headings of their own. While the large view
 is open, the panel shows only the buttons.
 
 - **Use these settings** puts prompt, model, style, size, seed, LoRAs and all other settings back into the page the

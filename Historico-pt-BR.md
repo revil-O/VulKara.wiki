@@ -12,7 +12,7 @@ Todas as tarefas concluídas, as mais recentes primeiro, com todos os ajustes.
 
 O painel de um item mostra a imagem grande (até metade da largura da janela) e, abaixo dela, no terço esquerdo,
 todos os seus botões, um embaixo do outro: **Favorito**, **Salvar como**, **Mostrar no Finder**, **Compartilhar** e **Copiar imagem** para cada
-imagem, depois os três botões do item. Ao lado ficam os ajustes, o prompt e o prompt negativo. Enquanto a
+imagem, depois os três botões do item. Ao lado, separados por uma linha, ficam os ajustes e depois o prompt e o prompt negativo, cada um com seu título. Enquanto a
 visualização grande está aberta, o painel mostra só os botões.
 
 - **Usar estes ajustes** devolve prompt, modelo, estilo, tamanho, seed, LoRAs e todos os outros ajustes à página de

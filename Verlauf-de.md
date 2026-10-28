@@ -12,7 +12,7 @@ Jeder fertige Auftrag, der neueste zuerst, mit allen seinen Einstellungen.
 
 Das Feld eines einzelnen Eintrags zeigt das Bild groß (bis zur halben Fensterbreite) und darunter im linken Drittel alle
 seine Tasten untereinander: **Favorit**, **Speichern unter**, **Im Finder anzeigen**, **Teilen** und **Bild kopieren** für
-jedes Bild, dann die drei Tasten des Eintrags. Daneben stehen die Einstellungen, der Prompt und der negative Prompt.
+jedes Bild, dann die drei Tasten des Eintrags. Daneben stehen, durch eine Linie getrennt, die Einstellungen, dann Prompt und negativer Prompt unter eigenen Überschriften.
 Solange die große Ansicht offen ist, zeigt das Feld nur die Tasten.
 
 - **Diese Einstellungen verwenden** übernimmt Prompt, Modell, Stil, Größe, Seed, LoRAs und alle anderen Einstellungen
