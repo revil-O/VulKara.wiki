@@ -4,10 +4,29 @@
 
 - **Hardware**: este Mac tal como os motores o veem. O chip com os seus núcleos de desempenho e de eficiência, a
   memória unificada e a parte dela que o Metal deixa um processo utilizar (o orçamento da GPU, cerca de três quartos), os núcleos
-  da GPU, um **monitor de recursos** (a memória que o VulKara e os seus motores ocupam, o que o sistema utiliza, a CPU e a GPU tal como o respetivo controlador as indica, a cada dois segundos),
+  da GPU, um **monitor de recursos** (a memória que o VulKara e os seus motores ocupam, o que o sistema utiliza, a CPU e a GPU tal como o respetivo controlador as indica, o swap no SSD, a cada dois segundos),
   as caches do streaming do SSD com o espaço livre no respetivo disco e os **limites de segurança** de Definições → Motor:
   memória mantida livre, streaming do SSD, cache de passos, runtime preferido. **Copiar informações** coloca tudo isto na
   área de transferência, para um relatório de erro.
+  **Benchmark** mede um modelo neste Mac: escolha o modelo, um tamanho (o dele, 512, 768 ou 1024 px) e de uma a três
+  imagens, depois **Medir**. As imagens passam pela fila com os passos, a orientação e o sampler do modelo e o mesmo
+  prompt e a mesma seed para todos os modelos; a primeira também carrega o modelo. A tabela mostra os segundos por
+  passo, a imagem inteira (a primeira com o carregamento), a memória máxima do VulKara com os seus motores (como o macOS
+  a conta, com o que a GPU ocupa) e do sistema e o swap que a
+  imagem adicionou (destacado a partir de 0,5 GB: a memória ficou curta e cada passo fica mais lento), e numa coluna própria as
+  etapas por que o motor passou (passagem para Diffusers, preparação do streaming do SSD, quantização, carregamento,
+  geração), cada uma com o seu tempo; uma percentagem que sobe fica numa só linha. *Bits* mostra em que tamanho correu
+  cada parte do modelo (transformer 8 bits, codificador de texto 4 bits, um tipo GGUF como Q8_0, em streaming do SSD).
+  Os distintivos (i) indicam os limites: o MLX conta a maior parte do carregamento em *A gerar*, o Diffusers só indica
+  as partes do plano de memória. Também aparece o que teve de ser lido de novo enquanto a imagem era feita: em
+  *Memória*, quanto o Mac leu dos discos e de volta do swap, e entre as etapas o tempo em que os passos esperaram por
+  blocos de um modelo em streaming do SSD. *Motor no máximo* é o pico do próprio motor para a imagem (tal como o macOS o conta para os processos do motor) ao lado do que o plano de memória esperava (*previsto*); mais de 0,5 GB acima do plano fica marcado. Antes de cada imagem os motores comparam o plano com a memória livre nesse momento: o MLX descodifica a imagem em mosaicos quando não caberia de uma só vez (sem diferença visível), e uma imagem a que ainda assim falta memória indica na tarefa quanta estava livre.
+  Cada medição é um bloco próprio com tamanho e bits, tempo, memória e etapas
+  lado a lado. **Parar** (ou Cancelar na barra de tarefas) para todas as imagens do benchmark; medições paradas saem da
+  lista, pois não mediram nada por inteiro. **Copiar como tabela** coloca as medições na área de transferência como
+  tabela Markdown com o chip e a respetiva memória. Cada medição indica a versão da app e o estado do código com que foi
+  compilada (commit, + com alterações não confirmadas, hora da compilação), para que medições de versões diferentes não
+  se misturem. As imagens ficam no histórico.
 
 - **Registos**: o que os motores e instaladores comunicam, cada linha com data e hora. As transferências concluídas
   mostram tamanho e velocidade. **Copiar tudo** copia as linhas desta sessão tal como estão. Cada arranque do VulKara

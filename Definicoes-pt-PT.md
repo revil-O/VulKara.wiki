@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | **Diffusers (Apple GPU)** | ~0,9 GB | SD 1.x/2.x, SDXL, SD 3.5, FLUX.1, Chroma, FLUX.2, Qwen-Image e Qwen-Image 2.1, Z-Image, ficheiros GGUF e FP8, LoRAs, ControlNet; também o importador, a deteção de pose, a restauração de fotografias e o filtro de conteúdo. O Qwen-Image 2.1 precisa do diffusers 0.41: um runtime instalado antes disso avisa e recebe-o com **Atualizar** |
 | **MLX** | ~1 GB | modelos FLUX e Z-Image (como repositório, texto para imagem), em geral mais rápidos e mais leves; Krea 2, Ideogram 4 e FLUX 3 Image Klein |
-| **ComfyUI** | ~1,5 GB | opcional: Anima, vídeo com Wan, ampliação |
+| **ComfyUI** | ~1,5 GB | opcional: Anima, Lumina 2, Pony V7, vídeo com Wan, ampliação |
 
 Cada runtime é um ambiente Python separado na pasta de runtimes. **Atualizar** volta a instalá-lo com os pacotes com
 que esta versão do VulKara foi testada: cada pacote numa versão fixa, por isso uma nova versão de algum deles não o
@@ -57,6 +57,12 @@ de definir uma pasta; **Predefinida** volta à pasta predefinida.
 - **Carregar modelos grandes parte a parte a partir do SSD**: *Quando necessário* (predefinição), *Sempre* ou *Nunca*. Permite
   executar modelos que não cabem na memória, a uma velocidade inferior; consulte [streaming do SSD](Modelos-pt-PT#adicionar). O local dos blocos é
   definido em Pastas → *Cache do streaming do SSD*.
+- **ComfyUI: carregar modelos GGUF por partes a partir do SSD**: ligado (predefinição). Um modelo do ComfyUI em GGUF
+  (Pony V7, Wan 2.2 14B) que não cabe na memória ao lado do codificador de texto, como em Macs com 16 GB, mantém só
+  uma parte na memória e lê o resto do ficheiro em cada passo. Medido com o Pony V7 (Q8_0, 1024 px): em 16 GB cerca de
+  88 s por passo em vez de 225 s com o modelo inteiro na memória (o macOS recorre à troca); em 24 GB o modelo cabe e
+  é carregado inteiro (44 s; por partes demoraria 50 s). Os modelos que cabem não são afetados; os safetensors são
+  sempre lidos inteiros.
 - **Cache de passos**: *Desativado* (predefinição), *Leve* ou *Forte*. Os passos que mal mudam a imagem reaproveitam o
   passo anterior em vez de serem calculados por completo; um modelo em streaming nem sequer lê esses blocos do SSD.
   FLUX.1 [dev] com 28 passos: *Leve* reaproveita cerca de 5 passos (cerca de 1,2× mais rápido, a imagem praticamente
@@ -123,10 +129,12 @@ ver e transferir imagens prontas no histórico. Só este Mac faz o cálculo; nad
   ligação.
 
 Um navegador mostra apenas as páginas para gerar e acompanhar — Texto, Imagem, Vídeo, Ilusão, Inpainting, Pose, LoRA,
-Histórico (ver, marcar como favorito, eliminar), Favoritos, Dicas, Alterações. As páginas que pertencem ao Mac ficam
-lá (Definições, Modelos, Treino, Melhorar, Ampliar, Restaurar, Tela, Hardware, Registos, Licenças, Acerca de): um
-navegador não pode alterar definições, instalar modelos ou runtimes, nem aceder a qualquer ficheiro do Mac além das
-imagens que lhe são mostradas. Cada dispositivo mantém o seu próprio idioma, escolhido no navegador; o idioma do Mac
+Modelos, Histórico (ver, marcar como favorito, eliminar), Favoritos, Dicas, Alterações. Em **Modelos** escolhe,
+procura (*Encontrar modelos*, *Encontrar LoRAs*) e instala modelos e LoRAs de *Recomendados*, do Hugging Face e do
+Civitai; adicionar ficheiros do Mac, mudar o nome, exportar e remover fica no Mac, tal como os modelos auxiliares. As
+restantes páginas que pertencem ao Mac ficam lá (Definições, Treino, Melhorar, Ampliar, Restaurar, Tela, Hardware,
+Registos, Licenças, Acerca de): um navegador não pode alterar definições, instalar runtimes, nem aceder a qualquer
+ficheiro do Mac além das imagens que lhe são mostradas. Cada dispositivo mantém o seu próprio idioma, escolhido no navegador; o idioma do Mac
 não é alterado. No navegador, **Partilhar** abre o menu de partilha do telemóvel (WhatsApp, Signal, Telegram,
 Threema, Mail …) e **Copiar imagem** também fica disponível, ambos só por HTTPS; com o HTTPS desativado os botões não
 aparecem.

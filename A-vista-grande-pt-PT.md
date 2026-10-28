@@ -2,7 +2,7 @@
 
 ![Vista grande](images/screenshots/pt-PT/viewer.jpg)
 
-Clicar num resultado abre-o numa **janela própria**. Pode manter várias vistas grandes abertas ao lado da app. Quando a
+Clicar num resultado abre-o numa **janela própria**. Podem estar abertas várias vistas grandes ao mesmo tempo; voltar à janela principal fecha-as todas. Quando a
 app está em ecrã completo, a vista grande abre como uma janela sobre ela, no mesmo espaço (em vez de um espaço de ecrã
 completo próprio sem barra de título), pelo que nunca deixa a app fora de alcance.
 

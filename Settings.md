@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | **Diffusers (Apple GPU)** | ~0.9 GB | SD 1.x/2.x, SDXL, SD 3.5, FLUX.1, Chroma, FLUX.2, Qwen-Image and Qwen-Image 2.1, Z-Image, GGUF and FP8 files, LoRAs, ControlNet; also the importer, pose detection, photo restoration and the content filter. Qwen-Image 2.1 needs diffusers 0.41: a runtime installed before that says so and gets it with **Update** |
 | **MLX** | ~1 GB | FLUX models and Z-Image (as a repository, text to image), usually faster and leaner; Krea 2, Ideogram 4 and FLUX 3 Image Klein |
-| **ComfyUI** | ~1.5 GB | optional: Anima, Wan video, upscaling |
+| **ComfyUI** | ~1.5 GB | optional: Anima, Lumina 2, Pony V7, Wan video, upscaling |
 
 Each runtime is a separate Python environment in the runtimes folder. **Update** installs it again with the packages
 this VulKara version was tested with — every package at a fixed version, so a new release of one of them can not
@@ -55,6 +55,11 @@ All folders can be on an external drive. **Choose** opens the macOS folder dialo
 - **Load large models piece by piece from the SSD**: *When needed* (default), *Always* or *Never*. Lets models run
   that do not fit into memory, at lower speed; see [SSD streaming](Models#add). Where the blocks go is set under Folders →
   *SSD streaming cache*.
+- **ComfyUI: load GGUF models piece by piece from the SSD**: on (default). A ComfyUI model in GGUF (Pony V7, Wan
+  2.2 14B) that does not fit into memory beside its text encoder, as on Macs with 16 GB, keeps only part of itself in
+  memory and reads the rest from its file for each step. Measured with Pony V7 (Q8_0, 1024 px): on 16 GB about 88 s
+  per step instead of 225 s with the whole model in memory (macOS swaps); on 24 GB the model fits and loads whole
+  (44 s; piece by piece it would take 50 s). Models that fit are not affected; safetensors are always read whole.
 - **Step caching**: *Off* (default), *Light* or *Strong*. Steps that barely change the picture reuse the step before
   instead of being computed in full; a streamed model does not even read those blocks from the SSD. FLUX.1 [dev]
   with 28 steps: *Light* reuses about 5 steps (about 1.2× faster, the picture practically the same), *Strong* about
@@ -116,9 +121,11 @@ internet.
   once — the old links stop working and the other devices need the new link.
 
 A browser shows only the pages for generating and watching — Text, Image, Video, Illusion, Inpaint, Pose, LoRA,
-History (view, favourite, delete), Favorites, Tips, Changelog. The pages that belong on the Mac stay there (Settings,
-Models, Training, Enhance, Upscale, Restore, Canvas, Hardware, Logs, Licenses, About): a browser cannot change
-settings, install models or runtimes, or reach any file on the Mac other than the pictures it is shown. Each device
+Models, History (view, favourite, delete), Favorites, Tips, Changelog. On **Models** it chooses, finds (*Find models*,
+*Find LoRAs*) and installs models and LoRAs from *Recommended*, Hugging Face and Civitai; adding files of the Mac,
+renaming, exporting and removing stay on the Mac, as do helper models. The other pages that belong on the Mac stay
+there (Settings, Training, Enhance, Upscale, Restore, Canvas, Hardware, Logs, Licenses, About): a browser cannot change
+settings, install runtimes, or reach any file on the Mac other than the pictures it is shown. Each device
 keeps its own language, chosen in the browser; the Mac's own language is untouched. In the browser, **Share** opens
 the phone's share sheet (WhatsApp, Signal, Telegram, Threema, Mail …) and **Copy picture** is there as well, both
 only over HTTPS; with HTTPS switched off the buttons are not shown.

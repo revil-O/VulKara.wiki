@@ -2,8 +2,8 @@
 
 ![Visualização grande](images/screenshots/pt-BR/viewer.jpg)
 
-Clicar em um resultado o abre em uma **janela própria**. Você pode manter várias visualizações grandes abertas ao lado
-do app. Quando o app está em tela cheia, a visualização grande abre como uma janela sobre ele, no mesmo espaço (em vez
+Clicar em um resultado o abre em uma **janela própria**. Várias visualizações grandes podem ficar abertas ao
+mesmo tempo; voltar para a janela principal fecha todas. Quando o app está em tela cheia, a visualização grande abre como uma janela sobre ele, no mesmo espaço (em vez
 de um espaço de tela cheia próprio sem barra de título), assim ela nunca deixa o app fora de alcance.
 
 - **←/→** (ou as setas nas laterais) vão para a imagem anterior ou seguinte da mesma página.

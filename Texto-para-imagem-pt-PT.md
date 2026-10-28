@@ -72,6 +72,9 @@ mantém as definições, para que os modelos possam ser comparados com os mesmos
   que o tenha alterado entretanto.
 - **Sampler**: o sampler escolhido continua escolhido. Um modelo que não o tem é executado com o sampler predefinido; um
   **!** laranja ao lado de *Sampler* avisa disso quando o cursor está sobre ele. Voltar ao modelo anterior repõe-no.
+- **Só os samplers do criador**: quando o cartão do modelo indica os samplers com que o criador o usa, a lista mostra
+  só esses, com *Predefinido* (o recomendado) primeiro; um (i) ao lado de *Sampler* avisa disso. Um cartão que não
+  indica nenhum mantém a lista completa.
 - O que o novo modelo não aceita é retirado: LoRAs de outra família e um tipo de controlo que ele não tem. O prompt
   negativo próprio de um modelo só é preenchido quando o campo está vazio.
 - Um modelo que a app reconheceu, mas ainda não consegue executar, avisa disso na página antes de qualquer coisa ser

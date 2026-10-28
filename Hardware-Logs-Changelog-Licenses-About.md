@@ -4,10 +4,27 @@
 
 - **Hardware**: this Mac as the engines see it. The chip with its performance and efficiency cores, the unified
   memory and the share of it Metal lets one process use (the GPU budget, about three quarters), the GPU cores, a
-  **resource monitor** (the memory VulKara and its engines hold, what the system uses, the CPU and the GPU as its driver reports it, every two seconds),
+  **resource monitor** (the memory VulKara and its engines hold, what the system uses, the CPU and the GPU as its driver reports it, the swap on the SSD, every two seconds),
   the SSD streaming caches with the room left on their disk, and the **guard rails** from Settings → Engine: memory
   kept free, SSD streaming, step caching, preferred runtime. **Copy info** puts all of it on the clipboard, for a bug
   report.
+  **Benchmark** measures one model on this Mac: choose it, a size (its own, 512, 768 or 1024 px) and one to three
+  pictures, then **Measure**. The pictures run through the queue with the model's own steps, guidance and sampler and
+  the same prompt and seed for every model; the first one also loads the model. The table shows the seconds per step, the
+  whole picture (the first one with loading), the most memory VulKara with its engines (as macOS counts it, with what
+  the GPU holds) and the system used, and the swap the picture
+  added (marked from 0.5 GB: memory ran short and every step is slower), and in a column of its own the
+  phases the engine went through (handing over to Diffusers, preparing SSD streaming, quantizing, loading, generating),
+  each with its time; a percentage that counts up stays one line. *Bit size* shows what each part of the model ran in
+  (transformer 8 bit, text encoder 4 bit, a GGUF type such as Q8_0, streamed from the SSD). The (i) badges tell the
+  limits: MLX counts most of its loading in *Generating*, Diffusers lists only the parts its memory plan counts. What
+  had to be read again while the picture was made shows too: under *Memory* how much the Mac read from its disks and
+  back from the swap, and among the phases the time the steps waited for blocks of a model streamed from the SSD.
+  *Engine at most* is the engine's own peak for the picture (as macOS counts it for the engine's processes) beside what its memory plan expected (*planned*); more than 0.5 GB over the plan is marked. Before each picture the engines hold their plan against the memory free at that moment: MLX decodes the picture in tiles when it would not fit in one piece (no visible difference), and a picture still short of memory says in its job how much was free.
+  Each run is a block of its own with size and bit size, time, memory and phases side by side. **Stop** (or Cancel in
+  the job bar) stops all pictures of the benchmark; stopped runs leave the list, as they measured nothing whole. **Copy as table** puts the runs on the clipboard as a Markdown table with the chip and its
+  memory. Each run notes the app version and the code state it was built from (commit, + for uncommitted changes, build
+  time), so runs of different versions stay apart. The pictures are kept in the history.
 
 - **Logs**: what the engines and installers report, each line with date and time. Finished downloads show their size
   and speed. **Copy all** copies the lines of this session as they are. Every start of VulKara writes a log file

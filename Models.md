@@ -4,7 +4,9 @@
 fits only streamed from the SSD shows *SSD streaming* with a **!**.
 
 The Models page has three tabs: **Installed**, **Recommended** and **Add**. Downloads and imports run one after the
-other and are shown at the top of the page with their progress.
+other and are shown at the top of the page with their progress. Models and LoRAs are only installed while the models
+disk has at least 50 GB free; with less, the import is refused and says how much is free (the finders mark such cards
+and do not install them).
 
 ### Installed
 
@@ -71,6 +73,9 @@ the memory their plan was made for.
 | FLUX 3 Image Klein (distilled, Base) | MLX (flux3-mlx) | Black Forest Labs' repository (18.9 GB download, about 19 GB RAM) or VisualInference's MLX repositories in 6 bit (8.4 GB, runs on 16 GB Macs) and 8 bit (9.6 GB); distilled: 16 steps without guidance, Base: 50 steps with guidance 3.5; image to image takes the picture as a reference; LoRAs in Black Forest Labs', diffusers and kohya names; about 6 minutes per picture at 1024 px on an M2 with 24 GB | no / with conditions (below USD 5 million revenue, content filter and AI disclosure) |
 | Ideogram 4 | MLX | refuses nudity by itself | no / no |
 | Anima | ComfyUI | | no / yes |
+| Lumina 2 (NetaYume, Neta Lumina) | ComfyUI | the system prompt the model expects goes before the prompt by itself (the anime fine-tunes use their own); about 30 s per step at 1024 px on an M2 with 24 GB | yes / yes (Apache 2.0) |
+| ERNIE-Image (Turbo, SFT) | MLX | strong on text in pictures, posters and comics; Turbo 8 steps without guidance, about 6 minutes per picture at 1024 px (4 bit) on an M2 with 24 GB; the repository's prompt enhancer (7 GB) is not downloaded; text to image | yes / yes (Apache 2.0) |
+| AuraFlow, Pony V7 | ComfyUI; the repository Diffusers | on ComfyUI the transformer as GGUF (Pony's Q8_0 / Q4_0); prompts padded to 768 tokens as in Pony's workflow; about 50 s per step at 1024 px on an M2 with 24 GB; the repositories (fal/AuraFlow-v0.3, purplesmartai/pony-v7-base) on Diffusers, there 8 bit on 16 GB; LoRAs for ComfyUI work on both | with conditions (Pony License) |
 | Wan 2.2 5B / 14B (video) | ComfyUI | Image to video | yes / yes (Apache 2.0) |
 
 The Licenses page has the full terms. *Preferred runtime* in Settings decides between Diffusers and MLX where both can
@@ -105,6 +110,23 @@ adult or tags or names so, and Hugging Face repositories tagged *not-for-all-aud
 marked as adult are blurred until clicked. The lists are read from the public pages of both sites without a token and
 kept for ten minutes; a search sends nothing but the base and the search words.
 
+### Finding models
+
+![Finding models](images/screenshots/model_finder.jpg)
+
+**Find models** above the cards searches Civitai or Hugging Face for whole models made from a base model: checkpoints
+on Civitai, fine-tunes on Hugging Face (a repository in diffusers' layout is taken whole, else the checkpoint file at
+its top; the menu on the card picks another file). The menu next to the source switch picks the base, sorted into the
+main model groups (Stable Diffusion, SDXL, FLUX, Qwen-Image, Z-Image, Krea · Ideogram · ERNIE, Anima · Lumina · Pony V7, Wan); the LoRA list
+uses the same groups. *Any base model*, the first entry and where *Find models* starts, searches all of Civitai or Hugging Face without a base; the search words narrow it. ControlNets, IP-Adapters, upscalers and LoRAs that Hugging Face also lists as fine-tunes are
+left out. *File formats* above the cards explains what bf16, fp8, GGUF, fp32, NF4 and the like mean on a Mac, and how
+the import handles each.
+
+The cards are the same as for LoRAs: preview, makers, base, downloads, likes, size and licence. The import's check runs for
+each card and adds the memory the model needs; a model too large for this Mac's memory is marked *SSD streaming*
+(the orange **!** explains it): it runs streamed from the SSD, slower, at full quality. **Install** puts the model into
+the downloads at the top. Adult content is handled as for LoRAs.
+
 ### Recommended
 
 ![Recommended models](images/screenshots/models_recommended.jpg)
@@ -114,8 +136,8 @@ size. A model that needs more memory than the Mac has is marked so:
 
 | Group | Models |
 | --- | --- |
-| **Base models** | Stable Diffusion 1.5 (+ Inpainting), SD 2.1, SDXL 1.0, SDXL Turbo, SD 3.5 Medium / Large, FLUX.1 schnell (4/8 bit), FLUX.1 dev (16/4 bit), Chroma1-HD, Chroma1-Flash (fast), Z-Image-Turbo, FLUX.2 [klein] 4B / 9B, Wan 2.2 TI2V 5B / I2V 14B (video) |
-| **Community models** | GonzaLomo Chroma, DreamShaper 8, Realistic Vision 5.1, Counterfeit, DreamShaper XL Turbo, Juggernaut XL v7, epiCRealism XL, JANKU Illustrious XL, Anima Turbo … |
+| **Base models** | Stable Diffusion 1.5 (+ Inpainting), SD 2.1, SDXL 1.0, SDXL Turbo, SD 3.5 Medium / Large, FLUX.1 schnell (4/8 bit), FLUX.1 dev (16/4 bit), Chroma1-HD, Chroma1-Flash (fast), Z-Image-Turbo, ERNIE-Image-Turbo, FLUX.2 [klein] 4B / 9B, Wan 2.2 TI2V 5B / I2V 14B (video) |
+| **Community models** | GonzaLomo Chroma, DreamShaper 8, Realistic Vision 5.1, Counterfeit, DreamShaper XL Turbo, Juggernaut XL v7, epiCRealism XL, JANKU Illustrious XL, Anima Turbo, NetaYume Lumina v4 … |
 | **Explicit models** | only listed when nudity is allowed in Settings |
 
 Some models need an access token (Settings → Access tokens) or a licence accepted on their Hugging Face page. The

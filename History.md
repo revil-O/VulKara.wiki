@@ -10,8 +10,10 @@ Every finished job, newest first, with all its settings.
 - **Open**: double-click, ↩ or Space opens the large view.
 - **⌫** moves the selected entries **to the Trash**, files included, after a confirmation.
 
-The panel of a single entry shows the picture with **Save as**, **Show in Finder**, **Share** and **Copy picture**,
-the prompt and all settings. It has three buttons:
+The panel of a single entry shows the picture large (up to half the window wide), and below it all its buttons, one
+under the other: **Favourite**, **Save as**, **Show in Finder**, **Share** and **Copy picture** for each picture, then
+the three buttons of the entry. After them come the settings, the prompt and the negative prompt. While the large view
+is open, the panel shows only the buttons.
 
 - **Use these settings** puts prompt, model, style, size, seed, LoRAs and all other settings back into the page the
   job came from. The model is found again even when its folder has moved.

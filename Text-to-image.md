@@ -69,6 +69,9 @@ settings, so that models can be compared with the same ones:
   up to 768 px). Back on a model that can, the size chosen before returns, unless you changed it in between.
 - **Sampler**: the chosen sampler stays chosen. A model that does not have it runs with its default; an orange **!**
   next to *Sampler* says so when the pointer is on it. Switching back brings it back.
+- **Only the maker's samplers**: when a model's card names the samplers its maker runs it with, the list shows only
+  those, with *Default* (the recommended one) first; an (i) next to *Sampler* says so. A card that names none keeps the
+  full list.
 - What the new model can not take goes: LoRAs of another family and a control type it does not have. A model's own
   negative prompt is filled in only when the field is empty.
 - A model the app recognised but can not run yet says so on the page before anything is sent.

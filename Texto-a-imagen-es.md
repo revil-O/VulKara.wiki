@@ -73,6 +73,9 @@ los ajustes, para poder comparar modelos con los mismos:
   que lo hayas cambiado entretanto.
 - **Sampler**: el sampler elegido sigue elegido. Un modelo que no lo tiene se ejecuta con su predeterminado; una **!**
   naranja junto a *Sampler* lo indica al pasar el puntero. Al volver, regresa.
+- **Solo los samplers del creador**: si la ficha del modelo nombra los samplers con los que su creador lo usa, la lista
+  muestra solo esos, con *Estándar* (el recomendado) primero; un (i) junto a *Sampler* lo indica. Si la ficha no nombra
+  ninguno, se mantiene la lista completa.
 - Lo que el modelo nuevo no admite se quita: LoRAs de otra familia y un tipo de control que no tiene. El prompt
   negativo propio de un modelo solo se rellena si el campo está vacío.
 - Un modelo que la app ha reconocido pero aún no puede ejecutar lo indica en la página antes de enviar nada.

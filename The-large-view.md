@@ -2,8 +2,8 @@
 
 ![Large view](images/screenshots/viewer.jpg)
 
-Clicking a result opens it in a **window of its own**. You can keep several large views open next to the app. When the
-app is in full screen, the large view opens as a window over it in the same space (instead of a full-screen space of
+Clicking a result opens it in a **window of its own**. Several large views can be open at a time; going back to the
+main window closes them all. When the app is in full screen, the large view opens as a window over it in the same space (instead of a full-screen space of
 its own without a title bar), so it never hides the app out of reach.
 
 - **←/→** (or the arrows at the sides) go to the previous or next picture of the same page.

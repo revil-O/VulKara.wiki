@@ -2,8 +2,8 @@
 
 ![Vista grande](images/screenshots/es/viewer.jpg)
 
-Al hacer clic en un resultado, se abre en una **ventana propia**. Puedes tener varias vistas grandes abiertas junto a la
-app. Cuando la app está en pantalla completa, la vista grande se abre como ventana sobre ella en el mismo espacio (en
+Al hacer clic en un resultado, se abre en una **ventana propia**. Puede haber varias vistas grandes abiertas a la vez;
+al volver a la ventana principal se cierran todas. Cuando la app está en pantalla completa, la vista grande se abre como ventana sobre ella en el mismo espacio (en
 lugar de en un espacio de pantalla completa propio sin barra de título), así que nunca deja la app fuera de alcance.
 
 - **←/→** (o las flechas de los lados) van a la imagen anterior o siguiente de la misma página.
