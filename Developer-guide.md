@@ -802,6 +802,9 @@ exist for a runtime (candidates for the next accepted update):
   The operator's name, address and e-mail for the legal pages are not in the repository: `site/legal.local.json`
   (git-ignored) or the secret `VK_LEGAL`. `tools/deploy_site.sh` uploads `site/` over FTPS (lftp) and refuses while a
   page has `{{…}}` placeholders; `.github/workflows/site.yml` runs it on GitHub when the site or its pictures change.
+  The changes page (`site/changes/`, git-ignored, English) is built from `CHANGELOG.md`: every released version with
+  its entries, in a technical look; the version beside the name in the header leads to it. A release raises the
+  version in `package.json` and changes the changelog, both deploy the site, so the page follows every release.
 - **Social preview** of the repository: `docs/images/social_preview.png` (1280 × 640, made by
   `marketing/make_social_preview.py` in the working repository).
 - **A published release** (`.github/workflows/release.yml`): `tools/announce_release.mjs` posts the version, the first
