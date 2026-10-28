@@ -9,7 +9,7 @@ einem eigenen Vollbild-Space ohne Titelleiste), so verdeckt sie die App nie uner
 - **←/→** (oder die Pfeile an den Seiten) gehen zum vorigen oder nächsten Bild derselben Seite.
 - Das **×** in der rechten oberen Ecke oder **Esc** schließt das Fenster; es hat eine eigene Schließen-Taste, weil ein
   Fenster über einer Vollbild-App keine Titelleiste hat.
-- Die Seitenleiste zeigt Prompt, Modell, Größe, Schritte, Seed und Stil.
+- Die Seitenleiste enthält nur Tasten; Prompt und Einstellungen stehen im Verlauf.
 - **Speichern unter**, **Im Finder anzeigen**, **Teilen** (das Teilen-Menü von macOS) und **Bild kopieren** (in die
   Zwischenablage).
 - **Diese Einstellungen verwenden**: Prompt, Einstellungen und Seed zurück ins Formular.

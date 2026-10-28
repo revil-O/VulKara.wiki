@@ -9,7 +9,7 @@ de um espaço de tela cheia próprio sem barra de título), assim ela nunca deix
 - **←/→** (ou as setas nas laterais) vão para a imagem anterior ou seguinte da mesma página.
 - O **×** no canto superior direito, ou **Esc**, fecha a janela; ela tem um botão de fechar próprio porque uma janela
   sobre um app em tela cheia não tem barra de título.
-- O painel lateral mostra prompt, modelo, tamanho, passos, seed e estilo.
+- O painel lateral tem só botões; o prompt e os ajustes ficam no histórico.
 - **Salvar como**, **Mostrar no Finder**, **Compartilhar** (o menu de compartilhamento do macOS) e **Copiar imagem**
   (na área de transferência).
 - **Usar estes ajustes**: prompt, ajustes e seed de volta ao formulário.

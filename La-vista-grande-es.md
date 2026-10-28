@@ -9,7 +9,7 @@ lugar de en un espacio de pantalla completa propio sin barra de título), así q
 - **←/→** (o las flechas de los lados) van a la imagen anterior o siguiente de la misma página.
 - La **×** de la esquina superior derecha, o **Esc**, cierra la ventana; tiene su propio botón de cierre porque una
   ventana sobre una app en pantalla completa no tiene barra de título.
-- El panel lateral muestra el prompt, el modelo, el tamaño, los pasos, la seed y el estilo.
+- El panel lateral solo tiene botones; el prompt y los ajustes están en el historial.
 - **Guardar como**, **Mostrar en el Finder**, **Compartir** (el menú de compartir de macOS) y **Copiar imagen** (al
   portapapeles).
 - **Usar estos ajustes**: devuelve el prompt, los ajustes y la seed al formulario.
