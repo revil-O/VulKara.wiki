@@ -10,7 +10,7 @@ Jeder fertige Auftrag, der neueste zuerst, mit allen seinen Einstellungen.
 - **Öffnen**: Doppelklick, ↩ oder die Leertaste öffnet die große Ansicht.
 - **⌫** legt die ausgewählten Einträge nach einer Rückfrage **in den Papierkorb**, samt ihren Dateien.
 
-Das Feld eines einzelnen Eintrags zeigt das Bild groß (bis zur halben Fensterbreite) und darunter im linken Drittel alle
+Das Feld eines einzelnen Eintrags zeigt das Bild groß (bis zur halben Fensterbreite; ein Bild im Hochformat nur so hoch wie ein quadratisches) und darunter im linken Drittel alle
 seine Tasten untereinander: **Favorit**, **Speichern unter**, **Im Finder anzeigen**, **Teilen** und **Bild kopieren** für
 jedes Bild, dann die drei Tasten des Eintrags. Daneben stehen, durch eine Linie getrennt, die Einstellungen, dann Prompt und negativer Prompt unter eigenen Überschriften.
 Solange die große Ansicht offen ist, zeigt das Feld nur die Tasten.

@@ -10,7 +10,7 @@ Todas as tarefas concluídas, as mais recentes primeiro, com todos os ajustes.
 - **Abrir**: clique duplo, ↩ ou Espaço abre a visualização grande.
 - **⌫** move os itens selecionados **para a Lixeira**, junto com os arquivos, depois de uma confirmação.
 
-O painel de um item mostra a imagem grande (até metade da largura da janela) e, abaixo dela, no terço esquerdo,
+O painel de um item mostra a imagem grande (até metade da largura da janela; uma imagem em retrato só tão alta quanto uma quadrada) e, abaixo dela, no terço esquerdo,
 todos os seus botões, um embaixo do outro: **Favorito**, **Salvar como**, **Mostrar no Finder**, **Compartilhar** e **Copiar imagem** para cada
 imagem, depois os três botões do item. Ao lado, separados por uma linha, ficam os ajustes e depois o prompt e o prompt negativo, cada um com seu título. Enquanto a
 visualização grande está aberta, o painel mostra só os botões.
