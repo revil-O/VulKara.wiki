@@ -746,9 +746,22 @@ next to its log:
 | after the picture | 6.6–7.1 GB |
 
 Peak of the job (macOS's interval maximum): 12.1 GB, 1 863 s. Decoding is not the peak in the Diffusers runtime: its
-tiles need about 1.1 GB, less than the denoising's activations it follows. The 3 GB over the plan are the streamed
-blocks: the plan counts 15 % of the transformer in flight, while the footprint swings by 2 GB within a step. The
-plan's decoding stays as it is; the streaming share is the open point.
+tiles need about 1.1 GB, less than the denoising's activations it follows.
+
+The gap was the plan itself: where a 16 GB plan keeps blocks and releases them while a new prompt is encoded
+(`keep_plan`), it returned the streamed plan without them, so 9.1 GB was the encoding's peak and the 3.7 GB of kept
+blocks were not counted while denoising (also not in the warning about free memory and the room for a ControlNet). Now
+the plan counts them while denoising:
+
+| Run (same picture) | planned | engine at most | whole |
+| --- | --- | --- | --- |
+| before | 9.1 GB | 12.1 GB | 1 863 s |
+| after | 11.8 GB | 12.1 GB | 1 705 s |
+
+The rest, 0.3 GB, is within what the blocks in flight swing by. Also seen: after the last step two blocks read ahead
+for the next picture stay in memory (0.85 GB, until the next picture or the model is unloaded), and reading a block into
+one buffer that the tensors view (no second copy) is faster (3 blocks 0.8 s instead of 1.4 s) but holds the same
+memory; neither is changed.
 
 ## 8. Earlier references (from the user guide and the changelog)
 
