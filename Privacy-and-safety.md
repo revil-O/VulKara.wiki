@@ -8,7 +8,7 @@ Prompts, pictures, paths and settings never leave the Mac. The network is used f
   itself),
 - models and LoRAs from Hugging Face and Civitai, with your access tokens where needed (kept in the macOS keychain),
 - helper models at fixed commits and SHA-256 checksums,
-- the descriptions of LoRAs (their pages), and, if you allow it, a daily look for runtime updates.
+- the descriptions of LoRAs (their pages), and, if you allow it, a daily look for app and runtime updates (the public release lists on GitHub and PyPI).
 
 The libraries' usage reports are switched off. Looking up files on Civitai by their checksum (to find a LoRA's
 origin) is an opt-in setting, off by default.

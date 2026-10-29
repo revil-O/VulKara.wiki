@@ -6,7 +6,7 @@
 
 **VulKara** is *your local AI image generator with high privacy*: a Mac app that makes pictures and short videos,
 repaints and extends them, and restores old photos — all computed on the Mac itself. Prompts, pictures and paths
-never leave the Mac; the network is only used to download the runtimes, the models and the descriptions of LoRAs.
+never leave the Mac; the network is only used to download the runtimes, the models and the descriptions of LoRAs, and to look for updates.
 
 VulKara is free. It runs on every Mac with Apple silicon (M1 or newer) and is tuned for small Macs too: a Mac mini
 with 16 GB runs SDXL, FLUX.2 [klein], Z-Image and, streamed from the SSD, even the large FLUX.1 and Qwen-Image models.
