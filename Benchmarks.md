@@ -763,6 +763,26 @@ for the next picture stay in memory (0.85 GB, until the next picture or the mode
 one buffer that the tensors view (no second copy) is faster (3 blocks 0.8 s instead of 1.4 s) but holds the same
 memory; neither is changed.
 
+## 7x. Prompt encodings of MLX models on disk (2026-10-29, M2 24 GB, memory kept free 12 GB)
+
+On a 16 GB plan Z-Image, Krea 2 and Ideogram 4 on MLX drop their text encoder after encoding a prompt; another prompt
+loads the whole model again. Their encodings (the entries of mflux's prompt caches) now go into the prompt cache on
+disk as well (`prompt_cache.save_mlx`), so a prompt encoded before needs neither the text encoder nor a new load, also
+after a restart. Z-Image Turbo (MLX, 8 bit, staged), 512 px, 9 steps, seed 5: prompt A, prompt B, A again, a restart
+of the app, A again:
+
+| Picture | cache off | cache on | read from disk (off / on) |
+| --- | --- | --- | --- |
+| A, first | 105.5 s | 104.2 s | 30.5 / 30.4 GB |
+| B | 97.7 s | 97.8 s | 30.4 / 30.3 GB |
+| A again (the model held B's prompt) | 98.7 s (loaded again) | 64.4 s (not loaded) | 30.4 / 0 GB |
+| A after a restart | 104.7 s | 95.5 s (text encoder not run) | 30.5 / 23.2 GB |
+
+Peaks 8.7–9.7 GB either way; the four pictures of A are the same to the pixel. One entry is about 80 KB at 512 px. Also
+fixed: the key of what a staged model had encoded held neither the negative prompt nor the guidance, which Krea 2's
+encodings depend on. Not done: a model loaded for a prompt from the cache still loads its text encoder (mflux loads
+every part at once).
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
