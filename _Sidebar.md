@@ -35,6 +35,7 @@
 **Background**
 - [Memory and hardware](Memory-and-hardware)
 - [Privacy and safety](Privacy-and-safety)
+- [Benchmarks](Benchmarks)
 
 **Developers**
 - [Architecture](Architecture)

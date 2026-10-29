@@ -66,4 +66,4 @@ the Hardware page.
 - **Turbo models and LoRAs** need 4–8 steps instead of 20–50.
 - **MLX** (Settings → Runtimes) is often faster than Diffusers for FLUX and Z-Image.
 
-All measurements, with machine and date: [MEASUREMENTS.md](https://github.com/revil-O/VulKara/blob/main/docs/MEASUREMENTS.md).
+All measurements, with machine and date: [Benchmarks](Benchmarks), as charts on https://www.vulkara.net/benchmarks/.
