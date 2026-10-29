@@ -732,6 +732,24 @@ neighbouring columns (the median column is 0.23):
 At normal contrast the streaks are gone; boosted 4 times one faint seam is left. 512 px tiles were dropped for the
 16 GB plan: 1.7 GB more and the seam only moved.
 
+## 7w. Where the peak of a streamed Qwen-Image 2.1 picture lies (2026-10-29, M2 24 GB, memory kept free 12 GB)
+
+The 16 GB plan of 7v plans 9.1 GB, the engine peaks at 12.1 GB. Whether decoding is the missing part: the same run
+(prompt from the prompt cache, 9 of 32 blocks kept, 3.7 GB) with the footprint of the engine sampled about every 2 s
+next to its log:
+
+| Phase | footprint (sampled) |
+| --- | --- |
+| model loaded, before the first step | 9.9–10.1 GB |
+| denoising, blocks streamed | 9.4–11.6 GB, swinging with the blocks in flight |
+| VAE decoding in 256 px tiles (about 40 s) | 9.7 GB at its start, then 7.6 GB |
+| after the picture | 6.6–7.1 GB |
+
+Peak of the job (macOS's interval maximum): 12.1 GB, 1 863 s. Decoding is not the peak in the Diffusers runtime: its
+tiles need about 1.1 GB, less than the denoising's activations it follows. The 3 GB over the plan are the streamed
+blocks: the plan counts 15 % of the transformer in flight, while the footprint swings by 2 GB within a step. The
+plan's decoding stays as it is; the streaming share is the open point.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
