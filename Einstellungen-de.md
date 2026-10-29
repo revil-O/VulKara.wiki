@@ -74,6 +74,9 @@ Weg, einen Ordner festzulegen; **Standard** kehrt zum Standardordner zurück.
   16 GB etwa 88 s pro Schritt statt 225 s mit dem ganzen Modell im Speicher (macOS lagert aus); auf 24 GB passt das
   Modell und wird ganz geladen (44 s; stückweise wären es 50 s). Modelle, die passen, betrifft das nicht; safetensors
   werden immer ganz gelesen.
+- **Speicher im Leerlauf freigeben**: *Nach 10 Min.* (Standard), 5, 30 oder 60 Min. oder *Nie*. Kommt so lange kein
+  Job, geben die Engines ihr geladenes Modell frei, und der Speicher steht anderen Programmen zur Verfügung; das nächste
+  Bild lädt es wieder. Gemessen mit Z-Image Turbo (MLX): nach einem Bild hielten die Engines 7,5 GB, freigegeben 1,1 GB.
 - **Schritt-Cache**: *Aus* (Standard), *Leicht* oder *Stark*. Schritte, die das Bild kaum verändern, verwenden den
   vorigen Schritt wieder, statt vollständig berechnet zu werden; ein gestreamtes Modell liest diese Blöcke dann gar
   nicht erst von der SSD. FLUX.1 [dev] mit 28 Schritten: *Leicht* verwendet etwa 5 Schritte wieder (etwa 1,2× schneller,

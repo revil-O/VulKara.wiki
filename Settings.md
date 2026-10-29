@@ -70,6 +70,9 @@ All folders can be on an external drive. **Choose** opens the macOS folder dialo
   memory and reads the rest from its file for each step. Measured with Pony V7 (Q8_0, 1024 px): on 16 GB about 88 s
   per step instead of 225 s with the whole model in memory (macOS swaps); on 24 GB the model fits and loads whole
   (44 s; piece by piece it would take 50 s). Models that fit are not affected; safetensors are always read whole.
+- **Free the memory when idle**: *After 10 min* (default), 5, 30 or 60 min, or *Never*. Without a job for that
+  long, the engines free their loaded model, so the memory goes back to other programs; the next picture loads it again.
+  Measured with Z-Image Turbo (MLX): the engines held 7.5 GB after a picture and 1.1 GB once freed.
 - **Step caching**: *Off* (default), *Light* or *Strong*. Steps that barely change the picture reuse the step before
   instead of being computed in full; a streamed model does not even read those blocks from the SSD. FLUX.1 [dev]
   with 28 steps: *Light* reuses about 5 steps (about 1.2× faster, the picture practically the same), *Strong* about

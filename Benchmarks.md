@@ -783,6 +783,25 @@ fixed: the key of what a staged model had encoded held neither the negative prom
 encodings depend on. Not done: a model loaded for a prompt from the cache still loads its text encoder (mflux loads
 every part at once).
 
+## 7y. Engines without a job, and after the app is gone (2026-10-29, M2 24 GB)
+
+**Idle.** The engines kept their model after the last picture until the next job or the end of the app. Now they free it
+after a time without a job (Settings → Engine, default 10 min). Z-Image Turbo (MLX, 512 px), then the footprint of the
+engine processes every 30 s with the time set to 5 min:
+
+| After the picture | engines' footprint |
+| --- | --- |
+| 0–4.5 min | 7 486 MB |
+| from 4 min 54 s (freed) | 1 103 MB |
+
+The next picture loads the model again (Z-Image Turbo 8 bit: 2–3 s from the file cache of macOS, 7x).
+
+**After the app.** Whether engines outlive a crashed app (needed for a watchdog): a parent that starts an engine and
+ends with `os._exit` (as a crash: the kernel closes its pipes). An idle Diffusers or MLX engine ends at once; an MLX
+engine in the middle of a Z-Image picture at 1024 px ended 45 s later without a picture (its next progress line fails
+on the closed pipe, the job ends, then the engine reads the closed stdin). The app told to quit ends both engines; the
+ComfyUI engine stops its server when it ends. A watchdog thread would add nothing, so there is none.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,

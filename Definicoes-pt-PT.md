@@ -73,6 +73,10 @@ de definir uma pasta; **Predefinida** volta à pasta predefinida.
   88 s por passo em vez de 225 s com o modelo inteiro na memória (o macOS recorre à troca); em 24 GB o modelo cabe e
   é carregado inteiro (44 s; por partes demoraria 50 s). Os modelos que cabem não são afetados; os safetensors são
   sempre lidos inteiros.
+- **Libertar a memória em repouso**: *Após 10 min* (predefinição), 5, 30 ou 60 min, ou *Nunca*. Sem nenhum trabalho
+  durante esse tempo, os motores libertam o modelo carregado e a memória volta aos outros programas; a imagem seguinte
+  volta a carregá-lo. Medido com Z-Image Turbo (MLX): depois de uma imagem os motores ocupavam 7,5 GB e, libertados,
+  1,1 GB.
 - **Cache de passos**: *Desativado* (predefinição), *Leve* ou *Forte*. Os passos que mal mudam a imagem reaproveitam o
   passo anterior em vez de serem calculados por completo; um modelo em streaming nem sequer lê esses blocos do SSD.
   FLUX.1 [dev] com 28 passos: *Leve* reaproveita cerca de 5 passos (cerca de 1,2× mais rápido, a imagem praticamente
