@@ -676,9 +676,30 @@ pure torch unpack that already served MPS now serves the CPU too (`quanto_mps.pa
 `test_quant_cache` covers 4 bit and checks the kernel is never built. With the fix the third run loaded the 4 bit copy
 (21.7 s alone in a probe, 368 int4 layers unpacked in torch on the CPU: 10.8 s of it) but stayed 2 586 s in *Loading
 text_encoder* before generating: the time goes to encoding the prompt with the restored int4 encoder, not to loading.
-Open: why encoding with the restored copy is that slow (the freshly quantized one in 7s encoded within its first
-picture's few minutes); the prompt cache hides it for every prompt used before. This also hit 0.7.5 on 16 GB Macs: Qwen-Image
+Found and fixed in 7u: moving the int4 layers to the GPU repacked each of them (now 28.9 s instead of 2 586 s). This also hit 0.7.5 on 16 GB Macs: Qwen-Image
 2.1's text encoder was quantized for hours on every engine start.
+
+## 7u. int4 weights moved to the GPU (2026-10-29, M2 24 GB, memory kept free 12 GB)
+
+Why encoding took 2 586 s in 7t: optimum-quanto stores int4 weights made or restored on the CPU in its TinyGemm layout
+(meant for computing on the CPU); `.to("mps")` unpacks and packs every layer again. One layer of Qwen-Image 2.1's text
+encoder (3584 x 18944, bfloat16, group 128):
+
+| | to MPS | forward, 64 tokens | max. difference to the CPU result |
+| --- | --- | --- | --- |
+| TinyGemm on the CPU (before) | 20.7–21.8 s | 0.07–0.21 s | |
+| plain packing on the CPU (after) | 0.04 s | 0.045 s | 0.008 of 2.8 (bfloat16 rounding) |
+
+`quanto_mps.patch` keeps the plain packing on the CPU on Macs with MPS (nothing computes int4 weights on the CPU there).
+The run of 7t again (Qwen-Image 2.1, 4 bit copy, empty prompt cache, new start):
+
+| Run | *Loading text_encoder* (with encoding) | generating | whole | peak (engine) |
+| --- | --- | --- | --- | --- |
+| before | 2 586 s | 1 658 s | 4 264 s | 12.0 GB |
+| after | 28.9 s | 1 677 s | 1 724 s | 11.8 GB |
+
+The picture is the same to the pixel. It applies to every int4 component of the Diffusers runtime (16 GB plans), also
+to one quantized freshly.
 
 ## 8. Earlier references (from the user guide and the changelog)
 
