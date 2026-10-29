@@ -35,11 +35,13 @@ No se envía ningún token ni nada sobre tus archivos; solo se leen las listas p
 
 #### Actualizaciones de la app
 
-Con la misma búsqueda diaria (y **Buscar actualización** en la página Cambios) VulKara pregunta a GitHub por su versión
+Con la misma búsqueda diaria (y **Comprobar actualización** en la página Cambios) VulKara pregunta a GitHub por su versión
 más reciente. Si hay una más nueva, una tarjeta en la esquina lo indica: **Actualizar y reiniciar** la descarga, la
 comprueba (la suma SHA-256 que GitHub indica para el archivo, la versión que contiene, la firma Developer ID de las
 versiones de VulKara y Gatekeeper) y la pone en lugar de la app cuando VulKara se cierra; luego se inicia la nueva
-versión. **Novedades** abre las notas de la versión, **Más tarde** oculta la tarjeta hasta la siguiente versión. Solo
+versión. **Novedades** abre las notas de la versión, **Más tarde** oculta la tarjeta hasta la siguiente versión.
+La barra de título de cada página muestra la versión (*v0.7.9*, un clic abre Cambios) o, si hay una más nueva,
+*¡Actualización a la versión … disponible!*: un clic vuelve a mostrar la tarjeta. Solo
 actualiza mientras no se genera ni se instala nada, y solo una app en una carpeta en la que puede escribir (en
 Aplicaciones, no iniciada desde la imagen de disco). ¿Instalada con Homebrew? Funciona igual; `brew upgrade --cask
 vulkara` también.

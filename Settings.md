@@ -33,11 +33,13 @@ No token is sent and nothing about your files; only the public version lists are
 
 #### App updates
 
-With the same daily check (and **Look for an update** on the Changelog page) VulKara asks GitHub for its newest
+With the same daily check (and **Check for update** on the Changelog page) VulKara asks GitHub for its newest
 release. When there is a newer one, a card in the corner says so: **Update and restart** downloads it, checks it
 (the SHA-256 checksum GitHub lists for the file, the version inside, the Developer ID signature of the VulKara releases
 and Gatekeeper) and puts it in place of the app once VulKara has quit; then the new version starts. **What's new** opens
-the release notes, **Later** hides the card until the next version. It updates only while nothing is being made or
+the release notes, **Later** hides the card until the next version. The title row of every page shows the version
+(*v0.7.9*, a click opens the Changelog) or, with a newer one, *Update to version … available!*: a click brings the
+card back. It updates only while nothing is being made or
 installed, and only an app in a folder it may write to (in Applications, not started from the disk image). Installed
 with Homebrew? It works the same; `brew upgrade --cask vulkara` does too.
 

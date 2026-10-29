@@ -35,11 +35,13 @@ Es wird kein Token gesendet und nichts über deine Dateien; gelesen werden nur d
 
 #### App-Updates
 
-Mit derselben täglichen Prüfung (und **Nach Update suchen** auf der Seite Änderungen) fragt VulKara GitHub nach seinem
+Mit derselben täglichen Prüfung (und **Auf Update prüfen** auf der Seite Änderungen) fragt VulKara GitHub nach seinem
 neuesten Release. Gibt es ein neueres, sagt es eine Karte in der Ecke: **Aktualisieren und neu starten** lädt es,
 prüft es (die SHA-256-Prüfsumme, die GitHub für die Datei angibt, die Version darin, die Developer-ID-Signatur der
 VulKara-Releases und Gatekeeper) und setzt es an die Stelle der App, sobald VulKara beendet ist; dann startet die neue
 Version. **Was ist neu** öffnet die Release-Notizen, **Später** blendet die Karte bis zur nächsten Version aus.
+Die Titelzeile jeder Seite zeigt die Version (*v0.7.9*, ein Klick öffnet die Änderungen) oder bei einer neueren
+*Update auf Version … vorhanden!*: ein Klick holt die Karte zurück.
 Aktualisiert wird nur, während nichts erzeugt oder installiert wird, und nur eine App in einem Ordner, in den sie
 schreiben darf (in Programme, nicht aus dem Disk-Image gestartet). Mit Homebrew installiert? Das geht genauso;
 `brew upgrade --cask vulkara` auch.

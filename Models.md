@@ -176,6 +176,12 @@ What happens on import:
   **Compression** stores large parts in 8 or 4 bit; when even that is not enough and the model allows it, the model is
   marked for SSD streaming (see below). A model that still does not fit is marked *Needs more memory than this Mac
   has*, and **Import anyway** imports it all the same.
+- **In stages**: before streaming, a model that does not fit beside its text encoder runs in stages: a new prompt is
+  encoded with the text encoder alone (the model is not in memory meanwhile), then the model is loaded in 8 bit and
+  makes the picture. A prompt from the prompt cache needs neither step. Qwen-Image 2.1 on a 16 GB Mac runs like this:
+  about as fast as streamed in 16 bit (1 830 s instead of 1 700–1 860 s at 1024 px with 40 steps), with less memory
+  and without reading about 380 GB from the SSD per picture. *Always* under Settings → Engine → *Load large models
+  piece by piece from the SSD* streams in 16 bit instead.
 - **SSD streaming**: a 16 bit model that does not fit into memory can run anyway: its denoiser is written once, block
   by block, into the *SSD streaming cache* (about twice the model's size, in the model's folder or in the folder set in
   Settings), and while a picture is made each block is loaded right before it runs. It is slow, as every step reads the

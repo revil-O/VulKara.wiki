@@ -186,6 +186,12 @@ O que acontece na importação:
   Quando não cabe, a **Compressão** armazena as partes grandes em 8 ou 4 bits; quando nem isso basta e o modelo o
   permite, é marcado para streaming do SSD (consulte abaixo). Um modelo que mesmo assim não cabe é marcado com *Precisa
   de mais memória do que este Mac tem*, e **Importar mesmo assim** importa-o de qualquer forma.
+- **Por etapas**: antes do streaming, um modelo que não cabe ao lado do codificador de texto é executado por etapas:
+  um prompt novo é codificado só com o codificador de texto (o modelo não está na memória entretanto) e depois o
+  modelo é carregado em 8 bits e faz a imagem. Um prompt da cache de prompts não precisa de nenhum dos dois passos. É
+  assim que o Qwen-Image 2.1 é executado num Mac de 16 GB: mais ou menos tão rápido como em streaming de 16 bits
+  (1830 s em vez de 1700–1860 s a 1024 px e 40 passos), com menos memória e sem ler cerca de 380 GB do SSD por imagem.
+  *Sempre* em Definições → Motor → *Carregar modelos grandes parte a parte a partir do SSD* faz streaming em 16 bits.
 - **Streaming do SSD**: um modelo de 16 bits que não cabe na memória pode ser executado mesmo assim: o respetivo
   denoiser é gravado uma vez, bloco a bloco, na *Cache do streaming do SSD* (cerca do dobro do tamanho do modelo, na
   pasta do modelo ou na pasta definida nas Definições), e enquanto é gerada uma imagem cada bloco é carregado mesmo

@@ -802,6 +802,41 @@ engine in the middle of a Z-Image picture at 1024 px ended 45 s later without a 
 on the closed pipe, the job ends, then the engine reads the closed stdin). The app told to quit ends both engines; the
 ComfyUI engine stops its server when it ends. A watchdog thread would add nothing, so there is none.
 
+## 7z. Qwen-Image 2.1 in stages instead of streamed (2026-10-29, M2 24 GB, memory kept free 12 GB)
+
+Step 2 of the memory plan: on a 16 GB plan the prompt is encoded with the text encoder alone, then the transformer
+stays whole in memory in 8 bit (no SSD streaming) beside the VAE. A probe with the engine's own loading
+(`LoadedModel`, quantized caches), against the 16 GB plan's streamed run of 7w (16 bit, 9 blocks kept), the same
+prompt, seed 12, 1024 px, 40 steps:
+
+| | streamed, 16 bit (now) | in stages, 8 bit |
+| --- | --- | --- |
+| encoding a new prompt | text encoder 4 bit, kept blocks released | 30.6 s, peak 9.9 GB (text encoder alone) |
+| loading the transformer | 11–16 s (streaming prepared) | 15–21 s from its 8 bit cache (each new prompt) |
+| per step | about 41 s | about 44 s |
+| 40 steps and decoding | 1 692 s | 1 781 s |
+| peak while denoising | 12.1 GB | 10.5 GB |
+| read from the SSD per picture | 382 GB | 0 |
+
+The two pictures: 37.0 dB PSNR, mean difference 1.1 of 255; same composition, lighthouse and rocks, the person
+slightly different and a small second figure missing in the 8 bit picture. Not faster on the M2 (quanto's int8 layers on
+MPS cost what the SSD waits cost), but 1.6 GB less and no reads from the SSD.
+
+Built in (`memory.fitting_plan`: before streaming, a big text encoder may go to 4 bit, then the denoiser makes room
+while a new prompt is encoded). The engine on the 16 GB plan picks the text encoder in 8 bit (alone it fits); the
+benchmark, the same prompt, a new prompt and then the same from the prompt cache:
+
+| Run | phases | whole | engine at most | read from disk |
+| --- | --- | --- | --- | --- |
+| new prompt | text encoder 34.8 s, transformer 11.9 s, generating 1 790 s | 1 847 s | 12.2 GB (loading the 8 bit text encoder) | 20 GB |
+| from the prompt cache | transformer 12.9 s, generating 1 813 s | 1 832 s | 9.9 GB | 9 GB |
+| streamed before (7w, 7v) | | 1 705–1 863 s | 12.1 GB | 382–402 GB |
+
+The two runs give the same picture to the pixel. Against the streamed one with its 4 bit text encoder: 26.3 dB, same
+scene, the people on the rock placed differently (the 8 bit text encoder's prompt, not the transformer). `ACTIVATIONS_GB`
+of Qwen-Image 2.1 is 2.8 now (was 3.0; 10.5 GB measured in stages): with 3.0 the plan missed the 16 GB budget by
+0.15 GB.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
