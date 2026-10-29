@@ -778,7 +778,7 @@ of the app, A again:
 | A again (the model held B's prompt) | 98.7 s (loaded again) | 64.4 s (not loaded) | 30.4 / 0 GB |
 | A after a restart | 104.7 s | 95.5 s (text encoder not run) | 30.5 / 23.2 GB |
 
-Peaks 8.7–9.7 GB either way; the four pictures of A are the same to the pixel. One entry is about 80 KB at 512 px. Also
+Peaks 8.7–9.7 GB either way; the four pictures of A are the same to the pixel. Again after the review's fixes (keys per model as mflux's own: the size only for Ideogram 4): A again 61.6 s with nothing read, after a restart 96.4 s, the same pictures. One entry is about 80 KB at 512 px. Also
 fixed: the key of what a staged model had encoded held neither the negative prompt nor the guidance, which Krea 2's
 encodings depend on. Not done: a model loaded for a prompt from the cache still loads its text encoder (mflux loads
 every part at once).
