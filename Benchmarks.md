@@ -701,6 +701,37 @@ The run of 7t again (Qwen-Image 2.1, 4 bit copy, empty prompt cache, new start):
 The picture is the same to the pixel. It applies to every int4 component of the Diffusers runtime (16 GB plans), also
 to one quantized freshly.
 
+## 7v. Seams between VAE tiles of Qwen-Image (2026-10-29, M2 24 GB)
+
+Qwen-Image 2.1 showed faint vertical streaks in plain areas (a sky at x 825 and 974 of 1024 px). They are the seams of
+the VAE's tiles: its decoder tiles at 256 px with a stride of 192, so neighbours are blended over 64 px only (the
+setting `tile_sample_min_size` VulKara capped before does not exist on this VAE). One latent of that picture decoded
+in tiles against decoded whole (0–255 per channel, bfloat16):
+
+| Tiles | strongest column | mean | memory of decoding | seconds |
+| --- | --- | --- | --- | --- |
+| 256 px, stride 192 (before) | 4.4 | 1.19 | 1.1 GB | 20 |
+| 256 px, stride 128 | 2.8 | 0.91 | 1.15 GB | 40 |
+| 256 px, stride 128, next tile whole 16 px before the end (16 GB plans) | 2.0 | 0.79 | 1.15 GB | 40 |
+| 512 px, stride 384 | 2.1 | 0.46 | 3.3 GB | 18 |
+| 512 px, stride 384, next tile whole 16 px before the end (where the plan has room) | 0.96 | 0.42 | 3.3 GB | 18 |
+| whole, no tiles | 0 | 0 | 13.2 GB | |
+
+The outermost pixels of a tile differ most from its neighbour, so the blend now reaches the next tile 16 px before the
+overlap ends. 512 px tiles are used only where the plan leaves 2.5 GB beside denoising and the model is not streamed.
+The real run of 7u (Qwen-Image 2.1, 1024 px, seed 12), sky x 700–1024, y 60–420, mean step between
+neighbouring columns (the median column is 0.23):
+
+| Run | strongest seam | peak (engine) | whole |
+| --- | --- | --- | --- |
+| 16 GB plan, before (7u) | 0.73 (x 825), 0.64 (x 974) | 11.8 GB | 1 724 s |
+| 16 GB plan, 512 px tiles tried first | 0.78 (x 885) | 13.6 GB | 1 805 s |
+| 16 GB plan, 256 px, stride 128, new blend | 0.47 | 12.1 GB | 1 757 s |
+| memory kept free 8 GB (streamed, the same tiles) | 0.48 | 16.7 GB | 1 843 s |
+
+At normal contrast the streaks are gone; boosted 4 times one faint seam is left. 512 px tiles were dropped for the
+16 GB plan: 1.7 GB more and the seam only moved.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
