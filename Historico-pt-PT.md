@@ -12,8 +12,8 @@ Todas as tarefas concluídas, as mais recentes primeiro, com todas as definiçõ
 
 O painel de um item mostra a imagem em grande (até metade da largura da janela; uma imagem ao alto só tão alta como uma quadrada) e, por baixo, no terço esquerdo,
 todos os seus botões, uns por baixo dos outros: **Favorito**, **Guardar como**, **Mostrar no Finder**, **Partilhar** e **Copiar imagem** para
-cada imagem, depois os três botões do item. Ao lado, separadas por uma linha, ficam as definições e depois o prompt e o prompt negativo, cada um com o seu título. Enquanto a vista
-grande está aberta, o painel mostra apenas os botões.
+cada imagem, depois os três botões do item. Ao lado, separadas por uma linha, ficam as definições e depois o prompt e o prompt negativo, cada um com o seu título. Continuam
+lá enquanto a vista grande está aberta.
 
 - **Usar estas definições** devolve o prompt, o modelo, o estilo, o tamanho, a seed, as LoRAs e todas as outras
   definições à página de onde veio a tarefa. O modelo é encontrado mesmo quando a respetiva pasta foi movida.

@@ -2,7 +2,8 @@
 
 ![Große Ansicht](images/screenshots/de/viewer.jpg)
 
-Ein Klick auf ein Ergebnis öffnet es in einem **eigenen Fenster**. Es können mehrere große Ansichten offen sein; wer
+Ein Klick auf ein Ergebnis öffnet es in einem **eigenen Fenster**; ein durchscheinendes Band unten auf jedem solchen Bild
+sagt das („Klicken, um ein separates Vorschaufenster anzuzeigen“; in der Web-Oberfläche „Klicken für die große Ansicht“). Es können mehrere große Ansichten offen sein; wer
 zurück ins Hauptfenster geht, schließt sie alle. Ist die App im Vollbildmodus, öffnet sich die große Ansicht als Fenster darüber im selben Space (statt in
 einem eigenen Vollbild-Space ohne Titelleiste), so verdeckt sie die App nie unerreichbar.
 

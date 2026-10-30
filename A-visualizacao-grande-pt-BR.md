@@ -2,7 +2,9 @@
 
 ![Visualização grande](images/screenshots/pt-BR/viewer.jpg)
 
-Clicar em um resultado o abre em uma **janela própria**. Várias visualizações grandes podem ficar abertas ao
+Clicar em um resultado o abre em uma **janela própria**; uma faixa translúcida na parte de baixo de cada uma dessas imagens
+avisa isso ("Clique para mostrar uma janela de pré-visualização separada"; na interface web remota "Clique para ver a
+visualização grande"). Várias visualizações grandes podem ficar abertas ao
 mesmo tempo; voltar para a janela principal fecha todas. Quando o app está em tela cheia, a visualização grande abre como uma janela sobre ele, no mesmo espaço (em vez
 de um espaço de tela cheia próprio sem barra de título), assim ela nunca deixa o app fora de alcance.
 
