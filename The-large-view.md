@@ -3,7 +3,7 @@
 ![Large view](images/screenshots/viewer.jpg)
 
 Clicking a result opens it in a **window of its own**; a see-through band along the bottom of every such picture says
-so ("Click to show a separate preview window"; in the remote web UI "Click for the large view"). Several large views can be open at a time; going back to the
+so ("Click to show preview"; in the remote web UI "Click for the large view"). Several large views can be open at a time; going back to the
 main window closes them all. When the app is in full screen, the large view opens as a window over it in the same space (instead of a full-screen space of
 its own without a title bar), so it never hides the app out of reach.
 

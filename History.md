@@ -13,7 +13,8 @@ Every finished job, newest first, with all its settings.
 The panel of a single entry shows the picture large (up to half the window wide; a portrait picture only as high as a square one), and below it, in the left third, all its
 buttons one under the other: **Favourite**, **Save as**, **Show in Finder**, **Share** and **Copy picture** for each picture, then
 the three buttons of the entry. Beside them, behind a line, are the settings, then the prompt and the negative prompt under headings of their own. They stay
-there while the large view is open.
+there while the large view is open. **Run time** tells how long the job ran, loading included, and its seconds per step
+(entries from 0.7.10 on): a picture much slower than the ones before stands out.
 
 - **Use these settings** puts prompt, model, style, size, seed, LoRAs and all other settings back into the page the
   job came from. The model is found again even when its folder has moved.

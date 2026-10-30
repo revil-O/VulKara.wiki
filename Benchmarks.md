@@ -863,6 +863,36 @@ came first each time (it pushed the other programs out). Not built in: no limit 
 not shown apart from the order. On the 16 GB plan FLUX.2 [klein] 9B went from MLX to Diffusers with streaming in every
 run (MLX did not fit); there Diffusers used 17.7–21.1 GB at most, above the budget (to check).
 
+## 7ab. Anima in ComfyUI: bfloat16 against float16 on MPS (2026-10-30, M2 24 GB)
+
+MiaoMiao RealSkin (Anima, 2 B) at 1024 × 1536 with CFG 5 and 60 steps ran at 117–130 s per step: about two hours a
+picture. Nothing in ComfyUI's path changed since 0.7.9. Anima-Turbo at 1024², 10 steps, CFG 1 took 140 s on
+2026-10-04 and 151 s on 2026-10-19 (12–14 s per step), so the speed of the M2 has not dropped; a picture with CFG
+(two passes) at 1.5 times the pixels is simply this slow. Where the time goes:
+
+- ComfyUI picks bfloat16 for Anima (its first supported type, and MPS reports bfloat16 as supported). MPS on the M2
+  computes it at half the speed of float16, at Anima's shapes (2 × 6144 tokens, 2048 wide, 16 heads of 128):
+
+  | | matmul 12288 × 2048 × 8192 | attention 2 × 16 × 6144 × 128 |
+  | --- | --- | --- |
+  | float16 | 300 ms (1.37 TFLOPS) | 646 ms |
+  | bfloat16 | 584 ms (0.71 TFLOPS) | 1 171 ms |
+
+- The GPU was shared: over 60 s of a running picture ComfyUI got 46 % of the GPU time, the window server 26 % (Screen
+  Sharing), the Claude app 26 %, other apps 13 %; the GPU stood at 95–100 % even without a picture.
+
+Now ComfyUI on MPS runs a model in float16 where the model allows it and would get bfloat16 (`vulkara_memory`;
+Anima, also Chroma and FLUX; Lumina 2, Z-Image, Qwen-Image and HiDream allow only bfloat16 and keep it). MiaoMiao,
+the same prompt and seed:
+
+| | bfloat16 | float16 |
+| --- | --- | --- |
+| 512 × 768, 8 steps | 21.2 s/step | 18.1 s/step |
+| 1024 × 1536 | 117–130 s/step | 92 s/step |
+
+The two 512 × 768 pictures: 23.6 dB, same composition and person. 60 steps at 1024 × 1536 stay at about 90 minutes
+on this M2 with the GPU shared as above.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,

@@ -13,7 +13,8 @@ Todas as tarefas concluídas, as mais recentes primeiro, com todas as definiçõ
 O painel de um item mostra a imagem em grande (até metade da largura da janela; uma imagem ao alto só tão alta como uma quadrada) e, por baixo, no terço esquerdo,
 todos os seus botões, uns por baixo dos outros: **Favorito**, **Guardar como**, **Mostrar no Finder**, **Partilhar** e **Copiar imagem** para
 cada imagem, depois os três botões do item. Ao lado, separadas por uma linha, ficam as definições e depois o prompt e o prompt negativo, cada um com o seu título. Continuam
-lá enquanto a vista grande está aberta.
+lá enquanto a vista grande está aberta. **Tempo de geração** mostra quanto tempo a tarefa demorou (com o carregamento) e
+os seus segundos por passo (itens a partir da 0.7.10): uma imagem muito mais lenta do que as anteriores salta à vista.
 
 - **Usar estas definições** devolve o prompt, o modelo, o estilo, o tamanho, a seed, as LoRAs e todas as outras
   definições à página de onde veio a tarefa. O modelo é encontrado mesmo quando a respetiva pasta foi movida.
