@@ -837,6 +837,32 @@ scene, the people on the rock placed differently (the 8 bit text encoder's promp
 of Qwen-Image 2.1 is 2.8 now (was 3.0; 10.5 GB measured in stages): with 3.0 the plan missed the 16 GB budget by
 0.15 GB.
 
+## 7aa. MLX wired limit (2026-10-30, M2 24 GB)
+
+Step 4 of the memory plan, measured only: `mx.set_wired_limit` set when the MLX engine starts, Z-Image Turbo, FLUX.2
+[klein] 9B and Krea 2 Turbo through the benchmark, 1024 px, seed 12, the makers' steps. Limits: off, 68 % of the RAM
+(16.3 GB) and MLX's recommended working set (17.75 GB; 17.8 is refused: "larger than the maximum working set size").
+Whole picture, engine at most:
+
+| Plan, round | limit | Z-Image Turbo | FLUX.2 [klein] 9B | Krea 2 Turbo |
+| --- | --- | --- | --- | --- |
+| 24 GB, 1 | off | 308 s, 13.5 GB | 196 s, 15.3 GB | 513 s, 14.5 GB |
+| 24 GB, 1 | 16.3 GB | 486 s, 13.5 GB | 308 s, 15.2 GB | 917 s, 13.9 GB |
+| 24 GB, 2 | off | 933 s, 13.4 GB | 562 s, 15.3 GB | 1 709 s, 14.6 GB |
+| 24 GB, 2 | 17.75 GB | 913 s, 13.6 GB | 552 s, 15.1 GB | 1 672 s, 14.5 GB |
+| 24 GB, 2 | 16.3 GB | 899 s, 13.6 GB | 611 s, 15.1 GB | 1 694 s, 16.3 GB |
+| 16 GB (memory kept free 12 GB), 1 | off | 1 266 s, 9.5 GB | (Diffusers, streamed) | 2 000 s, 12.9 GB |
+| 16 GB, 1 | 10.9 GB | 895 s, 9.6 GB | (Diffusers, streamed) | 1 675 s, 16.8 GB |
+| 16 GB, 1 | 11.8 GB | 874 s, 13.8 GB | (Diffusers, streamed) | 1 663 s, 13.3 GB |
+
+The Mac had 8–17 GB swapped out and other programs open (19–22 GB used): round 2 took three times as long as round 1
+with the same settings. Within a round no limit is faster in all three models: in round 1 on 24 GB it was 50–80 %
+slower, in round 2 within ±9 %, on the 16 GB plan 16–31 % faster but with up to 16.8 GB at most (over the plan). Swap
+read during a picture: 0.2–2.6 GB without a limit, 0.04–0.4 GB with one in round 2, but there the run without a limit
+came first each time (it pushed the other programs out). Not built in: no limit is measurably faster, and less swap is
+not shown apart from the order. On the 16 GB plan FLUX.2 [klein] 9B went from MLX to Diffusers with streaming in every
+run (MLX did not fit); there Diffusers used 17.7–21.1 GB at most, above the budget (to check).
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
