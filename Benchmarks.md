@@ -910,7 +910,24 @@ each). The engine's footprint sampled every 0.5 s, the same picture:
 
 Faster too, as the Mac no longer swaps. The rest above the plan (12 GB) is the blocks in flight: the plan counts 15 %
 of the model for them (2.7 GB), while three blocks of klein 9B in flight on the GPU and two read ahead come to more;
-the plan is not changed yet.
+the plan counts them since 7ad.
+
+## 7ad. The plan of a streamed FLUX.2 counts its large blocks (2026-10-30, M2 24 GB, memory kept free 12 GB)
+
+After 7ac klein 9B on the 16 GB plan still peaked 2.3 GB above its plan: the plan counted 15 % of a streamed model
+for the blocks in flight and the rest of the model, true for Qwen-Image 2.1 (60 blocks, 7w), but a FLUX.2 double block
+is 4.8 % of the model and up to five are in flight (three on the GPU, two read ahead). Now the share is per family
+(`memory.stream_resident_share`): 27 % for FLUX.2, 15 % for the others. The engine keeps 2 blocks (0.8 GB) instead of 9
+(4.5 GB). The same picture as 7ac (1024 px, 4 steps, prompt from the prompt cache):
+
+| | planned | engine at most | swap read | whole |
+| --- | --- | --- | --- | --- |
+| 15 %, 9 blocks kept, busy GPU (7ac) | 12.0 GB | 14.3 GB | 0.5 GB | 225 s |
+| 27 %, 2 blocks kept, GPU free | 11.5 GB | 11.9 GB | 0.2 GB | 310 s |
+| 27 %, 2 blocks kept, busy GPU | 11.5 GB | 10.6 GB | 0.1 GB | 237 s |
+
+Within the plan now; reading 7 more blocks per step costs about 5 % (237 against 225 s under the same load; the run
+with the GPU free was slower, the Mac was busy with other programs then).
 
 ## 8. Earlier references (from the user guide and the changelog)
 
