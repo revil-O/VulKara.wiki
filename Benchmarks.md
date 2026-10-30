@@ -861,7 +861,7 @@ slower, in round 2 within ±9 %, on the 16 GB plan 16–31 % faster but with up 
 read during a picture: 0.2–2.6 GB without a limit, 0.04–0.4 GB with one in round 2, but there the run without a limit
 came first each time (it pushed the other programs out). Not built in: no limit is measurably faster, and less swap is
 not shown apart from the order. On the 16 GB plan FLUX.2 [klein] 9B went from MLX to Diffusers with streaming in every
-run (MLX did not fit); there Diffusers used 17.7–21.1 GB at most, above the budget (to check).
+run (MLX did not fit); there Diffusers used 17.7–21.1 GB at most, above the budget (streamed blocks queued on the busy GPU, 7ac).
 
 ## 7ab. Anima in ComfyUI: bfloat16 against float16 on MPS (2026-10-30, M2 24 GB)
 
@@ -892,6 +892,25 @@ the same prompt and seed:
 
 The two 512 × 768 pictures: 23.6 dB, same composition and person. 60 steps at 1024 × 1536 stay at about 90 minutes
 on this M2 with the GPU shared as above.
+
+## 7ac. Streamed blocks waiting on a busy GPU (2026-10-30, M2 24 GB, memory kept free 12 GB)
+
+FLUX.2 [klein] 9B through Diffusers on the 16 GB plan (23 blocks streamed, 9 kept, 4.5 GB; 1024 px, 4 steps, prompt
+from the prompt cache) peaked at 17.7–21.1 GB in the runs of 7aa, planned 12 GB. A profiled run stayed at 13.1 GB
+(peak on the GPU 8.4 GB): the profile waits for the GPU after every block. Without it Python runs ahead of the GPU
+(MPS is asynchronous), and every block queued for computing holds its weights (a double block 0.87 GB) until it ran.
+On a GPU busy with other programs (here a loop of float16 matmuls beside it, as Screen Sharing and other apps did) the
+queue grew. Now a streamed block is loaded only when at most two before it still wait on the GPU (an MPS event after
+each). The engine's footprint sampled every 0.5 s, the same picture:
+
+| GPU shared with a busy program | footprint while denoising | engine at most | swap read | whole |
+| --- | --- | --- | --- | --- |
+| no bound (before) | 12.8–18.2 GB | 19.6 GB | 43.6 GB | 279 s |
+| at most two blocks waiting | 12.2–13.9 GB | 14.3 GB | 0.5 GB | 225 s |
+
+Faster too, as the Mac no longer swaps. The rest above the plan (12 GB) is the blocks in flight: the plan counts 15 %
+of the model for them (2.7 GB), while three blocks of klein 9B in flight on the GPU and two read ahead come to more;
+the plan is not changed yet.
 
 ## 8. Earlier references (from the user guide and the changelog)
 
