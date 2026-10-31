@@ -16,7 +16,9 @@ wird.
 - **Veränderung** (0,05–1): wie weit sich das Ergebnis vom Bild entfernt. Bei 0,3 ändern sich Farben und Details; bei
   0,6 ändert sich das Motiv, während der Bildaufbau bleibt; über 0,8 bleibt wenig vom Bild übrig. FLUX.2- und
   Qwen-Image-2.1-Modelle nutzen diesen Regler nicht; sie nehmen das Bild als Referenz. Fibo 2.0 auch nicht: Es ändert
-  das Bild so, wie der Prompt es sagt (*mach eine verschneite Nacht daraus*), alles andere bleibt.
+  das Bild so, wie der Prompt es sagt (*mach eine verschneite Nacht daraus*), alles andere bleibt. Unter **Weitere
+  Bilder** nimmt es bis zu drei weitere Bilder: Im Prompt ist das Bild oben <image_1>, diese sind <image_2> bis
+  <image_4> (*zieh der Person in <image_1> das Kleid aus <image_2> an*).
 - Das Ergebnis hat die Proportionen des Bildes. Für eine andere Größe aktiviere **Eigene Größe statt der Proportionen
   des Bildes**.
 - Alle anderen Einstellungen funktionieren wie bei [Text zu Bild](Text-zu-Bild-de#3-text-zu-bild).

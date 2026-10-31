@@ -1141,6 +1141,22 @@ bookshop prompt at 1024², 6 steps (the first one with loading):
 - Fibo 2.0 on MLX in float16 likewise: 101.9 s per step against 96.4 in bfloat16 (7aj), so it stays in mflux's
   bfloat16.
 
+## 7al. Fibo 2.0 with two pictures (2026-10-31, M2 24 GB)
+
+Image to image takes up to three more pictures for Fibo 2.0 (*More pictures*; <image_2> to <image_4> in the prompt).
+The lighthouse and the bookshop picture of the app's own tests, "Put the lighthouse from <image_1> as a small framed
+painting in the shop window of <image_2>", 1024², 4 steps:
+
+| Runtime | s/step | Whole | Engine at most (planned) |
+| --- | --- | --- | --- |
+| ComfyUI (int8, float16) | 125.7 | 565 s | 16.2 GB (14.6) |
+| MLX (8 bit) | 166.2 | 675 s | 11.6 GB (11.5) |
+
+- Both put the lighthouse as a framed picture into the shop window and kept the shop as it was.
+- A second picture makes the sequence about half as long again: 1.7 times the step of a one-picture edit, and on
+  ComfyUI 1.4 GB more than one picture (7ai), 1.6 GB over the plan, which counts one picture; on MLX 0.5 GB more. The
+  plan does not count further pictures yet; on 16 GB MLX still stays within the budget (12 GB).
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,

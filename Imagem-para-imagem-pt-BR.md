@@ -15,7 +15,9 @@ Transforma uma imagem existente numa nova: outra estação do ano, outro estilo,
 - **Alteração** (0,05–1): o quanto o resultado se afasta da imagem. Com 0,3 as cores e os detalhes mudam; com 0,6 o
   motivo muda enquanto a composição se mantém; acima de 0,8 resta pouco da imagem. Os modelos FLUX.2 e Qwen-Image 2.1
   não usam este controle deslizante; eles usam a imagem como referência. O Fibo 2.0 também não: ele muda a imagem como
-  o prompt diz (*transforme em uma noite com neve*), e o resto fica igual.
+  o prompt diz (*transforme em uma noite com neve*), e o resto fica igual. Em **Mais imagens** ele aceita até três
+  imagens a mais: no prompt a imagem acima é <image_1> e estas são <image_2> a <image_4> (*vista a pessoa de
+  <image_1> com o vestido de <image_2>*).
 - O resultado tem as proporções da imagem. Para um tamanho diferente, marque **Tamanho próprio em vez das proporções da
   imagem**.
 - Todos os outros ajustes funcionam como em [Texto para imagem](Texto-para-imagem-pt-BR#3-texto-para-imagem).
