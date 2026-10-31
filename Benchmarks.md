@@ -952,6 +952,28 @@ cache of the encoded prompt. Not changed for MLX: freeing the model before decod
 a Mac short of memory decodes in tiles (no visible difference, 7m) and then the denoising is the peak; the next
 picture would have to load the model again.
 
+## 7af. 0.7.11 on the Mac mini M4, 16 GB (2026-10-31, the user's benchmark, Hardware → Benchmark)
+
+The first real 16 GB runs after 7ab–7ae (until now the 16 GB plan was simulated on the M2). 1024², the maker's steps;
+engine = the engine's peak footprint, system = the Mac's memory in use at most:
+
+| Model | Runtime | Steps | s/step | Whole | Engine (planned) | System | Swap added / read back |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CyberRealistic Pony v18 (SDXL) | Diffusers, 16 bit | 30 | 3.82 | 121 s | 8.8 GB (9.4) | 13.4 GB | 0 / 0.3 GB |
+| NetaYume v4 (Lumina 2) | ComfyUI | 45 | 13.76 | 659 s | 10.8 GB (11.6) | 13.0 GB | 4.7 / 1.8 GB |
+| MiaoMiao RealSkin (Anima) | ComfyUI, float16 | 30 | 11.67 | 409 s | 7.0 GB (9.1) | 12.7 GB | 0 / 0.3 GB |
+| FLUX.2 [klein] 9B, prompt cached | Diffusers, streamed | 4 | 26.37 | 111 s | 10.5 GB (11.5) | 13.7 GB | 0.4 / 0.2 GB |
+| FLUX.2 [klein] 9B, new prompt | Diffusers, streamed | 4 | 26.51 | 153 s | 10.6 GB (11.5) | 13.8 GB | 3.0 / 3.0 GB |
+
+- Every engine stayed within its plan, also streamed klein 9B (7ad) and the ComfyUI models with `--cache-ram` (7ae).
+- The M4 computes about twice as fast as the M2: NetaYume 13.8 against 28.3–29.3 s per step (7ae), klein 9B streamed
+  26.4 against 54.3 (7ad), SDXL 3.8 against 5.0 (JuggernautXL, 7n).
+- klein 9B waited 22–25 s of a picture for blocks from the SSD (62–76 GB read in 4 steps). For the second picture
+  (new prompt, text encoder loaded in 35 s) other programs held 6.1 GB, only 9.9 GB were free for the planned 11.5:
+  3 GB swapped, the app warned, the steps were as fast.
+- NetaYume swapped 4.7 GB while loading (10.8 GB read from the disk), with the engine 0.8 GB under its plan: macOS
+  and the other programs took the rest of the 16 GB.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
