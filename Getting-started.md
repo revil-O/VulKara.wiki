@@ -31,7 +31,7 @@ The Start page shows three steps. Each step gets a check mark once it is done:
 1. **Install a runtime** (Settings → Runtimes). A runtime is the software that runs the models. Start with
    **Diffusers (Apple GPU)**: it runs most models, and it also runs the importer, the pose detection and the content
    filter. **MLX** is faster for FLUX and Z-Image models and the only runtime for Krea 2, Ideogram 4 and FLUX 3 Image Klein. **ComfyUI** is optional
-   and needed for video, upscaling and Anima, Lumina 2, Pony V7 and MOSS-Image models.
+   and needed for video, upscaling and Anima, Lumina 2, Pony V7, MOSS-Image and Fibo 2.0 models.
 2. **Get a model** (Models → Recommended). For a first try, use *SDXL 1.0* or *DreamShaper XL v2 Turbo* on a Mac with
    16 GB of memory, or *Stable Diffusion 1.5* on one with 8 GB.
 3. **Create your first picture** (Text). Describe the picture and press **Generate** or ⌘↩. The step is ticked when

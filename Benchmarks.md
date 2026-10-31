@@ -1021,6 +1021,70 @@ The other ComfyUI models on 0.43, short runs against before: Anima Turbo 7.7 s/s
 (3 steps; 7ae 29.3–30.8), Pony V7 Q8_0 49.0 (3 steps; 7ae 44–47), Wan 2.2 I2V 14B 152.6 (832 × 480, 1 s, 4 steps; 7o
 148.3), Upscale × 2 in 21 s.
 
+## 7ah. MOSS-Image on the Mac mini M4, 16 GB (2026-10-31, the user's benchmark with the test build b875d85)
+
+The 16 GB plan of 7ag on real hardware: MOSS-Image (int8 transformer, W4A8 text encoder), 1024², the maker's 50 steps
+with CFG 3, two runs:
+
+| Run | s/step | Whole | Engine (planned) | VulKara | System | Swap added / read back | Read from disk |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 (ComfyUI started 5 s) | 36.97 | 1911 s (32 min) | 9.1 GB (9.2) | 9.5 GB | 13.7 GB | 3.0 / 1.5 GB | 11.4 GB |
+| 2 | 36.92 | 1897 s | 9.1 GB (9.2) | 10.3 GB | 14.0 GB | 2.6 / 1.8 GB | 12.3 GB |
+
+- The engine stayed within its plan (9.1 of 9.2 GB): ComfyUI held the text encoder and the model apart, as planned.
+- The M4 needs 37 s per step against 47.7 on the M2 (7ag): a picture in 32 instead of 41 minutes, a smaller gain
+  than the 2× of 7af.
+- The swap (2.6–3.0 GB) came while loading, as with NetaYume in 7af.
+
+## 7ai. Fibo 2.0 Edit Turbo on ComfyUI 0.43 (2026-10-31, M2 24 GB)
+
+Step 6 of the memory plan. Fibo 2.0 (Bria AI, CC BY-NC 4.0): an 8B single-stream DiT with 44 blocks, Qwen3-VL 4B
+reading the prompt and the pictures, the FLUX.2 VAE. Edit Turbo is its 4-step distillation without guidance; it edits
+and also paints new pictures. Where it runs:
+
+- **diffusers:** the runtime's 0.41 knows only Fibo-Edit 1.5 (SmolLM3 text encoder); `BriaFibo2Pipeline` came with
+  0.42. Bria's repositories are gated (a form), our token got 403.
+- **ComfyUI 0.43** (already shipped with 7ag) has Fibo 2.0 (`TextEncodeFibo2`); Comfy-Org's files are not gated:
+  the transformer in int8 (8.4 GB), Qwen3-VL 4B in int8 (4.9 GB), the VAE (0.3 GB). Chosen for VulKara.
+- **mflux 0.24** (2026-10-27) has it too; our MLX runtime has 0.23. Tried in a scratch venv below.
+
+Which precision, ComfyUI alone (edit of a 1024² picture, 4 steps, same seed):
+
+| Computed in | s/step | Whole | Peak (text encoder kept) |
+| --- | --- | --- | --- |
+| bfloat16 (ComfyUI's choice: Fibo 2.0 allows only bfloat16 and float32) | 110.7 | 516 s | 14.3 GB |
+| float16 | 69.3 | 338 s | 14.7 GB |
+
+float16 against bfloat16: PSNR 46.7 dB (mean difference 0.6 of 255), the same picture. float16 stayed finite at
+1536² (text to image) and 1536 × 1024 (edit), the app's largest sizes for the model. `vulkara_memory` lets Fibo 2.0
+compute in float16 on MPS.
+
+The app's benchmark (test instance, M2 24 GB, memory kept free 8 GB; the lighthouse picture of the app's own tests):
+
+| Job | Size | s/step | Whole | Engine at most (planned) |
+| --- | --- | --- | --- | --- |
+| Edit ("Make it a snowy winter night with a full moon") | 1024² | 74.9 | 353 s | 14.8 GB (12.1) |
+| Masked edit (a cabin beside the tower) | 1024² | 75.1 | 352 s | 14.8 GB (12.1) |
+| Text to image ("VulKara Books" sign) | 1024² | 35.4 | 181 s | 13.4 GB (12.1) |
+| Text to image | 512² | 13.4 | 90 s | 12.4 GB (10.2) |
+
+- An edit runs the picture's tokens beside the new ones (twice the sequence), so a step takes twice as long as one of
+  text to image. The sign came out letter for letter at 4 steps.
+- Masked edit: the masked part, grown by 1/48 of the shorter side (21 px at 1024), is greyed out as in training; the
+  result goes back into the picture with a soft edge (blur 1/24, 42 px), the same edge as the Diffusers inpainting.
+  Outside the grown mask no pixel changed (0 of 570,791 checked); at 2× zoom no seam.
+- The text encoder runs on the CPU and is mapped from its file; at 1024² the step itself adds 5.2 GB over the loaded
+  model (MPS keeps the step's buffers, 3.1 GB already at 512²).
+
+**16 GB (12 GB kept free and 8 GB wired, as in 7ae):** ComfyUI dropped the text encoder as planned (9.1 GB after
+loading the model), but the first step of an edit at 1024² grew it to 14.3 GB: 1,167 s for the first step, swapping.
+The job was cancelled. The plan now counts 5 GB of activations for Fibo 2.0 (14.6 GB, needs 19 GB of memory; it was
+12.1), so a 16 GB Mac is told before it starts; Recommended lists it for 20 GB.
+
+**mflux 0.24 (scratch venv, mflux-community's 8-bit files, 13 GB):** the same edit at 1024² in 97–98 s per step (398 s
+whole), at most 11.8 GB with `--low-ram` (18.6 GB without; MLX itself 10.3 GB). Slower than ComfyUI in float16 on the
+M2, but within a 16 GB Mac's budget; it would need the MLX runtime on mflux 0.24 (not done here).
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,

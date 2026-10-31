@@ -10,5 +10,6 @@ Repinta uma parte de uma imagem e mantém o resto.
 3. Descreva o que deve aparecer na parte pintada, ou deixe o prompt vazio para apenas remover algo.
 4. **Alteração** (padrão 100 %): valores menores mantêm mais do que já existe.
 
-Os modelos que fazem inpainting são SD 1.x, SD 2.x, SDXL, SD 3.5, FLUX.1, Chroma, Qwen-Image e Z-Image. Modelos especiais de inpainting como o *SD 1.5
-Inpainting* dão as bordas mais limpas.
+Os modelos que fazem inpainting são SD 1.x, SD 2.x, SDXL, SD 3.5, FLUX.1, Chroma, Qwen-Image, Z-Image e Fibo 2.0. Modelos especiais de inpainting como o *SD 1.5
+Inpainting* dão as bordas mais limpas. O Fibo 2.0 repinta a parte pintada como o prompt diz (*uma pequena cabana
+vermelha*) e não usa **Alteração**; fora da máscara a imagem fica igual, pixel por pixel.
