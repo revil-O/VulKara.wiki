@@ -1122,6 +1122,25 @@ the text encoder is dropped before the transformer's come in; the plan counts 1.
 - About 30 % slower per step than ComfyUI in float16 (75 s, 7ai), which needs 14.5 GB: ComfyUI stays the choice from
   20 GB, MLX below. The masked edit is blended back as on ComfyUI (no pixel outside the grown mask changed).
 
+## 7ak. MOSS-Image on MLX against ComfyUI (2026-10-31, M2 24 GB)
+
+mflux 0.24 runs MOSS-Image in MLX, its Qwen 3.5 9B text encoder too (ComfyUI runs that on the CPU, about 50 s per new
+prompt, 7ag). mflux-community's saved files (8 bit 14.0 GB, 4 bit 7.5 GB), mflux's command line with `--low-ram`, the
+bookshop prompt at 1024², 6 steps (the first one with loading):
+
+| Files | Computed in | s/step | Whole (6 steps) | Footprint at most |
+| --- | --- | --- | --- | --- |
+| 8 bit | bfloat16 (mflux) | 53.5 | 338 s | 14.6 GB |
+| 4 bit | bfloat16 | 54.2 | 337 s | 8.2 GB |
+| 8 bit | float16 (text encoder bfloat16), 4 steps | 54.7 | | 26.3 GB without `--low-ram` |
+| 4 bit | float16, 4 steps | 54.1 | | 19.8 GB without `--low-ram` |
+
+- On the M2 MLX takes 54 s per step against 47.7 with ComfyUI (int8 in float16, 7ag), whatever the bits or the
+  precision: for 50 steps about 5 minutes more, against about 50 s saved per new prompt. Not worth a second way for
+  MOSS-Image; the M4 (bfloat16 in hardware) was not measured.
+- Fibo 2.0 on MLX in float16 likewise: 101.9 s per step against 96.4 in bfloat16 (7aj), so it stays in mflux's
+  bfloat16.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
