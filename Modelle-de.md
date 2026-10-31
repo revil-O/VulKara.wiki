@@ -81,6 +81,7 @@ sein Arbeitsspeicher); ältere Importe werden am Arbeitsspeicher erkannt, für d
 | Anima | ComfyUI | | nein / ja |
 | Lumina 2 (NetaYume, Neta Lumina) | ComfyUI | der System-Prompt, den das Modell erwartet, kommt von selbst vor den Prompt (die Anime-Fine-Tunes nutzen ihren eigenen); etwa 30 s pro Schritt bei 1024 px auf einem M2 mit 24 GB | ja / ja (Apache 2.0) |
 | ERNIE-Image (Turbo, SFT) | MLX | stark bei Text im Bild, Postern und Comics; Turbo 8 Schritte ohne Guidance, etwa 6 Minuten pro Bild bei 1024 px (4 Bit) auf einem M2 mit 24 GB; der Prompt-Enhancer des Repositorys (7 GB) wird nicht geladen; Text zu Bild | ja / ja (Apache 2.0) |
+| MOSS-Image (auch die 8-Schritt-Version mit DMD) | ComfyUI | Text im Bild (Englisch und Chinesisch), Poster und Layouts; Qwen 3.5 9B liest den Prompt (4 Bit, auf der CPU), der Transformer in 8 Bit, gerechnet in float16 (Größen bis 2048 px); die Einstellungen des Herstellers: 50 Schritte, Guidance 3, Schicht 22 im negativen Zweig ausgelassen, etwa 48 s pro Schritt bei 1024 px auf einem M2 mit 24 GB (40 Minuten pro Bild); die 8-Schritt-Version ohne Guidance etwa 4½ Minuten; höchstens 8,4 GB auf 16 GB; Text zu Bild, noch keine LoRAs | ja / ja (Apache 2.0) |
 | AuraFlow, Pony V7 | ComfyUI; das Repository Diffusers | auf ComfyUI der Transformer als GGUF (Ponys Q8_0 / Q4_0); Prompts werden wie in Ponys Workflow auf 768 Token aufgefüllt; etwa 50 s pro Schritt bei 1024 px auf einem M2 mit 24 GB; die Repositories (fal/AuraFlow-v0.3, purplesmartai/pony-v7-base) auf Diffusers, dort mit 16 GB in 8 Bit; LoRAs für ComfyUI laufen auf beiden | mit Bedingungen (Pony License) |
 | Wan 2.2 5B / 14B (Video) | ComfyUI | Bild zu Video | ja / ja (Apache 2.0) |
 
@@ -148,8 +149,8 @@ ihrer Downloadgröße. Ein Modell, das mehr Arbeitsspeicher braucht, als der Mac
 
 | Gruppe | Modelle |
 | --- | --- |
-| **Basismodelle** | Stable Diffusion 1.5 (+ Inpainting), SD 2.1, SDXL 1.0, SDXL Turbo, SD 3.5 Medium / Large, FLUX.1 schnell (4/8 Bit), FLUX.1 dev (16/4 Bit), Chroma1-HD, Chroma1-Flash (schnell), Z-Image-Turbo, ERNIE-Image-Turbo, FLUX.2 [klein] 4B / 9B, Wan 2.2 TI2V 5B / I2V 14B (Video) |
-| **Community-Modelle** | GonzaLomo Chroma, DreamShaper 8, Realistic Vision 5.1, Counterfeit, DreamShaper XL Turbo, Juggernaut XL v7, epiCRealism XL, JANKU Illustrious XL, Anima Turbo, NetaYume Lumina v4 … |
+| **Basismodelle** | Stable Diffusion 1.5 (+ Inpainting), SD 2.1, SDXL 1.0, SDXL Turbo, SD 3.5 Medium / Large, FLUX.1 schnell (4/8 Bit), FLUX.1 dev (16/4 Bit), Chroma1-HD, Chroma1-Flash (schnell), Z-Image-Turbo, ERNIE-Image-Turbo, MOSS-Image, FLUX.2 [klein] 4B / 9B, Wan 2.2 TI2V 5B / I2V 14B (Video) |
+| **Community-Modelle** | GonzaLomo Chroma, DreamShaper 8, Realistic Vision 5.1, Counterfeit, DreamShaper XL Turbo, Juggernaut XL v7, epiCRealism XL, JANKU Illustrious XL, Anima Turbo, NetaYume Lumina v4, MOSS-Image 8-step (DMD) … |
 | **Explizite Modelle** | nur gelistet, wenn Nacktheit in den Einstellungen erlaubt ist |
 
 Manche Modelle brauchen ein Zugriffstoken (Einstellungen → Zugriffstoken) oder eine auf ihrer Hugging-Face-Seite

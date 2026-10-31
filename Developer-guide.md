@@ -118,7 +118,7 @@ Concepts not built yet are in `docs/concepts/` ([Characters](https://github.com/
 | App shell | Electron 44, electron-vite 5, TypeScript 5.9 |
 | Pages | Vue 3.5, Pinia, Vue Router (hash history), lucide icons |
 | Tests | vitest (TypeScript), pytest (engines) |
-| Engines | Python 3.11 in separate runtimes (uv venvs): diffusers / PyTorch MPS, MLX (mflux), ComfyUI 0.38 with ComfyUI-GGUF |
+| Engines | Python 3.11 in separate runtimes (uv venvs): diffusers / PyTorch MPS, MLX (mflux), ComfyUI 0.43 with ComfyUI-GGUF |
 | Packaging | electron-builder, `@electron/osx-sign`, `@electron/notarize`, notarytool |
 
 ## Layout
@@ -131,7 +131,7 @@ Concepts not built yet are in `docs/concepts/` ([Characters](https://github.com/
 | `src/shared` | Types, the page API (`api.ts`), the texts in four languages (`i18n/`), settings, content policy, styles, samplers, ControlNet kinds, LoRA bases and fit, licence terms, editions, data (recommended models, licences) |
 | `engines/diffusers` | PyTorch / diffusers engine and the architecture registry (`registry.py`); also imports, previews, pose detection, content filter, photo restoration (`restore.py`, DDColor, LaMa), SSD streaming, the LoRA / model recheck, SDXL training; on MPS attention heads the fused kernel does not take are padded to 64 (`fused_attention`) |
 | `engines/mlx` | MLX engine (mflux): FLUX, Krea 2, Ideogram 4, ERNIE-Image; FLUX 3 Image Klein with flux3-mlx and its prompt upsampler with mlx-lm (`flux3.py`); training for FLUX.2 [klein] and Krea 2; Z-Image on its reference schedule (`mlx_schedulers.py`: fixed shift instead of mflux's resolution shift); MLX's buffer cache limited to 1 GB and emptied after loading and each picture (`free_buffers`); on Macs with 16 GB or less, or when the one-piece decode (`DECODE_GB`) does not fit into the memory free before a picture (`_plan_job`, `memory.free_gb`), the VAE decodes in tiles (`low_ram`); every engine reports its footprint per job against its plan (`protocol.Footprint`, `protocol.planned`) |
-| `engines/comfy` | Runs ComfyUI as a background process for the models only it supports (Anima, Lumina 2, AuraFlow / Pony V7, Wan) and for upscaling; started with PyTorch attention, its node `vulkara_memory` pads attention heads the fused MPS kernel does not take to 64 keeps the VAE on split attention and FP8 models in 16 bit (MPS cannot cast FP8) |
+| `engines/comfy` | Runs ComfyUI as a background process for the models only it supports (Anima, Lumina 2, AuraFlow / Pony V7, MOSS-Image, Wan) and for upscaling; started with PyTorch attention, its node `vulkara_memory` pads attention heads the fused MPS kernel does not take to 64 keeps the VAE on split attention and FP8 models in 16 bit (MPS cannot cast FP8) and lets MOSS-Image compute in float16 |
 | `tools` | Release, dev bundle, licence data, notices, icon, the clean check |
 | `build` | Icon and entitlements |
 | `docs` | User guide, this guide, screenshots, sample pictures |
@@ -258,6 +258,7 @@ model or LoRA as `licence.json` (`licence_info.ts`).
 | `lumina` | `lumina2` (`runtime: comfyui`; the system prompt as `prompt_prefix` in its defaults) | |
 | `auraflow` | `auraflow` (`runtime: comfyui`, Pony V7; `t5_min_padding`; GGUF counted by its size), `auraflow_diffusers` (AuraFlowPipeline repositories; `max_sequence_length` 768; ComfyUI-named LoRAs converted in `lora_convert.py`) | |
 | `ernie` | `ernie_image` (`runtime: mlx`, repository layout; `pe/` not downloaded: `OPTIONAL_COMPONENTS`) | |
+| `moss_image` | `moss_image` (`runtime: comfyui`, ComfyUI 0.42 or later; `latent: flux2`, `skip_layers` 22; files ComfyUI quantized itself (int8, W4A8: `.comfy_quant` entries) counted by their size; float16 on MPS in `vulkara_memory`; 8-step DMD files by name) | |
 | `wan` | `wan22_ti2v`, `wan22_i2v_14b` (`runtime: comfyui`, `kind: video`) | `5b`, `14b` |
 
 LoRA families without an architecture (`hidream`, `hunyuan_video`, `hunyuan_dit` …) are known by

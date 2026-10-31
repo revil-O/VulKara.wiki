@@ -974,6 +974,53 @@ engine = the engine's peak footprint, system = the Mac's memory in use at most:
 - NetaYume swapped 4.7 GB while loading (10.8 GB read from the disk), with the engine 0.8 GB under its plan: macOS
   and the other programs took the rest of the 16 GB.
 
+## 7ag. MOSS-Image on ComfyUI 0.43 (2026-10-31, M2 24 GB)
+
+Step 5 of the memory plan. MOSS-Image (OpenMOSS, 5B single-stream DiT, Qwen 3.5 9B text encoder, small FLUX.2 VAE,
+Apache 2.0) runs on ComfyUI from 0.42 on; the runtime moved from 0.38.0 to 0.43.0 (only ComfyUI's own packages
+changed in the lock). Comfy-Org's files: the transformer in int8 (5.4 GB), the text encoder in 4 bit weights (W4A8,
+7.3 GB), on the Mac both computed by ComfyUI's emulated kernels. The maker's settings: Euler, 50 steps, CFG 3, shift
+5, layer 22 skipped in the negative branch. 1024² unless noted, the GPU shared with other programs as in 7ab.
+
+Which precision, ComfyUI alone (the same prompt and seed; the int8 file's layers compute in the model's type):
+
+| File | Computed in | 512², 8 steps | 1024² |
+| --- | --- | --- | --- |
+| int8 (5.4 GB) | bfloat16 (ComfyUI's choice: MOSS-Image allows only bfloat16) | 21.6 s/step | 72.8 s/step |
+| bf16 (10.2 GB) | bfloat16 | 15.0 s/step | 66.6 s/step |
+| bf16 | float16 | 9.3 s/step | 41.2 s/step |
+| int8 | float16 | | 48.9 s/step |
+
+float16 against bfloat16 at 512²: 32.2 dB, the int8 file against the bf16 file 32.8 dB (both: same picture, text
+alike). MOSS-Image's residual stream peaks at about 62,000 at 1024²–2048², float16 ends at 65,504; the first black
+picture comes at 2560² (KBlueLeaf's measurements, MOSS-Image-FP16-fixed). The app's sizes end at 2048, so
+`vulkara_memory` lets MOSS-Image compute in float16 on MPS: 48 instead of 73 s per step with the 5.4 GB file.
+
+The app's benchmark (a sign with the words "VulKara Books"; 16 GB: 12 GB kept free and 8 GB wired, as in 7ae):
+
+| | Steps | s/step | Whole | Engine at most (planned) | Swap added / read back |
+| --- | --- | --- | --- | --- | --- |
+| MOSS-Image, 24 GB | 50 | 47.7 | 2454 s (41 min) | 9.9 GB (9.2) | 0.1 / 0.8 GB |
+| MOSS-Image, 24 GB | 8 | 47.6 | 458 s | 9.9 GB | 0.4 / 0.1 GB |
+| MOSS-Image, 16 GB | 8 | 48.1 | 477 s | 8.4 GB (9.2) | 5.2 / 5.4 GB |
+| MOSS-Image 8-step DMD, 24 GB | 8 | 24.4 | 268 s | 10.0 GB (9.2) | 0.7 / 0.3 GB |
+| MOSS-Image 8-step DMD, 16 GB | 8 | 24.6 | 283 s | 8.4 GB (9.2) | 4.5 / 2.2 GB |
+
+- The 50-step picture renders the sign letter for letter; float16 stayed finite through all steps.
+- The 8-step version (lodestones' DMD distillation merged into the int8 file, Spectrallic): CFG 1, one pass per step,
+  so half the time per step and a picture in 4½ minutes; the sign right as well.
+- ComfyUI runs text encoders on the CPU on the Mac; MOSS-Image's encodes a new prompt (and the empty negative one) in
+  about 50 s. Short of memory ComfyUI dropped everything after a picture (footprint 0.9 GB), so two new prompts in a
+  row on 16 GB each loaded the encoder alone first, then the model: 8.4 GB at most, 160 s for 2 steps each.
+- The plan counted the encoder and the model together (14 GB, "needs 19 GB" on 16 GB, the import refused). Now a
+  ComfyUI picture is planned with them apart (as measured here and in 7ae): MOSS-Image 9.2 GB; on 16 GB NetaYume v4
+  8.9 instead of 11.6 GB (measured 8.7), Pony V7 Q8_0 11.0 instead of 13.9 (measured 9.7). Video keeps both counted.
+- The swap on 16 GB comes with the 8 GB wired on top of the other programs (19–20 GB in use on 24 GB without it).
+
+The other ComfyUI models on 0.43, short runs against before: Anima Turbo 7.7 s/step (4 steps), NetaYume v4 29.6
+(3 steps; 7ae 29.3–30.8), Pony V7 Q8_0 49.0 (3 steps; 7ae 44–47), Wan 2.2 I2V 14B 152.6 (832 × 480, 1 s, 4 steps; 7o
+148.3), Upscale × 2 in 21 s.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
