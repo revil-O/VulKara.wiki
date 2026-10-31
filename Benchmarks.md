@@ -1083,7 +1083,44 @@ The job was cancelled. The plan now counts 5 GB of activations for Fibo 2.0 (14.
 
 **mflux 0.24 (scratch venv, mflux-community's 8-bit files, 13 GB):** the same edit at 1024² in 97–98 s per step (398 s
 whole), at most 11.8 GB with `--low-ram` (18.6 GB without; MLX itself 10.3 GB). Slower than ComfyUI in float16 on the
-M2, but within a 16 GB Mac's budget; it would need the MLX runtime on mflux 0.24 (not done here).
+M2, but within a 16 GB Mac's budget: the MLX runtime moved to mflux 0.24 for it (7aj).
+
+## 7aj. The MLX runtime on mflux 0.24, Fibo 2.0 on 16 GB (2026-10-31, M2 24 GB)
+
+mflux 0.24.0 (2026-10-27) runs Fibo 2.0 (and MOSS-Image). The MLX runtime moved from 0.23.0 to it; mflux 0.24 needs
+Pillow 13, so Pillow went from 12.3.0 to 13.0.0 (12.3 was kept because 13.0.0 broke an import in mflux 0.23 on
+Python 3.11; 0.24 imports and runs). Nothing else in the lock moved (torch 2.14.1, transformers 5.18.0, mlx 0.32.4).
+
+The models the runtime ran before, one short picture each (512², the app's benchmark, memory kept free 8 GB; the
+benchmark's s/step, the model loaded within the job):
+
+| Model | Steps | s/step | Whole | Engine at most (planned) |
+| --- | --- | --- | --- | --- |
+| Z-Image Turbo (8 bit) | 4 | 17.7 | 70 s | 12.0 GB (12.7) |
+| FLUX.2 [klein] 4B (8 bit) | 2 | 18.0 | 26 s | 10.5 GB (10.5) |
+| ERNIE-Image Turbo (4 bit) | 3 | 8.5 | 57 s | 8.1 GB (9.3) |
+| FLUX 3 Image Klein (MLX 6 bit, flux3-mlx) | 4 | 5.5 | 35 s | 11.8 GB (12.5) |
+| Krea 2 Turbo (4 bit) | 2 | 12.7 | 42 s | 13.3 GB (13.0) |
+| FLUX.1 dev (4 bit) | 2 | 41.8 | 55 s | 13.2 GB (13.2) |
+
+All pictures as expected for so few steps (FLUX.1 dev after 2 of its 28 still dark). Ideogram 4 did not run: on this
+Mac with 8 GB kept free its plan needs 26 GB, so the engine refuses it before loading, as before the update.
+
+**Fibo 2.0 on MLX** (`fibo2_mlx`, mflux-community's 8-bit files, 13.4 GB; the weights load lazily, so on a small Mac
+the text encoder is dropped before the transformer's come in; the plan counts 1.7 GB of activations):
+
+| Job | Size | s/step | Whole | Engine at most (planned) |
+| --- | --- | --- | --- | --- |
+| Edit (the lighthouse, as in 7ai) | 1024² | 96.4 | 401 s | 11.1 GB (11.5) |
+| Masked edit | 1024² | 96.5 | 397 s | 11.0 GB (11.5) |
+| Text to image ("VulKara Books") | 1024² | 42.1 | 181 s | 10.9 GB (11.5) |
+| Edit, 16 GB (12 GB kept free, 8 GB wired) | 1024² | 99.3 | 412 s | 11.0 GB (11.5) |
+| Edit, installed from Hugging Face (Recommended) | 1024² | 96.3 | 397 s | 11.0 GB (11.5) |
+
+- On 16 GB the edit runs within its plan, 3 % slower; 37 GB read from the disk (the text encoder, then the
+  transformer, while other programs held 15.8 GB of the 24).
+- About 30 % slower per step than ComfyUI in float16 (75 s, 7ai), which needs 14.5 GB: ComfyUI stays the choice from
+  20 GB, MLX below. The masked edit is blended back as on ComfyUI (no pixel outside the grown mask changed).
 
 ## 8. Earlier references (from the user guide and the changelog)
 
