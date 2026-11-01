@@ -20,6 +20,12 @@ running job shows its progress on its tile, and a waiting job shows its place in
 
   ![Text to image with FLUX 3: the Prompt upsampler option next to Generate](images/screenshots/generate_upsampler.jpg)
 
+- **Prompt enhancer** (ERNIE-Image, Text to image, next to Generate): the same option for ERNIE-Image runs Baidu's own
+  enhancer (Ministral 3 3B, 16 bit, 7.7 GB downloaded once), which rewrites a short prompt into a rich description; with
+  it off the prompt goes as written. The description becomes the picture's note; on a 16 GB Mac the image model is
+  unloaded while the enhancer writes. It writes Chinese, whatever the prompt's language (ERNIE reads both); about
+  a minute on an M2.
+
 - **EU AI label** (next to Generate): puts the European Commission's icon for AI content into the lower right corner
   of each picture, visibly. *AI GENERATED* for pictures made from a prompt (Text, Illusion), *AI MODIFIED* where a
   picture of yours is changed (Image, Inpaint), or the round *AI*. **Auto tone** takes the black icon on a light corner

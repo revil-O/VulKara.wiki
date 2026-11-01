@@ -20,6 +20,12 @@ fila. Clique numa miniatura para abri-la na [visualização grande](A-visualizac
 
   ![Texto para imagem com FLUX 3: a opção Ampliador de prompt ao lado de Gerar](images/screenshots/pt-BR/generate_upsampler.jpg)
 
+- **Aprimorador de prompt** (ERNIE-Image, Texto para imagem, ao lado de Gerar): a mesma opção executa com o
+  ERNIE-Image o aprimorador da Baidu (Ministral 3 3B, 16 bits, 7,7 GB baixados uma vez), que reescreve um prompt curto
+  como uma descrição rica; desligado, o prompt vai como foi escrito. A descrição vira a nota da imagem; num Mac de 16 GB
+  o modelo de imagem é descarregado da memória enquanto o aprimorador escreve. Ele escreve em chinês, seja qual for o idioma do prompt (o ERNIE lê ambos); cerca
+  de um minuto num M2.
+
 - **Selo de IA da UE** (ao lado de Gerar): coloca, de forma visível, o ícone da Comissão Europeia para conteúdo de IA no
   canto inferior direito de cada imagem. *AI GENERATED* para imagens feitas a partir de um prompt (Texto, Ilusão),
   *AI MODIFIED* quando uma imagem sua é alterada (Imagem, Inpainting), ou o *AI* redondo. **Tom automático** usa o

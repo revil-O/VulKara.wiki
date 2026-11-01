@@ -22,6 +22,12 @@ Klicke auf eine Kachel, um sie in der [großen Ansicht](Die-grosse-Ansicht-de#18
 
   ![Text zu Bild mit FLUX 3: die Option Prompt-Upsampler neben „Erstellen“](images/screenshots/de/generate_upsampler.jpg)
 
+- **Prompt-Enhancer** (ERNIE-Image, Text zu Bild, neben „Erstellen“): Dieselbe Option startet bei ERNIE-Image den
+  Enhancer von Baidu (Ministral 3 3B, 16 Bit, 7,7 GB einmal geladen), der einen kurzen Prompt zu einer ausführlichen
+  Beschreibung umschreibt; ausgeschaltet geht der Prompt, wie er geschrieben ist. Die Beschreibung wird zur Notiz des
+  Bildes; auf einem 16-GB-Mac wird das Bildmodell entladen, während der Enhancer schreibt. Er schreibt Chinesisch, egal in welcher Sprache der Prompt
+  ist (ERNIE liest beides); etwa eine Minute auf einem M2.
+
 - **EU-KI-Kennzeichnung** (neben „Erstellen“): setzt das Symbol der Europäischen Kommission für KI-Inhalte sichtbar in
   die rechte untere Ecke jedes Bildes. *AI GENERATED* für Bilder aus einem Prompt (Text, Illusion), *AI MODIFIED*, wo
   ein Bild von dir verändert wird (Bild, Inpainting), oder das runde *AI*. **Automatisch** nimmt das schwarze Symbol

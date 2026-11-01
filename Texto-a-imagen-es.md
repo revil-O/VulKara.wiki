@@ -20,6 +20,12 @@ clic en una miniatura para abrirla en la [vista grande](La-vista-grande-es#18-la
 
   ![Texto a imagen con FLUX 3: la opción Ampliador de prompts junto a Generar](images/screenshots/es/generate_upsampler.jpg)
 
+- **Mejorador de prompts** (ERNIE-Image, Texto a imagen, junto a Generar): la misma opción ejecuta con ERNIE-Image
+  el mejorador de Baidu (Ministral 3 3B, 16 bits, 7,7 GB descargados una vez), que reescribe un prompt corto como una
+  descripción rica; desactivado, el prompt va tal como está escrito. La descripción pasa a ser la nota de la imagen; en
+  un Mac de 16 GB el modelo de imagen se descarga de la memoria mientras el mejorador escribe. Escribe en chino, sea cual sea el idioma del prompt (ERNIE lee ambos); alrededor
+  de un minuto en un M2.
+
 - **Etiqueta IA de la UE** (junto a Generar): coloca de forma visible el icono de la Comisión Europea para contenido
   de IA en la esquina inferior derecha de cada imagen. *AI GENERATED* para imágenes creadas a partir de un prompt
   (Texto, Ilusión), *AI MODIFIED* cuando se modifica una imagen tuya (Imagen, Inpainting), o el *AI* redondo. **Tono

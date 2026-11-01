@@ -1357,6 +1357,26 @@ Open since 0.7.10. MOSS-Image 8-step (DMD), ComfyUI runtime, 768 px, 8 steps, me
 Public MOSS LoRAs are few as yet (the destripe one, a 4-step LoRA in diffusers' names, lodestones' DMD already merged
 into the 8-step model); ComfyUI's edit LoRA node (TextEncodeMOSSImageEdit, references) waits for a public edit LoRA.
 
+## 7aw. ERNIE-Image's prompt enhancer (2026-11-01, M2 24 GB)
+
+Open since 0.7.1: the repository's prompt enhancer (pe/, Ministral 3 3B, 7.66 GB in bfloat16) as an option. Run with
+mlx_lm as diffusers' pipeline runs it (the user message is JSON with the prompt and the size; its chat template holds the
+instruction, in Chinese; temperature 0.6, top-p 0.95, seeded with the job's seed). ERNIE-Image Turbo (MLX, 4 bit), 1024
+px, 8 steps, seed 11, memory kept free 8 GB; the helper downloaded through the app in 107 s.
+
+| Picture | enhancer | s/step | whole job | engine at most |
+| --- | --- | --- | --- | --- |
+| with the enhancer | 65 s, 383 characters | 45.6 | 373 s | 10.6 GB |
+| with it again (same prompt and seed) | 53 s, the same 383 characters, the same picture to the pixel | 45.7 | 371 s | 9.5 GB (the model was unloaded for the enhancer: memory short) |
+| without | – | 40.1 | 332 s | 9.0 GB |
+
+The enhancer writes Chinese whatever the prompt's language (its instruction is Chinese; ERNIE reads both): "这是一张高分辨率的
+自然风光摄影作品，呈现了一座灯塔矗立在海岸岩石上的黄昏景象 …" (a high-resolution landscape photograph of a lighthouse on
+coastal rocks at dusk, the tower of weathered grey stone, a beam to the upper left, wet rocks, a tidal flat mirroring
+the sky, a sky from orange and pink to deep blue, no text). The picture follows it: the beam, the wet flat with pools,
+the colour gradient; without the enhancer a plainer dusk. The steps take 14 % longer with the long prompt. Not measured:
+a 16 GB Mac (the enhancer alone holds 7.7 GB; the image model is unloaded first there) and 4 bit for it.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
