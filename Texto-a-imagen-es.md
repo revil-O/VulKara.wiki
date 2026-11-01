@@ -100,3 +100,22 @@ los ajustes, para poder comparar modelos con los mismos:
   cuando la imagen de control ya sea un esqueleto, un mapa de profundidad o una imagen de bordes.
 - **Peso** (0–2) ajusta con qué rigor sigue el resultado a la imagen de control.
 - El modelo de control se descarga la primera vez que se usa.
+
+### Texto y composiciones (MOSS-Image)
+
+MOSS-Image escribe texto en la imagen (inglés y chino): entre comillas, con saltos de línea donde correspondan. Una
+composición fija dónde va cada cosa: el prompt es entonces el JSON que escribe el nodo *MOSS-Image Layout Prompt* de
+ComfyUI, con una descripción de toda la imagen y una entrada por caja. Una caja es `[arriba, izquierda, abajo, derecha]`
+en píxeles desde el centro de la imagen (un póster de 768 px va de −384 a 384); una entrada es `text` (con el texto a
+escribir), `object` o `character`:
+
+```json
+{"summary":{"caption":"A poster for a bakery, warm morning light, clean typography"},
+ "items":[{"label":"text","caption":"headline in bold serif letters","text":"FRESH BREAD","bbox":[-340,-300,-220,300]},
+          {"label":"object","caption":"a round loaf of sourdough bread on a wooden board","bbox":[-150,-250,250,250]},
+          {"label":"text","caption":"small caption line","text":"baked every morning","bbox":[300,-200,360,200]}],
+ "bbox_coord_space":"abs_centralized","bbox_format":"yxyx"}
+```
+
+Pégalo como prompt: la imagen sigue las cajas. Imagen a imagen y las LoRAs funcionan como con otros modelos (ComfyUI
+asigna las capas de una LoRA a los archivos fusionados del modelo).

@@ -100,3 +100,21 @@ mantém os ajustes, para que os modelos possam ser comparados com os mesmos valo
   imagem de controle já for um esqueleto, um mapa de profundidade ou uma imagem de bordas.
 - **Peso** (0–2) define o quanto o resultado segue rigorosamente a imagem de controle.
 - O modelo de controle é baixado na primeira vez que é usado.
+
+### Texto e layouts (MOSS-Image)
+
+O MOSS-Image escreve texto na imagem (inglês e chinês): entre aspas, com quebras de linha onde couberem. Um layout fixa
+onde cada coisa fica: o prompt é então o JSON que o nó *MOSS-Image Layout Prompt* do ComfyUI escreve, com uma descrição
+da imagem inteira e uma entrada por caixa. Uma caixa é `[cima, esquerda, baixo, direita]` em pixels a partir do centro da
+imagem (um pôster de 768 px vai de −384 a 384); uma entrada é `text` (com o texto a escrever), `object` ou `character`:
+
+```json
+{"summary":{"caption":"A poster for a bakery, warm morning light, clean typography"},
+ "items":[{"label":"text","caption":"headline in bold serif letters","text":"FRESH BREAD","bbox":[-340,-300,-220,300]},
+          {"label":"object","caption":"a round loaf of sourdough bread on a wooden board","bbox":[-150,-250,250,250]},
+          {"label":"text","caption":"small caption line","text":"baked every morning","bbox":[300,-200,360,200]}],
+ "bbox_coord_space":"abs_centralized","bbox_format":"yxyx"}
+```
+
+Cole como prompt: a imagem segue as caixas. Imagem para imagem e LoRAs funcionam como nos outros modelos (o ComfyUI
+mapeia as camadas de uma LoRA nos arquivos fundidos do modelo).

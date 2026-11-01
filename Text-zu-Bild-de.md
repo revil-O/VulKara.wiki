@@ -104,3 +104,22 @@ anderen Modells die Einstellungen bei, damit sich Modelle mit denselben Werten v
   aus, wenn das Steuerbild schon ein Skelett, eine Tiefenkarte oder ein Kantenbild ist.
 - **Gewichtung** (0–2) legt fest, wie streng das Ergebnis dem Steuerbild folgt.
 - Das Steuerungsmodell wird beim ersten Einsatz heruntergeladen.
+
+### Text und Layouts (MOSS-Image)
+
+MOSS-Image schreibt Text ins Bild (Englisch und Chinesisch): in Anführungszeichen, mit Zeilenumbrüchen, wo sie
+hingehören. Ein Layout legt fest, wo etwas steht: Der Prompt ist dann das JSON, das ComfyUIs Node *MOSS-Image Layout
+Prompt* schreibt, mit einer Beschreibung des ganzen Bildes und einem Eintrag je Kasten. Ein Kasten ist `[oben, links,
+unten, rechts]` in Pixeln von der Bildmitte aus (ein Poster mit 768 px reicht von −384 bis 384); ein Eintrag ist `text`
+(mit dem zu schreibenden Text), `object` oder `character`:
+
+```json
+{"summary":{"caption":"A poster for a bakery, warm morning light, clean typography"},
+ "items":[{"label":"text","caption":"headline in bold serif letters","text":"FRESH BREAD","bbox":[-340,-300,-220,300]},
+          {"label":"object","caption":"a round loaf of sourdough bread on a wooden board","bbox":[-150,-250,250,250]},
+          {"label":"text","caption":"small caption line","text":"baked every morning","bbox":[300,-200,360,200]}],
+ "bbox_coord_space":"abs_centralized","bbox_format":"yxyx"}
+```
+
+Als Prompt einfügen: Das Bild folgt den Kästen. Bild zu Bild und LoRAs gehen wie bei anderen Modellen (ComfyUI
+bildet die Schichten einer LoRA auf die zusammengelegten Modelldateien ab).

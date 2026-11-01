@@ -1334,6 +1334,29 @@ the window shows shelves of books in 16 bit and ivy in 8 bit, the ceiling lamps 
 the difference is in details the prompt leaves open. Conclusion: 8 bit in stages, as the plan picks it with 8 GB kept
 free, is the route for this Mac; nothing changed.
 
+## 7av. MOSS-Image: layouts, image to image, LoRAs (2026-11-01, M2 24 GB)
+
+Open since 0.7.10. MOSS-Image 8-step (DMD), ComfyUI runtime, 768 px, 8 steps, memory kept free 8 GB, one run each.
+
+- **Layout as the prompt.** The JSON ComfyUI's *MOSS-Image Layout Prompt* node writes (`summary.caption`, `items` with
+  `label`, `caption`, `text`, `bbox` as [top, left, bottom, right] in pixels from the centre, `bbox_coord_space`
+  "abs_centralized", `bbox_format` "yxyx"), pasted as the prompt, needs nothing of the app: a bakery poster put
+  "FRESH BREAD" in the top box, the loaf in the middle one and "baked every morning" in the bottom one. 210.8 s whole.
+- **Image to image** through the general path (the picture encoded by the VAE, denoised from strength 0.6): the shop,
+  its sign and door stay, the sign's text changes (the model has no image input of its own; ComfyUI's documentation
+  describes the same as a refinement pass). 14.7 s per step, 186 s whole, 8.6 GB (planned 8.1). The spec's `img2img`
+  flag was all that hid it.
+- **LoRAs.** ComfyUI 0.43 maps a MOSS LoRA's keys (`diffusion_model.layers.N.proj.q`, `lora_unet_layers_N_proj_q`, …)
+  onto the fused q/k/v files VulKara uses (comfy/lora.py). The app's LoRA import did not know the family: now a rule
+  for `layers_N_proj_(q|k|v|qkv|o|ffn_up_gate|ffn_down)` and `shared_block_modulation`, the metadata name "moss-image"
+  and the Hugging Face bases openmoss-team/moss-image, comfy-org/moss-image. nynxz's destripe LoRA (1.9 MB, Apache 2.0,
+  extracted from SFT minus Base) imported through the app as *LoRA for MOSS-Image*; a poster without and with it:
+  14.6 s per step both, the pictures differ (31.0 dB), the composition stays. An Anima LoRA on MOSS-Image is refused
+  with the family message, as before.
+
+Public MOSS LoRAs are few as yet (the destripe one, a 4-step LoRA in diffusers' names, lodestones' DMD already merged
+into the 8-step model); ComfyUI's edit LoRA node (TextEncodeMOSSImageEdit, references) waits for a public edit LoRA.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,

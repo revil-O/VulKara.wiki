@@ -96,3 +96,21 @@ settings, so that models can be compared with the same ones:
   control picture is already a skeleton, depth map or edge picture.
 - **Weight** (0–2) sets how strictly the result follows the control picture.
 - The control model is downloaded the first time it is used.
+
+### Text and layouts (MOSS-Image)
+
+MOSS-Image renders text (English and Chinese): write it in quotes, with line breaks where they belong. A layout fixes
+where things go: the prompt is then the JSON that ComfyUI's *MOSS-Image Layout Prompt* node writes, with a caption of
+the whole picture and one item per box. A box is `[top, left, bottom, right]` in pixels from the centre of the picture
+(a 768 px poster runs from −384 to 384); an item is `text` (with the text to render), `object` or `character`:
+
+```json
+{"summary":{"caption":"A poster for a bakery, warm morning light, clean typography"},
+ "items":[{"label":"text","caption":"headline in bold serif letters","text":"FRESH BREAD","bbox":[-340,-300,-220,300]},
+          {"label":"object","caption":"a round loaf of sourdough bread on a wooden board","bbox":[-150,-250,250,250]},
+          {"label":"text","caption":"small caption line","text":"baked every morning","bbox":[300,-200,360,200]}],
+ "bbox_coord_space":"abs_centralized","bbox_format":"yxyx"}
+```
+
+Paste it as the prompt: the picture follows the boxes. Image to image and LoRAs work as with other models (ComfyUI
+maps a LoRA's layers onto the fused model files).
