@@ -1249,6 +1249,22 @@ Open since 7o: is klein 4B streamed on a 16 GB Mac? It is not: the plan takes tr
 (9.5 GB planned) and the model runs whole. Hardware → Benchmark, Diffusers runtime, 1024 px, 4 steps, one run: 24.1 s
 per step, 136 s whole (loading 28 s), engine at most 9.42 GB, 8.1 GB read; the plan held. Streaming stays for the 9B.
 
+## 7ar. Stopping while the model loads (2026-11-01, M2 24 GB, memory kept free 12 GB)
+
+7r left the checkpoint load before the streaming preparation running to its end after a stop. Now the reader thread
+raises the stop inside the loading thread (PyThreadState_SetAsyncExc, between two tensors) while a model, its
+denoiser or its text encoders load; caches are written whole or renamed into place, so a load broken off leaves
+nothing half. Chroma1 Flash through Diffusers on the 16 GB plan (8 bit from the quantized cache on the USB SSD, the
+denoiser streamed), cancelled 3 s after "Loading model", one run each:
+
+| | from the cancel to the end of the job |
+| --- | --- |
+| before | 61.6 s (the checkpoint shards loaded to their end, 52 s, then the stop was seen) |
+| after | 0.8 s |
+
+Checked after: the same engine process painted the next picture (FLUX.2 [klein] 4B, 512 px, done in 32 s). A stop
+while a step runs still ends with that step (klein 9B streamed: 60 s), as before. MLX and ComfyUI loads are not changed.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
