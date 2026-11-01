@@ -1265,6 +1265,28 @@ denoiser streamed), cancelled 3 s after "Loading model", one run each:
 Checked after: the same engine process painted the next picture (FLUX.2 [klein] 4B, 512 px, done in 32 s). A stop
 while a step runs still ends with that step (klein 9B streamed: 60 s), as before. MLX and ComfyUI loads are not changed.
 
+## 7as. What a ControlNet adds, and what the plan says (2026-11-01, M2 24 GB)
+
+Open since 0.7.10: the ControlNet is not counted in a staged plan's encoding. Measured first what a ControlNet adds at
+all. Hardware → Benchmark, Diffusers runtime, 1024 px, 4 steps, Canny from a picture, one run each; "planned" is what
+the job reports (memory.peak_at), the room for the ControlNet is judged by controlnet_room (budget − denoise peak −
+twice the activations).
+
+| Job | planned | engine at most | note |
+| --- | --- | --- | --- |
+| Juggernaut XL (SDXL), 24 GB plan | 9.4 GB | 8.79 GB | |
+| Juggernaut XL + ControlNet Union ProMax (16 bit, 2.5 GB), 24 GB plan | 9.4 GB | 11.97 GB | the ControlNet adds 3.2 GB: its weights and 0.7 GB activations, not the 5 GB (twice 2.5) the room check takes |
+| Juggernaut XL + ControlNet, 16 GB plan (memory kept free 12 GB) | 9.4 GB | refused | "Not enough RAM for the ControlNet (2.5 GB, 1.2 GB in 8 bit)": the room is 12 − 9.4 − 5 < 0, yet 8.8 + 1.2 + 0.7 would fit |
+| FLUX.1 [dev] + ControlNet Union Pro 2.0 (4.3 GB), 16 GB plan and 768 px on a budget of 16 GB | 12 / 15.9 GB | refused | the FLUX ControlNet never fits on this Mac under the rule; not measured |
+
+The planned figure leaves the ControlNet out altogether (9.4 against 12.0 measured), and the room check counts its
+activations at twice the model's where SDXL's ControlNet took 0.3 times. The encoding peak of a staged plan with the
+ControlNet resident (the open point) could not be measured: no staged model with a ControlNet fits here. Not changed yet.
+
+Also seen, FLUX.1 [dev] streamed (budget 16 GB, stream cache present): the engine's footprint reached 24.6 GB while the
+model was prepared for streaming (86 s), before any step: the transformer is loaded whole in 16 bit before its blocks
+go to the meta device. On a 16 GB Mac that load swaps. Release todo.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
