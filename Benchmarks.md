@@ -1209,6 +1209,24 @@ with the maker's 50 steps and guidance 5. Benchmark, 1024², memory kept free 8 
   picture was not slower for it: what went to the swap was idle, the engine itself read no more than its model (14 GB
   for 4 steps). Compare 7am's four pictures with 14 GB missing: 13 times as slow, 778 GB read back from the swap.
 
+## 7ao. Loading a checkpoint from the USB SSD against the internal SSD (2026-11-01, M2 24 GB)
+
+Would a copy of the model on the internal SSD pay off (protoart-studio's `local_copy.py` claims "60-90 s from the disk,
+3-10 s internal")? `safetensors.torch.load_file` in the diffusers runtime, then a copy of every tensor on the CPU, since
+load_file only maps the file. One run each, file cache cold (0 % resident by mincore, 7 % for JuggernautXL external).
+The full engine load, the move to MPS and the Mac mini were not measured.
+
+| Checkpoint | Order of reading | USB SSD | Internal SSD | Saved |
+| --- | --- | --- | --- | --- |
+| JuggernautXL v7, 6.46 GB | file | 17.6 s | 9.9 s | 7.7 s |
+| RedCraft Krea 2, 12.24 GB | file | 32.1 s | 22.0 s | 10.1 s |
+| mopMix, 6.46 GB | random | 12.9 s | 9.7 s | 3.2 s |
+
+Plain uncached reading is 0.81 GB/s from USB (0.92 in section 1, a different file) and 2.74 GB/s internally, but reading
+through the mapped file stays at 0.56-0.66 GB/s even internally: the page faults limit it, not the disk. The internal
+copy saves 3 to 10 s per cold load, a third of the time, not protoart's factor of 10; a model already in the file cache
+gains nothing. The copy itself took 10.5 s (6.46 GB) and 19.6 s (12.24 GB) once.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
