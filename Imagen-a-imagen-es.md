@@ -15,10 +15,12 @@ Convierte una imagen existente en una nueva: otra estación, otro estilo, un boc
   ajustar. Pintar y hacer clic siguen funcionando con el zoom.
 - **Cambio** (0,05–1): cuánto se aleja el resultado de la imagen. Con 0,3 cambian los colores y los detalles; con 0,6
   cambia el motivo y se mantiene la composición; por encima de 0,8 queda poco de la imagen. Los modelos FLUX.2 y
-  Qwen-Image 2.1 no usan este control deslizante; toman la imagen como referencia. Fibo 2.0 tampoco: cambia la
-  imagen como dice el prompt (*conviértela en una noche nevada*) y el resto se queda igual. En **Más imágenes** toma
-  hasta tres imágenes más: en el prompt la imagen de arriba es <image_1> y estas son <image_2> a <image_4> (*viste a
-  la persona de <image_1> con el vestido de <image_2>*).
+  Qwen-Image 2.1 no usan este control deslizante; toman la imagen como referencia. Fibo 2.0 tampoco: cambia la imagen
+  como dice el prompt (*conviértela en una noche nevada*) y el resto se queda igual. En **Más imágenes** toma hasta
+  tres imágenes más: en el prompt la imagen de arriba es <image_1> y estas son <image_2> a <image_4> (*viste a la
+  persona de <image_1> con el vestido de <image_2>*). Cada imagen más alarga los pasos y necesita más memoria: con
+  cuatro imágenes un paso tarda entre 3,5 y 4 veces más que con una (de 20 a 23 minutos por edición a 1024 px en un
+  M2), en ComfyUI con unos 5 GB más de memoria, en MLX con unos 2 GB más.
 - El resultado tiene las proporciones de la imagen. Para otro tamaño, marca **Tamaño propio en lugar de las
   proporciones de la imagen**.
 - Todos los demás ajustes funcionan como en [Texto a imagen](Texto-a-imagen-es#3-texto-a-imagen).

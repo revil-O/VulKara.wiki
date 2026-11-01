@@ -15,10 +15,12 @@ Transforma uma imagem existente numa nova: outra estação do ano, outro estilo,
   Pintar e clicar continuam a funcionar com a imagem ampliada.
 - **Alteração** (0,05–1): quanto o resultado se afasta da imagem. Com 0,3 mudam as cores e os detalhes; com 0,6 muda o
   motivo, mas a composição mantém-se; acima de 0,8 resta pouco da imagem. Os modelos FLUX.2 e Qwen-Image 2.1 não
-  utilizam este nivelador; utilizam a imagem como referência. O Fibo 2.0 também não: muda a imagem como o prompt
-  diz (*transforma-a numa noite com neve*), e o resto fica igual. Em **Mais imagens** aceita até três imagens a
-  mais: no prompt a imagem acima é <image_1> e estas são <image_2> a <image_4> (*veste a pessoa de <image_1> com o
-  vestido de <image_2>*).
+  utilizam este nivelador; utilizam a imagem como referência. O Fibo 2.0 também não: muda a imagem como o prompt diz
+  (*transforma-a numa noite com neve*), e o resto fica igual. Em **Mais imagens** aceita até três imagens a mais: no
+  prompt a imagem acima é <image_1> e estas são <image_2> a <image_4> (*veste a pessoa de <image_1> com o vestido de
+  <image_2>*). Cada imagem a mais torna os passos mais longos e usa mais memória: com quatro imagens um passo demora
+  de 3,5 a 4 vezes mais do que com uma (de 20 a 23 minutos por edição a 1024 px num M2), no ComfyUI com cerca de 5 GB
+  a mais de memória, no MLX com cerca de 2 GB a mais.
 - O resultado tem as proporções da imagem. Para um tamanho diferente, assinale **Tamanho personalizado em vez das
   proporções da imagem**.
 - Todas as outras definições funcionam como em [Texto para imagem](Texto-para-imagem-pt-PT#3-texto-para-imagem).

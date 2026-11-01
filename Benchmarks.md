@@ -1155,7 +1155,34 @@ painting in the shop window of <image_2>", 1024², 4 steps:
 - Both put the lighthouse as a framed picture into the shop window and kept the shop as it was.
 - A second picture makes the sequence about half as long again: 1.7 times the step of a one-picture edit, and on
   ComfyUI 1.4 GB more than one picture (7ai), 1.6 GB over the plan, which counts one picture; on MLX 0.5 GB more. The
-  plan does not count further pictures yet; on 16 GB MLX still stays within the budget (12 GB).
+  plan counts further pictures since 7am; on 16 GB MLX still stays within the budget (12 GB).
+
+## 7am. Fibo 2.0 with three and four pictures, the plan counting them (2026-11-01, M2 24 GB)
+
+The edit of 7al with one and two more pictures (<image_3>: the 8-step MOSS-Image bookshop, <image_4>: the Z-Image
+one), 1024², 4 steps, 8 GB kept free (ComfyUI also with 4 GB kept free). Both runtimes crop each further picture to
+about 1 megapixel whatever its size (ComfyUI's `TextEncodeFibo2`, mflux's `Fibo2EditImages.trained_size`), so each
+one costs about the same:
+
+| Pictures | ComfyUI s/step | Whole | Engine at most | MLX s/step | Whole | Engine at most |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 (7ai, 7aj) | 74.9 | 353 s | 14.8 GB | 96.4 | 401 s | 11.1 GB |
+| 2 (7al) | 125.7 | 565 s | 16.2 GB | 166.2 | 675 s | 11.6 GB |
+| 3 | 191.0 (195.4) | 839 s (858) | 18.8 GB (18.9) | 245.1 | 989 s | 12.3 GB |
+| 4 | 284.4 (275.6) | 1202 s (1179) | 19.2 GB (20.3) | 337.2 | 1355 s | 13.0 GB |
+
+- A step grows faster than the pictures: four pictures take 3.8 times one picture's step on ComfyUI, 3.5 times on
+  MLX.
+- With three and four pictures ComfyUI already pages on the 24 GB M2: it read 27 to 53 GB from the disk (the weights
+  again during the steps), so its peak is held down by the memory there is and its real need may be higher.
+- The plan now counts each further picture: 2.2 GB on ComfyUI, 0.5 GB on MLX, enough for every peak measured
+  (`reference_gb` in the registry). Checked in the app with four pictures and 1 step: ComfyUI planned 21.2 GB
+  (measured 19.6), MLX 13.0 GB (12.5); a masked edit takes no further pictures and stays at 11.5 (11.1).
+- On 16 GB (12 GB budget) four pictures on MLX are planned at 13.0 GB, over the budget; the job notes that it may swap
+  when less than that is free when it starts.
+- The results: all four put the lighthouse as a framed picture into a shop window. ComfyUI kept the shop of
+  <image_2> and its sign; MLX took the shop and the sign of <image_3> ("VulKara Books" readable) and with four
+  pictures put books on the sill.
 
 ## 8. Earlier references (from the user guide and the changelog)
 

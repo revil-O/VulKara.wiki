@@ -11,12 +11,14 @@ Turns an existing picture into a new one: another season, another style, a sketc
   selecting objects): ⌘-scroll or pinch zooms towards the pointer, up to 800 %; scrolling then moves the picture,
   and so do Space-drag or the middle mouse button. The small controls in the lower right corner (they show when the
   pointer is over the picture) zoom out, zoom in and fit it again. Painting and clicking keep working while zoomed.
-- **Change** (0.05–1): how far the result moves away from the picture. At 0.3 the colours and details change; at
-  0.6 the motif changes while the composition stays; above 0.8 little of the picture remains. FLUX.2 and Qwen-Image
-  2.1 models do not use this slider; they take the picture as a reference. Fibo 2.0 neither: it changes the picture as
-  the prompt says (*make it a snowy night*), everything else stays. Under **More pictures** it takes up to three
-  further pictures: in the prompt the picture above is <image_1>, these are <image_2> to <image_4> (*dress the person
-  in <image_1> in the dress from <image_2>*).
+- **Change** (0.05–1): how far the result moves away from the picture. At 0.3 the colours and details change; at 0.6
+  the motif changes while the composition stays; above 0.8 little of the picture remains. FLUX.2 and Qwen-Image 2.1
+  models do not use this slider; they take the picture as a reference. Fibo 2.0 neither: it changes the picture as the
+  prompt says (*make it a snowy night*), everything else stays. Under **More pictures** it takes up to three further
+  pictures: in the prompt the picture above is <image_1>, these are <image_2> to <image_4> (*dress the person in
+  <image_1> in the dress from <image_2>*). Each further picture makes the steps longer and takes more memory: with
+  four pictures a step takes 3.5 to 4 times as long as with one (20 to 23 minutes per edit at 1024 px on an M2), on
+  ComfyUI with about 5 GB more memory, on MLX with about 2 GB more.
 - The result has the proportions of the picture. For a different size, tick **Own size instead of the picture's
   proportions**.
 - All other settings work as in [Text to image](Text-to-image#3-text-to-image).

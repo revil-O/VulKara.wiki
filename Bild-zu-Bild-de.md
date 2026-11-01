@@ -18,7 +18,10 @@ wird.
   Qwen-Image-2.1-Modelle nutzen diesen Regler nicht; sie nehmen das Bild als Referenz. Fibo 2.0 auch nicht: Es ändert
   das Bild so, wie der Prompt es sagt (*mach eine verschneite Nacht daraus*), alles andere bleibt. Unter **Weitere
   Bilder** nimmt es bis zu drei weitere Bilder: Im Prompt ist das Bild oben <image_1>, diese sind <image_2> bis
-  <image_4> (*zieh der Person in <image_1> das Kleid aus <image_2> an*).
+  <image_4> (*zieh der Person in <image_1> das Kleid aus <image_2> an*). Jedes weitere Bild macht die Schritte länger
+  und braucht mehr Speicher: Mit vier Bildern dauert ein Schritt 3,5- bis 4-mal so lange wie mit einem (20 bis 23
+  Minuten pro Bearbeitung bei 1024 px auf einem M2), auf ComfyUI mit etwa 5 GB mehr Speicher, auf MLX mit etwa 2 GB
+  mehr.
 - Das Ergebnis hat die Proportionen des Bildes. Für eine andere Größe aktiviere **Eigene Größe statt der Proportionen
   des Bildes**.
 - Alle anderen Einstellungen funktionieren wie bei [Text zu Bild](Text-zu-Bild-de#3-text-zu-bild).

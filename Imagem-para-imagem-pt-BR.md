@@ -16,8 +16,10 @@ Transforma uma imagem existente numa nova: outra estação do ano, outro estilo,
   motivo muda enquanto a composição se mantém; acima de 0,8 resta pouco da imagem. Os modelos FLUX.2 e Qwen-Image 2.1
   não usam este controle deslizante; eles usam a imagem como referência. O Fibo 2.0 também não: ele muda a imagem como
   o prompt diz (*transforme em uma noite com neve*), e o resto fica igual. Em **Mais imagens** ele aceita até três
-  imagens a mais: no prompt a imagem acima é <image_1> e estas são <image_2> a <image_4> (*vista a pessoa de
-  <image_1> com o vestido de <image_2>*).
+  imagens a mais: no prompt a imagem acima é <image_1> e estas são <image_2> a <image_4> (*vista a pessoa de <image_1>
+  com o vestido de <image_2>*). Cada imagem a mais deixa os passos mais longos e usa mais memória: com quatro imagens
+  um passo leva de 3,5 a 4 vezes mais que com uma (de 20 a 23 minutos por edição a 1024 px em um M2), no ComfyUI com
+  cerca de 5 GB a mais de memória, no MLX com cerca de 2 GB a mais.
 - O resultado tem as proporções da imagem. Para um tamanho diferente, marque **Tamanho próprio em vez das proporções da
   imagem**.
 - Todos os outros ajustes funcionam como em [Texto para imagem](Texto-para-imagem-pt-BR#3-texto-para-imagem).
