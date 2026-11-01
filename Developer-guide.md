@@ -315,7 +315,8 @@ on a USB SSD (0.93 GB/s; internal 2.7–3.3 GB/s): at 1024 px streaming is compu
 Chroma with guidance 1 %), so batching the guided and the unguided pass would save nothing there; at 512 px it is
 reading-bound (55–63 % waiting). The streaming cache is
 `<model>/stream_cache`, or `<VK_STREAM_CACHE_DIR>/<model>` when *SSD streaming cache* is set (`engineEnv` in
-`src/main/settings.ts`). A Hugging Face repository without a full model answers the dry run with *Pick one of its
+`src/main/settings.ts`); it holds one file per block and `rest.safetensors` with the other weights, so a later load builds
+the model empty and reads only those (`streaming.from_cache`), never the model file. A Hugging Face repository without a full model answers the dry run with *Pick one of its
 model files: …*, which the Add tab shows as buttons.
 
 ## Development

@@ -1299,6 +1299,23 @@ Also seen, FLUX.1 [dev] streamed (budget 16 GB, stream cache present): the engin
 model was prepared for streaming (86 s), before any step: the transformer is loaded whole in 16 bit before its blocks
 go to the meta device. On a 16 GB Mac that load swaps. Release todo.
 
+## 7at. The streaming preparation without the whole model (2026-11-01, M2 24 GB)
+
+7as saw FLUX.1 [dev] streamed reach 24.6 GB before its first step. The cause: the M2 computes FLUX.1 in float16, the
+file holds bfloat16, so loading the transformer whole for the cache check converted every tensor into RAM (24 GB);
+klein 9B, computed in bfloat16, is only mapped and showed no spike. Now the stream cache also holds the weights outside
+the blocks (rest.safetensors, 128 MB for FLUX.1), and a later load builds the model empty and reads only those; the
+first use of a model (writing the cache) still loads it whole. FLUX.1 [dev] on a budget of 16 GB (memory kept free
+8 GB), 768 px, 4 steps, one run each:
+
+| Run | preparation | whole job | engine at most | read |
+| --- | --- | --- | --- | --- |
+| first use (cache written, rest.safetensors added) | 100.2 s | 205.6 s | 23.53 GB | 101.6 GB |
+| from the cache | 8.1 s | 115.5 s | 11.02 GB (planned 15.9) | 77.8 GB |
+
+Existing caches get rest.safetensors at their next load (that load is still the whole one). On an M4, which computes
+in bfloat16, the first load maps the file and does not spike; a 16 GB M1 or M2 swaps once per model.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
