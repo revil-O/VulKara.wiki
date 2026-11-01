@@ -1316,6 +1316,24 @@ first use of a model (writing the cache) still loads it whole. FLUX.1 [dev] on a
 Existing caches get rest.safetensors at their next load (that load is still the whole one). On an M4, which computes
 in bfloat16, the first load maps the file and does not spike; a 16 GB M1 or M2 swaps once per model.
 
+## 7au. Chroma1 Flash in 8 and 16 bit (2026-11-01, M2 24 GB)
+
+Open since 0.7.9: whether Chroma should run in 8 bit or 16 bit. Hardware → Benchmark, Diffusers runtime, 1024 px, 12
+steps, seed 7, two pictures per route; the route follows the memory kept free (Settings → Engine), the plan picks it:
+
+| Route (memory kept free) | plan | s/step (1st, 2nd picture) | engine at most | read per picture | picture |
+| --- | --- | --- | --- | --- | --- |
+| 8 bit whole, text encoder resident (4 GB) | 18.0 GB | 52.8, 49.3 | 17.4 GB | 69, 53 GB | A |
+| 8 bit in stages, text encoder per new prompt (8 GB, the default here) | 15.5 GB | 42.6, 41.5 | 11.1 GB | 14, 0.3 GB | A, to the pixel |
+| 16 bit streamed from the SSD, 5 blocks kept (12 GB) | 11.5 GB | 35.2, 63.3 | 17.3 GB first use (loaded whole for rest.safetensors, 7at), 8.0 GB then | 197, 178 GB | B, 30.3 dB to A |
+
+8 bit whole was the slowest and held 17.4 GB: the Mac (24 GB) swapped under it. 8 bit in stages gives the same
+picture, a fifth faster, with 11 GB. 16 bit streamed reads 180–200 GB per picture; its second picture was slower than
+its first (the USB SSD's reading varies), and the picture differs: the same shop, lamps and open books, the wall left of
+the window shows shelves of books in 16 bit and ivy in 8 bit, the ceiling lamps differ. Neither is wrong; 8 bit rounds,
+the difference is in details the prompt leaves open. Conclusion: 8 bit in stages, as the plan picks it with 8 GB kept
+free, is the route for this Mac; nothing changed.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
