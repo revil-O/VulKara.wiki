@@ -1377,6 +1377,29 @@ the sky, a sky from orange and pink to deep blue, no text). The picture follows 
 the colour gradient; without the enhancer a plainer dusk. The steps take 14 % longer with the long prompt. Not measured:
 a 16 GB Mac (the enhancer alone holds 7.7 GB; the image model is unloaded first there) and 4 bit for it.
 
+## 7ax. LoRAs for Fibo 2.0 (2026-11-02, M2 24 GB)
+
+Open since 0.7.10 ("no LoRAs yet"). Public LoRAs for Fibo 2.0 come in two layouts: diffusers' (peft, to_q / to_k /
+to_v, w1 / w3) and ComfyUI's, fused for Comfy-Org's repacked files (attention.qkv, feed_forward.w13 with the hidden
+width 9536 padded to 9728, attention.out, to_kv). ComfyUI 0.43 maps neither onto the other, and mflux maps diffusers'
+names only; VulKara's import did not know the family (3584-wide layers under NextDiT's names). Now the import tells a
+Fibo 2.0 LoRA by its width, its perceiver and cross-attention layers or the fused w13, the metadata and the Hugging
+Face bases; the ComfyUI engine fuses diffusers' layout once (the rank stacked, alpha times the parts), the MLX engine
+splits ComfyUI's once. axiomofmind's anime LoRA (a 400-step pilot, both files, base Fibo-2.0-dev) imported through the
+app as *LoRA for Fibo 2.0*; 768 px, seed 5, strength 0.9, the trigger word in the prompt, memory kept free 8 GB:
+
+| Runtime, model | LoRA file | s/step | engine at most | picture |
+| --- | --- | --- | --- | --- |
+| ComfyUI, Fibo 2.0 Dev int8, 10 steps, guidance 5 | – | 45.5 | 12.3 GB (planned 12.4) | A |
+| ComfyUI | diffusers' layout, fused by VulKara (no key skipped) | 43.1, 45.1 | 13.0, 13.3 GB | 9.5 dB to A |
+| MLX, Fibo 2.0 Edit Turbo 8 bit, 4 steps | – | 22.7 | 10.3 GB (planned 10.8) | B |
+| MLX | ComfyUI's layout, split by VulKara, every layer placed (mflux: "all LoRA weights applied") | 25.7 | 11.3 GB | 9.6 dB to B |
+
+The LoRA changes both pictures (another composition, the same woman reading at a café window); its seinen style shows
+little, as its card's examples use Fibo's structured JSON prompts with the trigger in style_medium. The first MLX run
+left 27 keys unplaced (cross_attention.to_out named without diffusers' ".0"), fixed before the figures above. The
+fused file holds 0.5 to 1 GB more while loading on ComfyUI (13.0 and 13.3 against 12.3 GB).
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
