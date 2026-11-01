@@ -251,8 +251,9 @@ flowchart TD
   Tile for Large).
 - The helper models (DWPose, Depth Anything) are downloaded on first use into the helper folder. The pose editor's
   **From a photo** runs the same DWPose detection through the Diffusers runtime.
-- A ControlNet needs memory next to the model: if it does not fit in 16 bit, the engine first stages the text encoder,
-  then tries 8 bit (compressed once and cached).
+- A ControlNet needs memory next to the model (its weights and about half the model's activations, counted in the
+  job's planned peak): if it does not fit in 16 bit, the engine first stages the text encoder, then tries 8 bit
+  (compressed once and cached).
 
 ### <img src="images/icons/sparkles.svg" width="20" height="20" alt=""> Illusion
 

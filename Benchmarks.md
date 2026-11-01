@@ -1281,7 +1281,19 @@ twice the activations).
 
 The planned figure leaves the ControlNet out altogether (9.4 against 12.0 measured), and the room check counts its
 activations at twice the model's where SDXL's ControlNet took 0.3 times. The encoding peak of a staged plan with the
-ControlNet resident (the open point) could not be measured: no staged model with a ControlNet fits here. Not changed yet.
+ControlNet resident (the open point) could not be measured: no staged model with a ControlNet fits here.
+
+Changed: the job's planned peak takes the loaded ControlNet (its weights at the bit size it got and half the model's
+activations, `memory.CONTROLNET_ACTIVATIONS`), through the encoding of a staged plan too, and the room check judges by
+that peak instead of twice the activations. The same jobs after:
+
+| Job | planned | engine at most |
+| --- | --- | --- |
+| Juggernaut XL + ControlNet Union ProMax (16 bit), 24 GB plan | 12.65 GB | 12.17 GB |
+| Juggernaut XL + ControlNet (8 bit, quantized once), 16 GB plan | 11.46 GB | 11.62 GB (budget 12) |
+
+The 16 GB job runs now (80 s with the one-time quantizing, the picture follows the edges); the FLUX.1 ControlNet is
+still refused here, its weights alone pass the room.
 
 Also seen, FLUX.1 [dev] streamed (budget 16 GB, stream cache present): the engine's footprint reached 24.6 GB while the
 model was prepared for streaming (86 s), before any step: the transformer is loaded whole in 16 bit before its blocks
