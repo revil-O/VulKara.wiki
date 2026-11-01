@@ -1227,6 +1227,22 @@ through the mapped file stays at 0.56-0.66 GB/s even internally: the page faults
 copy saves 3 to 10 s per cold load, a third of the time, not protoart's factor of 10; a model already in the file cache
 gains nothing. The copy itself took 10.5 s (6.46 GB) and 19.6 s (12.24 GB) once.
 
+## 7ap. Blocks read ahead after the last step (2026-11-01, M2 24 GB, memory kept free 12 GB)
+
+7w saw that after the last step the two blocks read ahead for a further pass stay in memory until the next picture.
+Now the step callback drops them after the last step (and after a stop), before decoding. FLUX.2 [klein] 9B streamed
+through Diffusers on the 16 GB plan, Hardware → Benchmark, 1024 px, one run each; the footprint sampled every 0.5 s
+(fpsample.py); the whole job includes loading.
+
+| Run | whole | read per picture | engine at most | held after the picture (model loaded) | after the job |
+| --- | --- | --- | --- | --- | --- |
+| before | 226.7 s | 65.3 GB | 10.73 GB | 9.6 GB | 5.2 GB |
+| after | 223.7 s | 64.1 GB | 11.08 GB | 8.6 GB | 3.2 GB |
+
+1.2 GB less read per picture (two blocks of 9B in 16 bit) and 1 GB less held after the picture; the peak while
+denoising is set by the blocks in flight, not by these two (the 0.35 GB difference of the peaks is one run against
+one run). The 2 GB difference after the job was not looked into.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
