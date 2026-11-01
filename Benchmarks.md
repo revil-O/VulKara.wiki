@@ -1183,6 +1183,9 @@ one costs about the same:
 - The results: all four put the lighthouse as a framed picture into a shop window. ComfyUI kept the shop of
   <image_2> and its sign; MLX took the shop and the sign of <image_3> ("VulKara Books" readable) and with four
   pictures put books on the sill.
+- ComfyUI now notes a shortage too (as MLX did): with four pictures, 1 step and 8 GB held by another process
+  (`memlock`), the job said "Only 7.0 GB of memory free for the planned 21.2 GB": 4592 s instead of 358 s, 618 GB read
+  from the disk, peak 19.2 GB. One picture without the lock: 14.8 GB free for 14.6 planned, no note, 128 s (14.8 GB).
 
 ## 8. Earlier references (from the user guide and the changelog)
 
