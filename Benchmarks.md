@@ -1243,6 +1243,12 @@ through Diffusers on the 16 GB plan, Hardware → Benchmark, 1024 px, one run ea
 denoising is set by the blocks in flight, not by these two (the 0.35 GB difference of the peaks is one run against
 one run). The 2 GB difference after the job was not looked into.
 
+## 7aq. FLUX.2 [klein] 4B on the 16 GB plan (2026-11-01, M2 24 GB, memory kept free 12 GB)
+
+Open since 7o: is klein 4B streamed on a 16 GB Mac? It is not: the plan takes transformer and text encoder in 8 bit
+(9.5 GB planned) and the model runs whole. Hardware → Benchmark, Diffusers runtime, 1024 px, 4 steps, one run: 24.1 s
+per step, 136 s whole (loading 28 s), engine at most 9.42 GB, 8.1 GB read; the plan held. Streaming stays for the 9B.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
