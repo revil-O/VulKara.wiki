@@ -1204,9 +1204,10 @@ with the maker's 50 steps and guidance 5. Benchmark, 1024², memory kept free 8 
 - The edit's peak is 0.4 GB over the plan (guidance's second pass); text to image stays 1.2 GB under it.
 - The pictures: at 50 steps the sign "VulKara Books" letter for letter, a detailed shop with readable small signs;
   already at 4 steps the sign was right and the edit kept the lighthouse (snow, full moon, beam).
-- The benchmark's memory note came in all three jobs although nothing was short (the 50-step job read 13 GB, as much
-  as the model): psutil counts only free and inactive pages as available, the file cache of the download just before
-  counts as used. Open item in the release list.
+- The benchmark's memory note came in all three jobs (8.6 to 14.4 GB free for 14.6 planned), and it was right:
+  macOS moved 4.5 to 6.7 GB of other programs to the swap during each job (swap 6.6 to 13.3 GB in the first). The
+  picture was not slower for it: what went to the swap was idle, the engine itself read no more than its model (14 GB
+  for 4 steps). Compare 7am's four pictures with 14 GB missing: 13 times as slow, 778 GB read back from the swap.
 
 ## 8. Earlier references (from the user guide and the changelog)
 
