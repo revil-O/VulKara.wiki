@@ -1187,6 +1187,27 @@ one costs about the same:
   (`memlock`), the job said "Only 7.0 GB of memory free for the planned 21.2 GB": 4592 s instead of 358 s, 618 GB read
   from the disk, peak 19.2 GB. One picture without the lock: 14.8 GB free for 14.6 planned, no note, 128 s (14.8 GB).
 
+## 7an. Fibo 2.0 Dev on ComfyUI (2026-11-01, M2 24 GB)
+
+Comfy-Org's `fibo2_dev_int8_convrot.safetensors` (8.4 GB) imported in the test instance like a user would (Models →
+import from Hugging Face, `Comfy-Org/Fibo-2.0`, 12.7 GB with the text encoder and the VAE): recognised as Fibo 2.0
+with the maker's 50 steps and guidance 5. Benchmark, 1024², memory kept free 8 GB, seed 12:
+
+| Job | Steps | s/step | Whole | Engine at most (planned) |
+| --- | --- | --- | --- | --- |
+| Text to image ("VulKara Books" sign) | 4 | 71.3 | 340 s | 13.4 GB (14.6) |
+| Edit ("Make it a snowy winter night with a full moon") | 4 | 147.3 | 646 s | 15.0 GB (14.6) |
+| Text to image | 50 | 72.0 | 3643 s (61 min) | 13.4 GB (14.6) |
+
+- Guidance runs two passes per step: a step takes twice as long as one of Edit Turbo (35.4 and 74.9 s, 7ai). With
+  the maker's 50 steps a new picture takes about an hour, an edit about two hours.
+- The edit's peak is 0.4 GB over the plan (guidance's second pass); text to image stays 1.2 GB under it.
+- The pictures: at 50 steps the sign "VulKara Books" letter for letter, a detailed shop with readable small signs;
+  already at 4 steps the sign was right and the edit kept the lighthouse (snow, full moon, beam).
+- The benchmark's memory note came in all three jobs although nothing was short (the 50-step job read 13 GB, as much
+  as the model): psutil counts only free and inactive pages as available, the file cache of the download just before
+  counts as used. Open item in the release list.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
