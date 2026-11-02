@@ -1443,6 +1443,28 @@ lost and the queue could no longer be followed, so the run was stopped. Whether 
 is not known. Wan 2.2 14B stays a 24 GB model in the curated list: a 16 GB Mac makes a one-second clip in LOW_VRAM,
 but longer clips push everything else into the swap.
 
+## 7az. The memory note between 6 and 14 GB short (2026-11-02, M2 24 GB)
+
+For the release todo "grade the memory note": up to 6 GB short the picture was as fast (7an, 7af), 14 GB short made
+it 13 times slower (7am); nothing in between. NetaYume v4 (Lumina 2, ComfyUI, the text encoder dropped after the
+prompt), 1024 px, 3 steps, memory kept free 8 GB, through Hardware → Benchmark, which records the note, the swap and
+the reads; memory wired by `mlock` in 6 to 7.5 GB pieces (one piece of 17.9 GB was refused) so that other programs
+could not give it up. "Short" is the planned 14.1 GB less what was free at the start (the note's figures):
+
+| Wired | Free at the start | Short | s/step | whole picture | swap | read back from the swap | read from the disk | engine at most |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 GB | 8.4 GB | 5.7 GB | 29.1 | 135 s | 6.5 → 8.2 GB | 0.1 GB | 11.1 GB | 9.2 GB |
+| 7.5 GB | 4.5 GB | 9.6 GB | 29.3 | 137 s | 8.1 → 13.1 GB | 1.4 GB | 12.3 GB | 8.7 GB |
+| 0 GB (17.9 GB refused) | 9.0 GB | 5.1 GB | 29.0 | 131 s | 11.7 → 11.8 GB | 1.3 GB | 13.0 GB | 10.6 GB |
+| 12 GB (two pieces) | 3.0 GB | 11.1 GB | 412.0 | 1221 s | 10.2 → 16.3 GB | 244.9 GB | 90.4 GB | 7.8 GB |
+
+Up to 9.6 GB short the picture stays as fast: macOS moves other programs to the swap (5 GB in the second run) and
+the engine reads back little. At 11.1 GB short, with 12 GB that could not move, the picture took 14 times as long
+and read 245 GB back from the swap (7am: 14.2 GB short, 13 times). The cliff lies between 9.6 and 11.1 GB on this Mac
+with these other programs; what decides is whether the shortage can be covered by idle programs, which the app cannot
+see. Grading proposed from this: no note up to 2 GB short (the measurement's noise), a mild note up to 8 GB, a strong
+one above (the 9.6 GB run would get a strong note although it was fast: the margin below the cliff).
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
