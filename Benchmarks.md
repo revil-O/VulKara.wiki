@@ -1464,6 +1464,30 @@ and read 245 GB back from the swap (7am: 14.2 GB short, 13 times). The cliff lie
 with these other programs; what decides is whether the shortage can be covered by idle programs, which the app cannot
 see. Grading proposed from this: no note up to 2 GB short (the measurement's noise), a mild note up to 8 GB, a strong
 one above (the 9.6 GB run would get a strong note although it was fast: the margin below the cliff).
+On the 16 GB Mac mini the mild grade was wrong at 6.3 GB short (7ba: 18.9 GB read back from the swap, the picture
+slower than on the M2): the thresholds of a 24 GB Mac do not carry over to 16 GB.
+
+## 7ba. The test build of 2026-11-02 on the Mac mini M4, 16 GB (2026-11-02, the user's benchmark)
+
+Hardware → Benchmark with the test build d10c0ab+ (the memory note in two grades, 7az, and everything before it), the
+maker's steps; engine = the engine's peak footprint, VulKara = the app with its engines, system = the Mac's memory in
+use at most:
+
+| Model | Runtime | Size, steps | s/step | Whole | Engine (planned) | VulKara | System | Swap added / read back | Read from disk |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ERNIE-Image Turbo | MLX, 4 bit | 1024², 8 | 27.98 | 262 s | 8.7 GB (11.2) | 9.9 GB | 13.1 GB | 0.7 / 0.2 GB | 22.1 GB |
+| Juggernaut XL v7 (SDXL) | Diffusers, 16 bit | 1024², 35 | 3.85 | 164 s | 8.9 GB (9.4) | 10.9 GB | 13.8 GB | 4.1 / 2.2 GB | 7.4 GB |
+| Fibo 2.0 Edit Turbo | MLX, 8 bit | 768², 4 | 28.47 | 132 s | 10.2 GB (10.8) | 13.6 GB | 14.0 GB | 7.6 / 18.9 GB | 20.3 GB |
+
+- Every engine stayed within its plan. ERNIE-Image: 28.0 against 40.1 s per step on the M2 (7aw, without the
+  enhancer); SDXL 3.85 against 5.0 (7n), as in 7af.
+- **Fibo 2.0 Edit Turbo was slower than on the M2** (28.5 against 22.7 s per step at 768², 7ax) although the M4
+  computes faster: the job started with 4.5 GB free for the planned 10.8 (6.3 GB short, other programs held 11.5 of
+  the 16 GB), 7.6 GB went to the swap and 18.9 GB were read back from it. The note said "macOS moves other programs
+  to the swap, the picture is usually as fast" (the mild grade of 7az, measured on the 24 GB Mac): on a 16 GB Mac what
+  the others hold is largely macOS itself and cannot move, so the engine's own memory swapped. 7af had the same Mac
+  1.6 GB short (klein 9B) as fast as ever; the cliff on 16 GB lies between 1.6 and 6.3 GB short, not at 10 GB.
+- The MOSS-Image rows of the same list are the runs of 7ah (build b875d85).
 
 ## 8. Earlier references (from the user guide and the changelog)
 
