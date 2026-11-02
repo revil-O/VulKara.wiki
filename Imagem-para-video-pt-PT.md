@@ -10,5 +10,5 @@ Transforma uma imagem num vídeo curto. Precisa do runtime ComfyUI e de um model
 - **Duração**: 1–5 segundos.
 - **Resolução**: 480p ou 720p.
 
-O vídeo demora muito mais do que as imagens. Um clip de um segundo em 480p demorou cerca de 8 minutos num M2 com 24 GB,
-e clips mais longos precisam de muito mais memória.
+O vídeo demora muito mais do que as imagens. Num M2 com 24 GB, um clip de um segundo em 480p demorou cerca de 8 minutos
+e um de cinco segundos 110 minutos (Wan 2.2 14B, 4 passos); o motor ocupou entre 7 e 10 GB.

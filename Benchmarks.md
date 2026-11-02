@@ -1400,6 +1400,33 @@ little, as its card's examples use Fibo's structured JSON prompts with the trigg
 left 27 keys unplaced (cross_attention.to_out named without diffusers' ".0"), fixed before the figures above. The
 fused file holds 0.5 to 1 GB more while loading on ComfyUI (13.0 and 13.3 against 12.3 GB).
 
+## 7ay. Wan 2.2 I2V 14B, clips of one to five seconds (2026-11-02, M2 24 GB)
+
+Open since 7o (one second only). Wan 2.2 I2V 14B as the app installs it (QuantStack's Q4_K_M GGUF of both experts,
+9.65 GB each, the lightx2v 4-step LoRAs, UMT5-XXL in FP8, the Wan 2.1 VAE), ComfyUI in LOW_VRAM mode (7h), the text
+encoder dropped after the prompt (7ae), 832 × 480, 4 steps, guidance 1, seed 3, image to video from the lighthouse
+picture, memory kept free 8 GB. Wan takes 4n + 1 frames at 16 fps, so the slider's seconds become 13, 29, 45 and 77
+frames (0.81 to 4.81 s of film). One clip per length, the engine's footprint and disk reads from the job:
+
+| Length | Frames | s/step | whole clip | per second of film | engine at most | read from the SSD |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 s | 13 | 140.3 | 486 s (8.1 min) | 598 s | 7.3 GB | 27 GB |
+| 2 s | 29 | 293.9 | 959 s (16.0 min) | 529 s | 8.3 GB | 32 GB |
+| 3 s | 45 | 1071.2 | 3134 s (52.2 min) | 1114 s | 8.9 GB | 49 GB |
+| 5 s | 77 | 2155.0 | 6601 s (110.0 min) | 1372 s | 10.0 GB | 58 GB |
+
+Against 7o the one-second clip holds 7.3 instead of 12.7 to 12.9 GB (the text encoder is dropped, 7ae) at the same
+speed (140 against 148 s per step). Memory grows little with the length (2.7 GB from 1 to 5 s); time grows faster than
+the frames: a step takes 2.1 times longer from 1 to 2 s, 3.6 times from 2 to 3 s and 2.0 times from 3 to 5 s, as the
+attention over the frames grows with the square of the tokens. Why the step from 2 to 3 s costs more than the square
+is open: ComfyUI's step log is not kept, and the footprint sampler of this run watched the Diffusers engine only.
+The five-second clip is 1.5 MB, every clip plays as expected (ffprobe: 832 × 480, 16 fps, 13 / 29 / 45 / 77 frames).
+
+The plan on disk (written at the import of 10 October, when ComfyUI held both experts whole) says 17.9 GB at the peak
+and 23 GB of RAM at least, and the curated list asks for 24 GB; a job reports no plan for a video (7p). Measured, the
+whole route stays at 10 GB on a 24 GB Mac up to five seconds. Whether it runs on a 16 GB Mac is not measured: the app
+refuses the import there (`tooLittleRam`), and LOW_VRAM reads the experts from the SSD per step (27 to 58 GB per clip).
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,

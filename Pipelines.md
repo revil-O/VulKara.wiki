@@ -297,7 +297,8 @@ flowchart TD
     MP --> CC["Content check on six frames, then History"]
 ```
 
-- Video takes far longer than pictures: a one-second clip at 480p took about 8 minutes on an M2 with 24 GB.
+- Video takes far longer than pictures: on an M2 with 24 GB a one-second clip at 480p took about 8 minutes, a
+  five-second clip 110 minutes, the engine at 7 to 10 GB (MEASUREMENTS 7ay).
 - Styles and LoRAs are not used for video; one job makes one clip.
 
 ### <img src="images/icons/maximize-2.svg" width="20" height="20" alt=""> Upscale

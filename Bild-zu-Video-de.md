@@ -11,5 +11,5 @@ Empfohlen).
 - **Länge**: 1–5 Sekunden.
 - **Auflösung**: 480p oder 720p.
 
-Video dauert viel länger als Bilder. Ein Clip von einer Sekunde in 480p brauchte auf einem M2 mit 24 GB etwa
-8 Minuten, und längere Clips brauchen deutlich mehr Arbeitsspeicher.
+Video dauert viel länger als Bilder. Auf einem M2 mit 24 GB brauchte ein Clip von einer Sekunde in 480p etwa
+8 Minuten, ein Clip von fünf Sekunden 110 Minuten (Wan 2.2 14B, 4 Schritte); die Engine hielt 7 bis 10 GB.
