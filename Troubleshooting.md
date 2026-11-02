@@ -17,6 +17,7 @@
 | *… needs diffusers 0.41 or newer* (Qwen-Image 2.1) | Settings → Runtimes → **Update** for the Diffusers runtime. |
 | *Only … GB are free on the models disk* | Models and LoRAs are installed with at least 50 GB free: free space on that disk, or choose another models folder in Settings. |
 | *… does not fit into this Mac's memory; streaming it from the SSD needs … GB free disk space* | Free space on that disk, or choose another *SSD streaming cache* folder in Settings. |
-| *Only … GB of memory free for the planned … GB …: this picture may be slow, macOS moves memory to the swap* | Other apps or another engine hold the memory. Close them or wait until their job is done, then start the picture again. |
+| *Only … GB of memory free for the planned … GB …: macOS moves other programs to the swap, the picture is usually as fast* | Other apps or another engine hold a few GB. Nothing to do; the picture stays as fast while idle apps go to the swap (measured up to 10 GB short). |
+| *Only … GB of memory free for the planned … GB …: this picture may take many times longer* | Other apps or another engine hold the memory. Close them or wait until their job is done, then start the picture again. |
 | The Restore AI step is refused | A guard rail stopped it (the job says which): paint the damage more precisely, raise *Allowed change* a little, or switch off the face check for a photo without faces. |
 | macOS will not open the app the first time | System Settings → Privacy & Security → **Open Anyway** (only for builds that were not notarized). |

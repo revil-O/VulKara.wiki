@@ -16,6 +16,7 @@
 | *Could not tell which model this LoRA was trained for* | O respetivo ficheiro não refere nenhum tipo de modelo conhecido. Importe-a através da respetiva página no Civitai ou no Hugging Face, onde a origem indica o modelo base. |
 | *… needs diffusers 0.41 or newer* (Qwen-Image 2.1) | Definições → Runtimes → **Atualizar** no runtime Diffusers. |
 | *… does not fit into this Mac's memory; streaming it from the SSD needs … GB free disk space* | Liberte espaço nesse disco ou escolha outra pasta de *Cache do streaming do SSD* nas Definições. |
-| *Only … GB of memory free for the planned … GB …: this picture may be slow, macOS moves memory to the swap* | Outras apps ou outro motor ocupam a memória. Feche-as ou aguarde que o trabalho termine e inicie a imagem novamente. |
+| *Only … GB of memory free for the planned … GB …: macOS moves other programs to the swap, the picture is usually as fast* | Outras apps ou outro motor ocupam alguns GB. Nada a fazer: a imagem continua igual de rápida, as apps inativas vão para o swap (medido até 10 GB em falta). |
+| *Only … GB of memory free for the planned … GB …: this picture may take many times longer* | Outras apps ou outro motor ocupam a memória. Feche-as ou aguarde que o trabalho termine e inicie a imagem novamente. |
 | A etapa de IA de Restaurar é recusada | Um limite de segurança parou-a (a tarefa indica qual): pinte o dano com mais precisão, aumente um pouco a *Alteração permitida* ou desative a verificação de rostos para uma foto sem rostos. |
 | O macOS não abre a app na primeira vez | Definições do Sistema → Privacidade e segurança → **Abrir mesmo assim** (só para builds que não foram notarizadas). |
