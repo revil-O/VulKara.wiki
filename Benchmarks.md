@@ -1424,8 +1424,24 @@ The five-second clip is 1.5 MB, every clip plays as expected (ffprobe: 832 × 48
 
 The plan on disk (written at the import of 10 October, when ComfyUI held both experts whole) says 17.9 GB at the peak
 and 23 GB of RAM at least, and the curated list asks for 24 GB; a job reports no plan for a video (7p). Measured, the
-whole route stays at 10 GB on a 24 GB Mac up to five seconds. Whether it runs on a 16 GB Mac is not measured: the app
-refuses the import there (`tooLittleRam`), and LOW_VRAM reads the experts from the SSD per step (27 to 58 GB per clip).
+whole route stays at 10 GB on a 24 GB Mac up to five seconds; the app refuses the import on a 16 GB Mac
+(`tooLittleRam`), and LOW_VRAM reads the experts from the SSD per step (27 to 58 GB per clip).
+
+**The 16 GB simulation** (the same day, 12 GB kept free and 8 GB wired by `mlock` as in 7ae, the swap already at
+6.3 GB from other programs; the ComfyUI processes' footprint every 0.5 s, the swap every 10 s):
+
+| Length | s/step | whole clip | ComfyUI at most | read from the SSD | swap in use |
+| --- | --- | --- | --- | --- | --- |
+| 1 s | 205.6 | 694 s (11.6 min) | 6.0 GB | 65 GB | 6.3 → 10.1 GB |
+| 5 s | – | ended after 7 min | 8.7 GB | – | 10.1 → 21.3 GB |
+
+The one-second clip is made (13 frames, the same length as on 24 GB) at 47 % more per step, reading 65 instead of
+27 GB: the experts' file pages no longer stay in the file cache between the steps. The five-second clip drove the swap
+to 21 GB within four minutes of denoising; at 09:47 macOS sent its memory-pressure notification and the app's GPU
+process ended (Electron: "GPU process exited unexpectedly: exit_code=15", the network service with it), the window was
+lost and the queue could no longer be followed, so the run was stopped. Whether ComfyUI would have finished the clip
+is not known. Wan 2.2 14B stays a 24 GB model in the curated list: a 16 GB Mac makes a one-second clip in LOW_VRAM,
+but longer clips push everything else into the swap.
 
 ## 8. Earlier references (from the user guide and the changelog)
 
