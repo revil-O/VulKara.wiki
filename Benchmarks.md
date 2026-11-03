@@ -1572,7 +1572,30 @@ Cancel, the same build: Z-Image Turbo on MLX after the first step ended 45 s lat
 [klein] 4B while loading 1 s, Juggernaut XL on Diffusers 5 s, Anima on ComfyUI 6 s.
 
 From the user's own session log on the Mac mini (build of 2026-11-02): Z-Image Turbo on MLX, 8 bit, 1024², 126 s per
-step (17 and 18 minutes per picture) with MLX's peak at 25.1 and 25.6 GB on 16 GB, against 7l's 8.8 GB. Open.
+step (17 and 18 minutes per picture) with MLX's peak at 25.1 and 25.6 GB on 16 GB, against 7l's 8.8 GB.
+
+**The cause: mflux 0.24 leaves the weights lazy.** After loading MLX held 0.0 GB; the first step then read and
+quantized the transformer and the text encoder at once. The same load in a script on the Mac mini, 2 steps at 1024²:
+
+| | after loading | peak | s/step |
+| --- | --- | --- | --- |
+| lazy, as the engine loaded | 0.0 GB | 29.3 GB | 84 |
+| evaluated part by part (transformer 8.3 GB peak, then text encoder) | 10.8 GB | 12.3 GB | 21 |
+
+The engine now evaluates every MLX model's parts one after another right after loading (`materialize`, the denoiser
+first; Fibo with a staged text encoder keeps it for the encoding; before the one-time 8 bit cache of Krea 2 and
+Ideogram 4 is written). An mlx Module is a dict: the first version looked for attributes, found none and changed
+nothing (Z-Image still 117 s per step, 23.9 GB). In the app on the Mac mini, 1024², the test DMG before and after:
+
+| Model | before | after |
+| --- | --- | --- |
+| Z-Image Turbo, 8 bit, 9 steps | 117–126 s/step, peak 23.9–25.6 GB | 17.8 s/step, 12.0 GB (plan 11.9) |
+| FLUX.2 [klein] 4B, 4 bit | 16.3–16.7 s/step, 11.4 GB | 11.3 s/step, 7.0 GB (plan 9.9) |
+| ERNIE-Image Turbo, 4 bit | 28.4–30.4 s/step, 8.7–9.5 GB | 28.5 s/step, 8.7 GB (already loaded at once) |
+| Fibo 2.0 Edit Turbo + LoRA, 8 bit | 29.6–35.9 s/step, 11.7 GB | 28.1 s/step, 11.7 GB (text encoder staged) |
+
+Typing a token in Settings while a Z-Image picture loaded and ran worked on the fixed build (the user, on the Mac
+mini); the user had seen the field take no input during a picture before, very likely while the Mac swapped.
 - FLUX 3's upsampler (the vision-language model) adds 2.8 GB to the peak (14.7 against 11.9 GB, 12.5 planned) and
   about 20 s before the first step. The Flux Skin Detailer DoRA on FLUX.1 dev cost nothing per step (24.8 s against
   31.6 for the plain run, which was the first picture after AuraFlow and unloaded it); the DoRA changes the whole
