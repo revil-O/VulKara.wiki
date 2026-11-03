@@ -5,7 +5,7 @@
 **Tips** in the navigation collects prompt help and guidelines: how a prompt is built, believable anatomy (hands,
 faces, eyes, poses), details and materials, lighting, working with LoRAs, popular helpers, and what each model type
 wants (prompt style, steps, guidance, negative prompt yes or no, sizes) from SD 1.5 to Wan 2.2 video, ERNIE-Image,
-MOSS-Image and Fibo 2.0.
+MOSS-Image, Fibo 2.0, FLUX 3, Anima, Lumina 2 and AuraFlow (Pony V7).
 
 - **For your model** comes first: the tips for the model chosen on the Text page.
 - **Search** finds tips that contain all the words typed.

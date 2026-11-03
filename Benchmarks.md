@@ -1513,6 +1513,11 @@ had been refused with 8 GB reserved: a 26 GB plan). Engine = the engine's peak, 
 | ERNIE-Image Turbo (the second with the enhancer) | MLX, 8 bit | 768², 8 | 60.8 / 48.5 | 16.0 GB (15.4) |
 | MOSS-Image 8-step DMD | ComfyUI | 768², 8 | 14.3 | 9.7 GB (8.1) |
 | Wan 2.2 I2V 14B, 1 s | ComfyUI | 832 × 480, 4 | 165 | 7.3 GB |
+| FLUX 3 Image Klein (the second with the upsampler) | MLX, 6 bit | 768², 16 | 12.6 / 13.9 | 11.9 / 14.7 GB (12.5) |
+| Anima-Turbo | ComfyUI | 1024², 10 | 7.8 / 7.8 | 10.0 GB (9.1) |
+| NetaYume v4 (Lumina 2) | ComfyUI | 768², 40 | 30.1 / 28.9 | 15.3 GB (14.1) |
+| AuraFlow v0.3 (the 24 GB plan, below) | Diffusers, 16 bit | 1024², 50 | 73.4 / 71.7 | 18.7 GB (18.7) |
+| FLUX.1 dev, Flux Skin Detailer DoRA at 0.7 (the second) | MLX, 4 bit | 768², 20 | 31.6 / 24.8 | 15.3 / 13.3 GB (15.3 / 12.8) |
 
 - **Chroma's short prompts came out as noise.** *a fox* gave a grid of noise at 512 and 768 px (the same picture on a
   second run), *a red fox, photo* half noise with the ghost of a fox, *a red fox in a forest* and the tip's sentence a
@@ -1532,6 +1537,16 @@ had been refused with 8 GB reserved: a 26 GB plan). Engine = the engine's peak, 
   seeds 7 and 8, *bold black serif letters* on a bag named first came out right.
 - Wan 2.2 at one second (13 frames) moves the same with a still-image prompt and with a motion prompt (mean frame
   difference 8 of 255 between the two clips' last frames): the motion prompt needs the longer clip to show.
+- **AuraFlow's 24 GB plan is slower than its 16 GB plan.** With 24 GB the engine keeps the transformer in 16 bit
+  (18.7 GB planned, 18.7 measured) and the queue reports about 600 GB read per picture: the Mac re-reads the weights
+  every step, 72–73 s per step at 1024² against 44 s with the 8 bit transformer of the 16 GB plan (7j, 9.8 GB). Open:
+  plan AuraFlow in 8 bit on 24 GB as well.
+- FLUX 3's upsampler (the vision-language model) adds 2.8 GB to the peak (14.7 against 11.9 GB, 12.5 planned) and
+  about 20 s before the first step. The Flux Skin Detailer DoRA on FLUX.1 dev cost nothing per step (24.8 s against
+  31.6 for the plain run, which was the first picture after AuraFlow and unloaded it); the DoRA changes the whole
+  picture, not only the skin.
+- Anima-Turbo's seed-7 pair had an off-shoulder top on the three-tag side; the shipped pair uses another seed (the
+  tip itself says short prompts bring the unexpected).
 
 ## 8. Earlier references (from the user guide and the changelog)
 
