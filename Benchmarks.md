@@ -1377,6 +1377,9 @@ the sky, a sky from orange and pink to deep blue, no text). The picture follows 
 the colour gradient; without the enhancer a plainer dusk. The steps take 14 % longer with the long prompt. Not measured:
 a 16 GB Mac (the enhancer alone holds 7.7 GB; the image model is unloaded first there) and 4 bit for it.
 
+Since 2026-11-02 the enhancer is instructed in English and writes English (the user asked for a readable description);
+the picture of the same prompt and seed is then another one.
+
 ## 7ax. LoRAs for Fibo 2.0 (2026-11-02, M2 24 GB)
 
 Open since 0.7.10 ("no LoRAs yet"). Public LoRAs for Fibo 2.0 come in two layouts: diffusers' (peft, to_q / to_k /
@@ -1488,6 +1491,47 @@ use at most:
   the others hold is largely macOS itself and cannot move, so the engine's own memory swapped. 7af had the same Mac
   1.6 GB short (klein 9B) as fast as ever; the cliff on 16 GB lies between 1.6 and 6.3 GB short, not at 10 GB.
 - The MOSS-Image rows of the same list are the runs of 7ah (build b875d85).
+
+## 7bb. The tip pictures, and Chroma's prompt mask (2026-11-02/03, M2 24 GB)
+
+The picture pairs of the Tips page (a plain prompt against the tip's prompt, the same model, seed and the maker's
+settings), made in the test instance with the user's models, runtime auto and no memory reserve (the Ideogram runs
+had been refused with 8 GB reserved: a 26 GB plan). Engine = the engine's peak, as the queue reports it:
+
+| Model | Runtime | Size, steps | s/step (plain / tip) | Engine (planned) |
+| --- | --- | --- | --- | --- |
+| epiCPhotoGasm (SD 1.5) | Diffusers, 16 bit | 512², 20 | 0.71 / 0.69 | 3.7 GB (3.6) |
+| Juggernaut XL v7 (SDXL) | Diffusers, 16 bit | 512² / 1024², 30 | 1.18 / 4.80 | 8.8 GB (9.4) |
+| SD 3.5 Medium | Diffusers | 768², 40 | 8.35 / 8.65 | 15.0 GB (13.8) |
+| FLUX.1 dev | MLX, 4 bit | 768², 20 | 23.5 / 22.5 | 13.1 GB (12.8) |
+| FLUX.2 [klein] 4B | MLX, 8 bit | 768², 4 | 15.4 / 11.8 | 10.5 GB (11.8) |
+| Chroma1 Flash (boolean mask, below) | Diffusers, 8 bit | 768², 12 | 20.9 / 32.0 | 12.3 GB (16.9) |
+| Qwen-Image 2.1 | Diffusers, streamed | 1024², 40 | 44.5 / 43.0 | 17.5 GB (14.4) |
+| Z-Image Turbo | MLX, 8 bit | 768², 9 | 28.4 / 36.9 | 12.2 GB (13.6) |
+| Krea 2 Turbo | MLX, 4 bit | 768², 8 | 30.9 / 30.0 | 15.6 GB (13.4) |
+| Ideogram 4 | MLX, 4 bit | 768², 20 | 99.6 / 93.7 | 17.0 GB (17.2) |
+| ERNIE-Image Turbo (the second with the enhancer) | MLX, 8 bit | 768², 8 | 60.8 / 48.5 | 16.0 GB (15.4) |
+| MOSS-Image 8-step DMD | ComfyUI | 768², 8 | 14.3 | 9.7 GB (8.1) |
+| Wan 2.2 I2V 14B, 1 s | ComfyUI | 832 × 480, 4 | 165 | 7.3 GB |
+
+- **Chroma's short prompts came out as noise.** *a fox* gave a grid of noise at 512 and 768 px (the same picture on a
+  second run), *a red fox, photo* half noise with the ghost of a fox, *a red fox in a forest* and the tip's sentence a
+  clean picture. diffusers 0.41.0 builds Chroma's prompt mask as 0/1 floats (`pipeline_chroma.py`, `_get_t5_prompt_embeds`)
+  and the transformer hands it to `scaled_dot_product_attention`, which adds a float mask instead of applying it: the
+  padding is attended and drowns a short prompt (huggingface/diffusers issue 12116; its fix 12263 of 2025-09-29 was
+  undone by PR 12508 of 2025-10-27, and main still has the float). The engine now wraps the pipelines' mask helper to
+  return booleans (`_chroma_bool_masks`, on the three Chroma pipeline classes, so derived pipelines and cached
+  embeddings are covered). With it *a fox* shows a fox, still with patches and pseudo-text (two words stay thin for
+  the distilled Flash), and the sentence keeps its composition (mean difference 7 of 255 in grey). The pictures of the
+  results page and of 7ag–7ba were made with the float mask; their prompts were long enough.
+- **Peaks above the plan:** Qwen-Image 2.1 at 1024² 3.1 GB (17.5 against 14.4), Krea 2 at 768² 2.2 GB (15.6 against
+  13.4), SD 3.5 Medium 1.2 GB, Chroma with the float mask 1.6 GB (17.1), MOSS-Image 1.6 GB. Open: the plans of Qwen
+  (streamed, 1024 px) and Krea 2 undercount by 2–3 GB on this Mac.
+- Ideogram 4 at 768² runs at 94–100 s per step on MLX (the 512² benchmark of 7p: 29 s), 17.0 GB; its typography
+  prompt needed the subject first: *tall condensed black letters* became a giant garbled block over the whole bag with
+  seeds 7 and 8, *bold black serif letters* on a bag named first came out right.
+- Wan 2.2 at one second (13 frames) moves the same with a still-image prompt and with a motion prompt (mean frame
+  difference 8 of 255 between the two clips' last frames): the motion prompt needs the longer clip to show.
 
 ## 8. Earlier references (from the user guide and the changelog)
 

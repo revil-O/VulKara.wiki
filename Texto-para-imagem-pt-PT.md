@@ -23,7 +23,7 @@ fila. Clique numa miniatura para a abrir na [vista grande](A-vista-grande-pt-PT#
 - **Melhorador de prompt** (ERNIE-Image, Texto para imagem, ao lado de Gerar): a mesma opção executa com o
   ERNIE-Image o melhorador da Baidu (Ministral 3 3B, 16 bits, 7,7 GB transferidos uma vez), que reescreve um prompt
   curto como uma descrição rica; desligado, o prompt vai como foi escrito. A descrição passa a ser a nota da imagem; num
-  Mac de 16 GB o modelo de imagem é descarregado da memória enquanto o melhorador escreve. Escreve em chinês, seja qual for a língua do prompt (o ERNIE lê ambas); cerca de
+  Mac de 16 GB o modelo de imagem é descarregado da memória enquanto o melhorador escreve. Escreve em inglês, seja qual for a língua do prompt; cerca de
   um minuto num M2.
 
 - **Selo de IA da UE** (ao lado de Gerar): coloca, de forma visível, o ícone da Comissão Europeia para conteúdo de IA
