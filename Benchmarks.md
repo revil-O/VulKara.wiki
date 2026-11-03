@@ -1539,8 +1539,40 @@ had been refused with 8 GB reserved: a 26 GB plan). Engine = the engine's peak, 
   difference 8 of 255 between the two clips' last frames): the motion prompt needs the longer clip to show.
 - **AuraFlow's 24 GB plan is slower than its 16 GB plan.** With 24 GB the engine keeps the transformer in 16 bit
   (18.7 GB planned, 18.7 measured) and the queue reports about 600 GB read per picture: the Mac re-reads the weights
-  every step, 72–73 s per step at 1024² against 44 s with the 8 bit transformer of the 16 GB plan (7j, 9.8 GB). Open:
-  plan AuraFlow in 8 bit on 24 GB as well.
+  every step, 72–73 s per step at 1024² against 44 s with the 8 bit transformer of the 16 GB plan (7j, 9.8 GB). Short
+  check at 1024², 4 steps, seed 7, the same app (a scratch manifest asking for q8, the cached q8 transformer):
+
+  | Transformer | s/step | read during the job | peak (plan) |
+  | --- | --- | --- | --- |
+  | 16 bit (the 24 GB plan) | 77.6, again 81.0 | 74.8, 82.9 GB | 18.7 GB (18.7) |
+  | 8 bit | 46.4 | 10.1 GB | 16.5 GB (12.2; the first job after the 16 bit model, which it unloads) |
+
+  8 bit is 1.7 times as fast: the 16 bit weights sit 0.5 GB under the budget (19.2 GB) and are read again every step
+  (about 19 GB per step). Now "auto" keeps a 16 bit denoiser only with 2 GB of room under the budget
+  (`FULL_PRECISION_MARGIN_GB`; not for a streamed denoiser, not when a level is asked for). AuraFlow's own model on
+  24 GB afterwards: 8 bit transformer, 16 bit text encoder, 46.3 s per step, 12.0 GB read, peak 12.8 GB (plan 13.3).
+  Of the user's diffusers models the margin moves only AuraFlow; Z-Image Turbo as a diffusers repo already ran in 8 bit
+  in the engine (34–38 s per step at 1024², 12.7 GB, plan 14.9).
+
+## 7bc. The test build of 2026-11-03 on the Mac mini M4, 16 GB (2026-11-03, run over SSH)
+
+The test DMG of 19:03 (contains the Chroma mask fix and the English ERNIE enhancer) started from the mounted image with
+its own profile, the user's models and helpers on the external disk, one job after another through the queue:
+
+| Check | Model, runtime | Size, steps | s/step | peak (plan) | result |
+| --- | --- | --- | --- | --- | --- |
+| ControlNet (Canny 0.7) on the 16 GB plan | Juggernaut XL v7, Diffusers 16 bit | 1024², 35 | 5.97 | 11.6 GB (11.5) | follows the edges; refused before 7as |
+| Fibo LoRA (anime, 0.9) | Fibo 2.0 Edit Turbo, MLX 8 bit | 1024², 4 | 29.6 | 11.7 GB (11.5) | the LoRA's style clearly |
+| ERNIE with the enhancer | ERNIE-Image Turbo, MLX 4 bit | 1024², 8 | 29.2 | 9.5 GB (11.2) | English caption ("A majestic lighthouse stands …") |
+| ERNIE without | as above | 1024², 8 | 28.4 | 9.0 GB (11.2) | |
+| FLUX.2 [klein] 4B | MLX 4 bit | 1024², 4 | 16.3 | 11.4 GB (9.9) | a fox with one hind leg too many (seed 7) |
+| Chroma, two words (*a fox*) | GonzaLomo Chroma, Diffusers 16 bit streamed | 768², 30 | 38.8 | 12.4 GB (11.5) | a fox, no noise (oversaturated: the fine-tune at guidance 4) |
+
+Cancel, the same build: Z-Image Turbo on MLX after the first step ended 45 s later (MLX looks between two steps), FLUX.2
+[klein] 4B while loading 1 s, Juggernaut XL on Diffusers 5 s, Anima on ComfyUI 6 s.
+
+From the user's own session log on the Mac mini (build of 2026-11-02): Z-Image Turbo on MLX, 8 bit, 1024², 126 s per
+step (17 and 18 minutes per picture) with MLX's peak at 25.1 and 25.6 GB on 16 GB, against 7l's 8.8 GB. Open.
 - FLUX 3's upsampler (the vision-language model) adds 2.8 GB to the peak (14.7 against 11.9 GB, 12.5 planned) and
   about 20 s before the first step. The Flux Skin Detailer DoRA on FLUX.1 dev cost nothing per step (24.8 s against
   31.6 for the plain run, which was the first picture after AuraFlow and unloaded it); the DoRA changes the whole
