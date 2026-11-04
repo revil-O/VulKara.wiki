@@ -1767,8 +1767,16 @@ Fill now always computes in bfloat16. After that:
 | replace | a rabbit, the best of all models | 782 s | 14.2 GB (10.6) |
 | remove | sky, a little haze | 424 s (20 of 50 steps) | 14.8 GB (10.6) |
 
-Open: the peak lies 3–4 GB above the plan (swap used on the 16 GB Mac mini); not in the recommended models before
-that is found.
+The peak lies 3–4 GB above the plan, and not while denoising (10.3–11.0 GB, as planned): a new prompt loads the
+staged 4 bit T5 next to the transformer, +5.2 GB against 3.1 planned. Cause: transformers' quanto quantizer leaves the
+layers a model keeps in float32 out, T5's wo (1.0B of its 4.76B parameters), so 2.0 GB of the "4 bit" T5 stayed 16
+bit. In 4 bit too, one of three test prompts went off (cosine to the 16 bit embedding 0.91 against 0.97); in 8 bit
+they stay as close as before (0.959 / 0.969 / 0.975 against 0.961 / 0.969 / 0.975), so the cache now quantizes them in
+8 bit (only with a bfloat16 text encoder; float32 guards against float16 overflow). Restored alone: +3.96 GB instead
+of 5.2. FLUX.1 Fill with a new prompt: 11.9–12.6 GB instead of 13.1–13.6. Tried and dropped: restoring the cache
+straight onto the GPU (20.3 GB, quanto lays out its empty 16 bit weights there first). Still open: moving the restored
+T5 to the GPU briefly takes 1.9 GB more, and about 1 GB per new prompt is not given back (7.6 → 8.7 GB); not in the
+recommended models before that.
 
 ## 8. Earlier references (from the user guide and the changelog)
 
