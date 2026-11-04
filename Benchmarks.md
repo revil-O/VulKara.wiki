@@ -1730,8 +1730,45 @@ smoothing beside the lighthouse, where the test mask left part of the house. The
 around the mask by up to 25 levels (Z-Image, blue) against 2–6 with FLUX.2 [klein]. FLUX.2 [klein] takes twice as long
 per step as for a new picture: its inpainting pipeline passes the picture along as reference tokens (twice the image
 tokens), which also takes 3–4 GB more than its plan. FLUX.1 dev reads 19 GB per job because a new prompt reloads its
-staged T5 and 4 bit transformer, not from streaming (as fast per step as a new picture, 7be). FLUX.1 Fill [dev] is not
-measured yet: its base repository is gated.
+staged T5 and 4 bit transformer, not from streaming (as fast per step as a new picture, 7be).
+
+**The disc, second and third round.** A soft edge inside the grown strip (instead of across its edge) only blurred the
+disc and faded wing tips reaching into the strip; matching the colours of the whole repainted part (tried on the saved
+pictures first) left it too, because the seagull itself counts in. What removes it: `masks.blend_into` measures the
+painted picture's offset against the original in a band along the grown mask's inner edge (leaving out what the
+model drew there, more than 48 levels), fills it smoothly inwards (push-pull in blocks of half the strip width, like
+seamless cloning) and subtracts it inside the mask; the soft edge is narrow again (a quarter of the strip). Across the
+edge the offset is now 0–2 levels (FLUX.1 dev before: 3–8, Z-Image 6–25). SDXL Inpainting 0.1 had a dark noisy disc:
+its card says strength below 1 (at 1 the picture is degraded), it now runs at 0.99 at most. FLUX.2 [klein]'s plan
+counts the reference tokens (one more set of activations).
+
+| Model, case | round 2 (soft edge in the strip) | round 3 (offset removed) | per picture | peak (plan) |
+| --- | --- | --- | --- | --- |
+| Z-Image Turbo, add | disc, softer edge | no disc | 209 s | 8.9 GB (11.9) |
+| Z-Image Turbo, replace / remove | good / sky, haze | good / sky, haze | 180 / 88 s | 8.9 / 9.4 GB (11.9) |
+| Juggernaut XL v7, add | a faint disc | no disc | 162 s | 9.6 GB (9.4) |
+| SDXL Inpainting 0.1, add | a dark noisy disc | no disc, a smaller seagull | 116 s | 9.5 GB (9.4) |
+| FLUX.2 [klein] 9B, replace | good | good | 235 s | 11.8 GB (12.6, before 9.8) |
+| FLUX.1 dev, add | a lighter disc | a faint outline, clouds painted anew | 719 s | 10.7 GB (10.9) |
+| Juggernaut XL v7, AI Canvas extend | good | good, no seam | 163 s | 9.7 GB (9.4) |
+
+Restore's repair with FLUX.2 [klein] 4B (scratches on the lighthouse photo, 4 steps): 166 s, 8.7 GB (9.5); the first
+test photo (a fox) was refused by Restore's own face check (the fox's head counted as a new face), as it should.
+
+**FLUX.1 Fill [dev]** (YarvixPA's Q4_K_S GGUF, 6.8 GB, base components from black-forest-labs/FLUX.1-Fill-dev with a
+Hugging Face token; 50 steps, guidance 30 as its card says). First run: a black or flat brown mask in all three
+cases. In float16 (the app computes FLUX.1 in float16 where bfloat16 is slow) its activations overflow at 1024 px and
+guidance 30, NaN from step 4–10 on (plain diffusers at 512 px stayed clean in both); bfloat16 is clean, so FLUX.1
+Fill now always computes in bfloat16. After that:
+
+| Case | result | per picture | peak (plan) |
+| --- | --- | --- | --- |
+| add | a seagull, no disc, the sky continues | 817 s (14.2 s/step, step caching 27 of 50) | 13.6 GB (10.6) |
+| replace | a rabbit, the best of all models | 782 s | 14.2 GB (10.6) |
+| remove | sky, a little haze | 424 s (20 of 50 steps) | 14.8 GB (10.6) |
+
+Open: the peak lies 3–4 GB above the plan (swap used on the 16 GB Mac mini); not in the recommended models before
+that is found.
 
 ## 8. Earlier references (from the user guide and the changelog)
 
