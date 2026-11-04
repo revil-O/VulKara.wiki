@@ -11,6 +11,10 @@ running job shows its progress on its tile, and a waiting job shows its place in
 - A job tile shows the essentials. The pointer on its **ⓘ** opens all details: the full prompt, size, steps and seed,
   a note on how it was made, and the whole error of a failed job.
 - An **ⓘ** on a picture opens its note the same way, for example when it was made with Diffusers instead of MLX.
+- **Fast (8 steps)** (FLUX.1 [dev] and its fine-tunes, below Steps): the picture in 8 instead of 20–50 steps, with
+  alimama's Turbo-Alpha LoRA, at its card's guidance 3.5; steps and guidance are set by the option. On a 16 GB Mac mini
+  a 1024 px picture took 4:18 instead of 11:04 min (28 steps); the composition changes, the quality holds. The LoRA is
+  downloaded once into your LoRAs with the button next to the option (694 MB, the FLUX.1 [dev] non-commercial licence).
 - **Prompt upsampler** (FLUX 3 Image Klein, Text to image, next to Generate): FLUX 3 is trained on full scene
   descriptions; the upsampler, Black Forest Labs' own (4 bit, MLX), first writes one from your prompt – subject,
   setting, light, camera, colours. A prompt that already is a full description goes as written, and so does the

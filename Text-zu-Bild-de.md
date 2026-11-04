@@ -13,6 +13,11 @@ Klicke auf eine Kachel, um sie in der [großen Ansicht](Die-grosse-Ansicht-de#18
   ganzen Fehler.
 - Ein **ⓘ** auf einem Bild öffnet dessen Hinweis auf dieselbe Weise, etwa wenn es mit Diffusers statt mit MLX erstellt
   wurde.
+- **Schnell (8 Schritte)** (FLUX.1 [dev] und seine Finetunes, unter „Schritte“): das Bild in 8 statt 20–50 Schritten,
+  mit alimamas Turbo-Alpha-LoRA und der Guidance 3,5 seiner Karte; Schritte und Guidance setzt die Option. Auf einem Mac
+  mini mit 16 GB dauerte ein Bild mit 1024 px 4:18 statt 11:04 min (28 Schritte); die Bildaufteilung ändert sich, die
+  Qualität bleibt. Der LoRA wird einmal mit dem Knopf neben der Option in deine LoRAs geladen (694 MB, die
+  nicht-kommerzielle Lizenz von FLUX.1 [dev]).
 - **Prompt-Upsampler** (FLUX 3 Image Klein, Text zu Bild, neben „Erstellen“): FLUX 3 ist auf ausführliche
   Szenenbeschreibungen trainiert; der Upsampler von Black Forest Labs (4 Bit, MLX) schreibt aus deinem Prompt zuerst
   eine solche – Motiv, Umgebung, Licht, Kamera, Farben. Ein Prompt, der schon alles beschreibt, geht unverändert,

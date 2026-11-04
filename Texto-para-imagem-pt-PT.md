@@ -11,6 +11,11 @@ fila. Clique numa miniatura para a abrir na [vista grande](A-vista-grande-pt-PT#
 - Uma miniatura de tarefa mostra o essencial. O cursor sobre o seu **ⓘ** abre todos os detalhes: o prompt completo,
   tamanho, passos e seed, uma nota sobre como foi feita e o erro completo de uma tarefa que falhou.
 - Um **ⓘ** numa imagem abre a respetiva nota da mesma forma, por exemplo quando foi feita com Diffusers em vez de MLX.
+- **Rápido (8 passos)** (FLUX.1 [dev] e os seus fine-tunes, abaixo de Passos): a imagem em 8 passos em vez de 20–50,
+  com o LoRA Turbo-Alpha da alimama e a guidance 3,5 da sua ficha; passos e guidance são definidos pela opção. Num Mac
+  mini com 16 GB uma imagem de 1024 px demorou 4:18 em vez de 11:04 min (28 passos); a composição muda, a qualidade
+  mantém-se. O LoRA é descarregado uma vez para os teus LoRAs com o botão ao lado da opção (694 MB, a licença não
+  comercial do FLUX.1 [dev]).
 - **Ampliador de prompt** (FLUX 3 Image Klein, Texto para imagem, ao lado de Gerar): o FLUX 3 foi treinado com
   descrições completas de cenas; o ampliador da Black Forest Labs (4 bits, MLX) escreve primeiro uma a partir do seu
   prompt – tema, ambiente, luz, câmara, cores. Um prompt que já é uma descrição completa segue como está, tal como o
