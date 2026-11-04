@@ -64,7 +64,7 @@ antigas são identificadas pela memória para a qual o plano foi feito.
 | Família | Runtime | Observações | Modelo / imagens para uso comercial |
 | --- | --- | --- | --- |
 | Stable Diffusion 1.5, 2.x | Diffusers | também checkpoints de inpainting | sim / sim (Open RAIL, restrições de utilização) |
-| SDXL, incl. Turbo, Pony, Illustrious, NoobAI | Diffusers | as LoRAs de Pony, Illustrious e NoobAI são distinguidas das de SDXL comum | sim / sim (Open RAIL++) |
+| SDXL, incl. Turbo, Pony, Illustrious, NoobAI | Diffusers | as LoRAs de Pony, Illustrious e NoobAI são distinguidas das de SDXL comum; também checkpoints de inpainting (9 canais) | sim / sim (Open RAIL++) |
 | Stable Diffusion 3.5 Medium / Large | Diffusers | | com condições (receitas abaixo de USD 1 milhão) |
 | FLUX.1 [schnell] / [dev] | Diffusers ou MLX | também ficheiros GGUF | schnell sim / sim; dev não / sim |
 | Chroma (Chroma1-HD, -Base, -Flash, fine-tunes) | Diffusers | guidance real com prompt negativo (duas passagens por passo, por isso mais lento do que o FLUX.1; o Chroma1-Flash precisa de 12 passos e nenhuma guidance – cerca de 7 minutos por imagem a 1024 px num M2 com 24 GB, em vez de cerca de 52); calculado em float16 no M1/M2, cerca de 40 % mais rápido do que bfloat16; safetensors e GGUF; os ficheiros únicos utilizam o T5 e o VAE do FLUX.1 | sim / sim (Apache 2.0) |
@@ -146,7 +146,7 @@ transferência. Um modelo que precisa de mais memória do que o Mac tem é assin
 
 | Grupo | Modelos |
 | --- | --- |
-| **Modelos base** | Stable Diffusion 1.5 (+ Inpainting), SD 2.1, SDXL 1.0, SDXL Turbo, SD 3.5 Medium / Large, FLUX.1 schnell (4/8 bits), FLUX.1 dev (16/4 bits), Chroma1-HD, Chroma1-Flash (rápido), Z-Image-Turbo, ERNIE-Image-Turbo, MOSS-Image, Fibo 2.0 Edit Turbo, FLUX.2 [klein] 4B / 9B, Wan 2.2 TI2V 5B / I2V 14B (vídeo) |
+| **Modelos base** | Stable Diffusion 1.5 (+ Inpainting), SD 2.1, SDXL 1.0 (+ Inpainting), SDXL Turbo, SD 3.5 Medium / Large, FLUX.1 schnell (4/8 bits), FLUX.1 dev (16/4 bits), Chroma1-HD, Chroma1-Flash (rápido), Z-Image-Turbo, ERNIE-Image-Turbo, MOSS-Image, Fibo 2.0 Edit Turbo, FLUX.2 [klein] 4B / 9B, Wan 2.2 TI2V 5B / I2V 14B (vídeo) |
 | **Modelos da comunidade** | GonzaLomo Chroma, DreamShaper 8, Realistic Vision 5.1, Counterfeit, DreamShaper XL Turbo, Juggernaut XL v7, epiCRealism XL, JANKU Illustrious XL, Anima Turbo, NetaYume Lumina v4, MOSS-Image 8-step (DMD) … |
 | **Modelos explícitos** | só listados quando a nudez é permitida nas Definições |
 

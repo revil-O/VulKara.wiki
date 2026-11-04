@@ -1692,6 +1692,47 @@ The LoRA beside the 4 bit weights costs 34 % per step, the picture takes 2.6 tim
 composition differs, the quality holds at full size (sharp lighthouse and rocks, clean water). FLUX.2 [klein] and FLUX
 3 Klein are distilled already (4 and 16 steps, their makers' cards).
 
+## 7bf. Inpainting on the Mac mini M4, 16 GB: three cases, the blend, removing, inpainting models (2026-11-04, test DMG)
+
+Three fixed cases at 1024², seed 7, **Change** 100 %, each model with its maker's steps and guidance: *remove* the
+small house beside the lighthouse (rectangle, empty prompt), *replace* the fox with a brown rabbit (ellipse; one ear
+deliberately outside the mask), *add* a seagull in the free evening sky (ellipse). Fibo 2.0 Edit Turbo (MLX) got the
+same as instructions (*remove the small house* …).
+
+**Before.** No model removed the house: SD 1.5 Inpainting left a scaffold, Juggernaut XL an orange patch and a steel
+tower, Z-Image Turbo painted a woman in a white dress, FLUX.1 dev a scaffold with two people, Fibo 2.0 the house again.
+In four of five a half-transparent house showed through, and the added seagull of FLUX.1 dev and Z-Image sat in a
+lighter disc. Cause of the see-through: `masks.blend_into` blurred the grown mask into its inside, so 15 % of the old
+picture on average and up to 40 % stayed inside the user's mask (the house mask: share of the new picture 0.60–0.98,
+68 % of its area below 0.9). Replacing worked with all but SD 1.5 Inpainting (a second body); its seagull was a blur.
+
+**Changed.** (1) The soft edge lies outside the grown mask, inside it everything is new (all three engines). (2) An
+empty prompt removes: LaMa (already in the app for Restore) fills the part from its surroundings, the model refines
+that at **Change** 40 %. (3) SDXL inpainting checkpoints (9 channel UNet) and FLUX.1 Fill [dev] are recognised, FLUX.2
+[klein] inpaints with diffusers' Flux2KleinInpaintPipeline. (4) SDXL's VAE also casts a picture it encodes to bfloat16
+when its config has no force_upcast: the SDXL inpainting VAE failed with "Input type Half and bias type BFloat16".
+
+**After**, the same cases (s/step of *remove* counts the nominal steps, 40 % of them run):
+
+| Model | remove | replace | add | per picture (replace / add) | peak (plan) |
+| --- | --- | --- | --- | --- | --- |
+| SDXL Inpainting 0.1 (25 steps, guidance 8) | sky, a little haze | good, softer | good, warmer sky | 102 s (3.8 s/step) | 9.5 GB (9.4) |
+| FLUX.2 [klein] 4B (4 / 1) | sky, haze, the roof left outside the mask | good | good, sharp | 122 s (24.4 s/step) | 10.5 GB (9.5) |
+| FLUX.2 [klein] 9B (4 / 1) | sky, haze | good | good | 280 s (52.3 s/step) | 12.2–13.7 GB (9.8) |
+| SD 1.5 Inpainting (25 / 7) | the house's shape stays white | a second body | a blur | 16 s | 4.7 GB (3.6) |
+| Juggernaut XL v7 (35 / 4.5) | sky, spray | good | good, a faint disc | 147 s (3.9 s/step) | 9.8 GB (9.4) |
+| Z-Image Turbo (9 / 0) | sky, haze | good, a lighter disc | good, a lighter disc | 185 s (19.3 s/step) | 9.7 GB (11.9) |
+| FLUX.1 dev, 4 bit (28 / 3.5) | sky, haze | good, a lighter disc | good, a lighter disc | 702 s (22.6 s/step) | 11.6 GB (10.9) |
+
+Nothing shows through any more and no model invents an object where something was removed; the haze is LaMa's
+smoothing beside the lighthouse, where the test mask left part of the house. The lighter disc of Z-Image and FLUX.1 dev
+(fainter with Juggernaut XL) is not the old picture: these pipelines (not trained for masks) shift the tone of the whole repainted part, in the strip
+around the mask by up to 25 levels (Z-Image, blue) against 2–6 with FLUX.2 [klein]. FLUX.2 [klein] takes twice as long
+per step as for a new picture: its inpainting pipeline passes the picture along as reference tokens (twice the image
+tokens), which also takes 3–4 GB more than its plan. FLUX.1 dev reads 19 GB per job because a new prompt reloads its
+staged T5 and 4 bit transformer, not from streaming (as fast per step as a new picture, 7be). FLUX.1 Fill [dev] is not
+measured yet: its base repository is gated.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
