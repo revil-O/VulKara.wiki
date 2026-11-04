@@ -194,6 +194,11 @@ Qué ocurre al importar:
   Así se ejecuta Qwen-Image 2.1 en un Mac de 16 GB: más o menos igual de rápido que en streaming de 16 bits (1830 s en
   lugar de 1700–1860 s a 1024 px y 40 pasos), con menos memoria y sin leer unos 380 GB del SSD por imagen. *Siempre* en
   Ajustes → Motor → *Cargar modelos grandes por partes desde el SSD* hace streaming en 16 bits en su lugar.
+- **En 4 bits**: antes del streaming, un modelo que no cabe ni en 16 ni en 8 bits mantiene su denoiser en memoria en
+  4 bits (comprimido una vez en un proceso propio y guardado; la primera imagen tarda unos minutos más). En el Mac mini
+  de 16 GB, FLUX.1 dev a 768 px tardó 18,9 s por paso en lugar de 34,4 s con streaming y FLUX.2 [klein] 9B 17,0 en
+  lugar de 22,3 s, sin leer del SSD; a 1024 px los dos igual de rápidos que con streaming. *Siempre* usa el streaming
+  en 16 bits en su lugar.
 - **Streaming desde el SSD**: un modelo de 16 bits que no cabe en la memoria puede ejecutarse de todos modos: su
   denoiser se escribe una vez, bloque a bloque, en la *Caché del streaming desde el SSD* (aprox. el doble del tamaño del
   modelo, en la carpeta del modelo o en la carpeta fijada en Ajustes), y mientras se crea una imagen cada bloque se carga

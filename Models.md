@@ -184,6 +184,10 @@ What happens on import:
   about as fast as streamed in 16 bit (1 830 s instead of 1 700–1 860 s at 1024 px with 40 steps), with less memory
   and without reading about 380 GB from the SSD per picture. *Always* under Settings → Engine → *Load large models
   piece by piece from the SSD* streams in 16 bit instead.
+- **In 4 bit**: before streaming, a model that does not fit in 16 or 8 bit keeps its denoiser in memory in 4 bit
+  (compressed once in a process of its own and cached; the first picture takes a few minutes longer). On the 16 GB
+  Mac mini FLUX.1 dev ran at 768 px in 18.9 s per step instead of 34.4 s streamed, FLUX.2 [klein] 9B in 17.0 instead of
+  22.3 s, without reading from the SSD; at 1024 px both as fast as streamed. *Always* streams in 16 bit instead.
 - **SSD streaming**: a 16 bit model that does not fit into memory can run anyway: its denoiser is written once, block
   by block, into the *SSD streaming cache* (about twice the model's size, in the model's folder or in the folder set in
   Settings), and while a picture is made each block is loaded right before it runs. It is slow, as every step reads the

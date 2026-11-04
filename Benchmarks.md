@@ -1650,6 +1650,34 @@ Peak = the engine's process footprint, MLX's own peak from its log where it diff
 
   The speed did not change: what went to the swap was the idle text encoder.
 
+## 7be. The FLUX models on the Mac mini M4, 16 GB: compute or SSD (2026-11-04, test DMG)
+
+4 steps each, the runtime and precision the app picks on 16 GB. A step bound by computing grows with the pixels
+(1024² has 1.78 times the pixels of 768², more with the attention); one bound by reading weights from the SSD does not:
+
+| Model | Runtime the app picks | 768²: s/step, read | 1024²: s/step, read | 1024 / 768 |
+| --- | --- | --- | --- | --- |
+| FLUX 3 Image Klein | MLX, 8 bit | 7.24, 9.7 GB | 13.68, 0 | 1.89 – computing |
+| FLUX.1 dev Q4_K (GGUF) | Diffusers | 21.7, 14.9 GB | 32.3, 0.4 GB | 1.49 |
+| FLUX.1 dev (repo) | Diffusers, 16 bit streamed from the SSD | 34.4, 112 GB | 30.1, 77 GB | 0.88 – reading |
+| FLUX.2 [klein] 9B | Diffusers, 16 bit streamed from the SSD | 22.3, 72 GB | 26.7, 63 GB | 1.19 – reading |
+
+The streamed models read 16–28 GB per step: their time is the SSD's, not the GPU's. FLUX.1 dev streamed at 768² is
+slower than at 1024², and its Q4_K file is 1.6 times as fast at 768².
+
+Now the planner keeps a 4 bit denoiser in memory before it streams 16 bit (`fitting_plan`, the text encoder in 8 bit or
+16 bit where any way allows; quantized once in its own process, about 2 minutes on the Mac mini, cached). The same
+jobs, the same seed:
+
+| Model, Mac mini 16 GB | 768²: s/step before → after | 1024²: s/step before → after | read per job after | peak (plan) |
+| --- | --- | --- | --- | --- |
+| FLUX.1 dev (transformer 4 bit, T5 16 bit staged) | 34.4 → 18.9 | 30.1 → 29.8 | 0 | 9.9–10.0 GB (10.9) |
+| FLUX.2 [klein] 9B (transformer 4 bit, text encoder 8 bit) | 22.3 → 17.0 | 26.7 → 26.8 | 0 | 9.0–9.1 GB (9.8) |
+
+1.82 and 1.31 times as fast at 768², as fast at 1024² (there the step is the GPU's), no SSD reading. The pictures keep
+their composition (FLUX.1 dev 28.2 dB at 768², 32.3 dB at 1024² against 16 bit; klein 9B's fox turns its head, 17–19
+dB), clean at full size. Turbo LoRAs (fewer steps) stay open as a second option per model.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
