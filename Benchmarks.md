@@ -1620,8 +1620,18 @@ Peak = the engine's process footprint, MLX's own peak from its log where it diff
 
 - SD 3.5 Medium: only the first load runs over the plan (T5 in 16 bit while it is quantized once); afterwards far
   under it. Open: quantize the text encoder without holding it whole in 16 bit.
-- Krea 2: MLX peaks at 14.3 GB at 768² and at 1024² alike, 6.6 GB above the 7.7 GB the model holds after the picture:
-  a fixed part, not the activations. Open: where in the steps.
+- Krea 2: MLX peaks at 14.3 GB at 768² and at 1024² alike, 6.6 GB above the 7.7 GB the model holds after the picture.
+  Logged per step through the app's MLX engine: the steps peak at 9.1 GB, the 14.3 GB is the decode alone (3 s). Its
+  Qwen VAE decoded in mflux's 512 px tiles already (low-RAM mode); smaller tiles, 1024², the same latents:
+
+  | Decode tiles | MLX peak in the decode | picture against 512 px tiles |
+  | --- | --- | --- |
+  | 512 px (before) | 14.3 GB | – |
+  | 384 px | 13.6 GB | 44.9 dB |
+  | 256 px | 11.3 GB | 44.8 dB, no seam at full size |
+
+  Now 256 px tiles for Krea 2 on 16 GB (`DECODE_TILE`). In the app: 768² 23.3 s/step, 11.7 GB (plan 10.7); 1024² 43.8
+  s/step, 11.8 GB (plan 12.0), MLX peak 11.3 GB both.
 - Qwen-Image 2.1: 6.8 GB over the plan, 11–12 GB in the swap (back to 3 GB when the test app quit). Not the text
   encoder: the second and a third run took the prompt from the prompt cache (no text encoder loaded) and still peaked
   at 18.7 GB, 42.5 s per step. Sampled per process every 2 s (`footprint`): a fresh engine with the prompt from the
