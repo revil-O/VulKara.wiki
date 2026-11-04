@@ -1774,9 +1774,14 @@ bit. In 4 bit too, one of three test prompts went off (cosine to the 16 bit embe
 they stay as close as before (0.959 / 0.969 / 0.975 against 0.961 / 0.969 / 0.975), so the cache now quantizes them in
 8 bit (only with a bfloat16 text encoder; float32 guards against float16 overflow). Restored alone: +3.96 GB instead
 of 5.2. FLUX.1 Fill with a new prompt: 11.9–12.6 GB instead of 13.1–13.6. Tried and dropped: restoring the cache
-straight onto the GPU (20.3 GB, quanto lays out its empty 16 bit weights there first). Still open: moving the restored
-T5 to the GPU briefly takes 1.9 GB more, and about 1 GB per new prompt is not given back (7.6 → 8.7 GB); not in the
-recommended models before that.
+straight onto the GPU (20.3 GB, quanto lays out its empty 16 bit weights there first), and reading the cache mapped
+from the disk instead of into the heap (no change: quanto copies into tensors of its own). T5 alone in a process: 3.2
+GB as planned, after moving to the GPU the process keeps 1.2 GB on the CPU side, which macOS takes back on the next
+load (4.3 → 3.1 GB). A general surcharge in the plan would have changed ten measured plans of other models, so FLUX.1
+Fill alone gets one (+2.0 GB while a new prompt is encoded): on 16 GB it plans T5 in 8 bit and lets the transformer
+make room for a new prompt. Through the engine on the Mac mini, three jobs (the first with the one-time 8 bit
+quantization of T5): peak 10.9–11.0 GB, under the budget of 12; a cached prompt needs neither. How long reloading the
+transformer takes per new prompt is not measured yet. FLUX.1 Fill is in the recommended models now.
 
 ## 8. Earlier references (from the user guide and the changelog)
 

@@ -12,7 +12,7 @@ Repinta uma parte de uma imagem e mantém o resto.
 
 Os modelos que fazem inpainting são SD 1.x, SD 2.x, SDXL, SD 3.5, FLUX.1, Chroma, Qwen-Image, Z-Image, FLUX.2 [klein] e
 Fibo 2.0. O *SDXL Inpainting* (nos modelos recomendados) é treinado para isso e integra o novo de forma limpa, cerca de
-1½ minuto por imagem em um Mac mini com 16 GB; o FLUX.2 [klein] 4B leva cerca de 2 minutos e pinta mais detalhes. Com o
+1½ minuto por imagem em um Mac mini com 16 GB; o FLUX.2 [klein] 4B leva cerca de 2 minutos e pinta mais detalhes; o *FLUX.1 Fill [dev]* (também recomendado, precisa de um token do Hugging Face) integra melhor, cerca de 13–14 minutos. Com o
 prompt vazio a parte pintada é removida: o LaMa a preenche primeiro a partir do entorno e o modelo só a refina
 (**Alteração** no máximo 40 %), assim nada novo é inventado ali. O Fibo 2.0 repinta a parte pintada como o prompt diz (*uma pequena cabana
 vermelha*) e não usa **Alteração**; fora da máscara a imagem fica igual, pixel por pixel.
