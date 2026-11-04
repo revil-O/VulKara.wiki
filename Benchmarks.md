@@ -1676,7 +1676,21 @@ jobs, the same seed:
 
 1.82 and 1.31 times as fast at 768², as fast at 1024² (there the step is the GPU's), no SSD reading. The pictures keep
 their composition (FLUX.1 dev 28.2 dB at 768², 32.3 dB at 1024² against 16 bit; klein 9B's fox turns its head, 17–19
-dB), clean at full size. Turbo LoRAs (fewer steps) stay open as a second option per model.
+dB), clean at full size.
+
+**Fewer steps: FLUX.1-Turbo-Alpha (alimama, FLUX.1-dev non-commercial licence, 694 MB) on the 4 bit FLUX.1 dev.** The
+first try failed: a LoRA on the 4 bit transformer stopped with KeyError 'context_embedder.weight' (quanto names 4 bit
+weights `x.weight._data._data`, the loader's lookup only knew the 8 bit `x.weight._data`); fixed. 1024², seed 7, the
+lighthouse prompt:
+
+| | steps | s/step | per picture | peak |
+| --- | --- | --- | --- | --- |
+| without LoRA | 28 | 23.3 | 664 s | 9.6 GB |
+| Turbo-Alpha at 1.0, guidance 3.5 | 8 | 31.2–31.3 | 258–284 s | 9.6–10.2 GB |
+
+The LoRA beside the 4 bit weights costs 34 % per step, the picture takes 2.6 times less (11:04 → 4:18 min); the
+composition differs, the quality holds at full size (sharp lighthouse and rocks, clean water). FLUX.2 [klein] and FLUX
+3 Klein are distilled already (4 and 16 steps, their makers' cards).
 
 ## 8. Earlier references (from the user guide and the changelog)
 
