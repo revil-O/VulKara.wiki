@@ -1603,6 +1603,43 @@ mini); the user had seen the field take no input during a picture before, very l
 - Anima-Turbo's seed-7 pair had an off-shoulder top on the three-tag side; the shipped pair uses another seed (the
   tip itself says short prompts bring the unexpected).
 
+## 7bd. The three plans of 7bb on the Mac mini M4, 16 GB (2026-11-03, test DMG, run over SSH)
+
+The models copied from the M2 and imported again on the Mac mini (a model imported on another Mac is refused; an
+in-place import of a folder that has a model.json keeps it, so Krea 2's manifest was rewritten for this Mac by hand).
+Peak = the engine's process footprint, MLX's own peak from its log where it differs:
+
+| Model | Runtime, precision | Size, steps | s/step | peak (plan) | swap used after |
+| --- | --- | --- | --- | --- | --- |
+| SD 3.5 Medium, first load | Diffusers, 8 bit, T5 8 bit (quantized and cached now) | 768², 8 | 4.93 | 13.4 GB (10.4) | |
+| SD 3.5 Medium, again | as above, prompt from the cache | 768², 8 | 4.66 | 6.3 GB (10.4) | |
+| Krea 2 Turbo | MLX, 4 bit, text encoder 4 bit (staged) | 768², 8 | 22.3–22.4 | 12.0–12.4 GB (10.7); MLX 14.3 GB | |
+| Krea 2 Turbo | as above | 1024², 8 | 41.3 | 11.8 GB (12.0); MLX 14.3 GB | 5.1 GB |
+| Qwen-Image 2.1, first run | Diffusers, 8 bit, text encoder 8 bit | 1024², 4 | 42.2 | 20.2 GB (11.9) | 11.1 GB |
+| Qwen-Image 2.1, again | as above | 1024², 4 | 42.5 | 18.7 GB (11.9) | 11.8 GB |
+
+- SD 3.5 Medium: only the first load runs over the plan (T5 in 16 bit while it is quantized once); afterwards far
+  under it. Open: quantize the text encoder without holding it whole in 16 bit.
+- Krea 2: MLX peaks at 14.3 GB at 768² and at 1024² alike, 6.6 GB above the 7.7 GB the model holds after the picture:
+  a fixed part, not the activations. Open: where in the steps.
+- Qwen-Image 2.1: 6.8 GB over the plan, 11–12 GB in the swap (back to 3 GB when the test app quit). Not the text
+  encoder: the second and a third run took the prompt from the prompt cache (no text encoder loaded) and still peaked
+  at 18.7 GB, 42.5 s per step. Sampled per process every 2 s (`footprint`): a fresh engine with the prompt from the
+  cache held 9.9 GB while denoising (the plan's 11.9 holds); after the one-time quantization, and after every new
+  prompt, it stayed at 18–19 GB. Two causes, both fixed:
+  - **the text encoder was never let go when staged:** `encode` dropped its own reference, the pipeline object kept
+    the 9.2 GB text encoder next to the transformer. Now it is dropped (`self.text_pipe = None`).
+  - **the one-time quantization ran in the engine:** it loads the 16 bit weights (the transformer 14 GB) first; it now
+    runs in a short-lived process of its own (`quantize_once.py`) that writes the cache and ends; the engine stayed at
+    1.5–2.2 GB meanwhile and loads from the cache.
+
+  | Qwen-Image 2.1, 1024², 4 steps, new prompts | s/step | peak (plan) | while denoising | swap used |
+  | --- | --- | --- | --- | --- |
+  | before | 42.2–42.5 | 18.6–20.2 GB (11.9) | 18–19 GB | 11–12 GB |
+  | after | 43.9 | 12.2–12.4 GB (11.9; the encoding) | 9.9 GB | 3.6–4.1 GB (3.1 before the job) |
+
+  The speed did not change: what went to the swap was the idle text encoder.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
