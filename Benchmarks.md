@@ -1780,8 +1780,10 @@ GB as planned, after moving to the GPU the process keeps 1.2 GB on the CPU side,
 load (4.3 → 3.1 GB). A general surcharge in the plan would have changed ten measured plans of other models, so FLUX.1
 Fill alone gets one (+2.0 GB while a new prompt is encoded): on 16 GB it plans T5 in 8 bit and lets the transformer
 make room for a new prompt. Through the engine on the Mac mini, three jobs (the first with the one-time 8 bit
-quantization of T5): peak 10.9–11.0 GB, under the budget of 12; a cached prompt needs neither. How long reloading the
-transformer takes per new prompt is not measured yet. FLUX.1 Fill is in the recommended models now.
+quantization of T5): peak 10.9–11.0 GB, under the budget of 12; a cached prompt needs neither. In the test app
+(2026-11-05), two new prompts, 8 steps: 313 and 289 s per job, of which the picture took 254 s each, so a new prompt
+costs about 35 s (T5 in 8 bit loaded and encoded, the transformer loaded again; the first job 60 s with loading the
+model); peak 10.9 GB both times (planned 10.0). FLUX.1 Fill is in the recommended models now.
 
 ## 7bg. Fibo 2.0 Edit Turbo on MLX, Mac mini M4 16 GB: where an edit takes its memory (2026-11-05)
 
@@ -1799,7 +1801,8 @@ phase of mflux's run:
 The peak lies in the steps of an edit, masked or not: the picture to edit goes along as context tokens (twice the
 tokens, twice the time per step); the prompt with its picture and the decode stay low. On the M4 that costs 2.9 GB
 above text to image, on the M2 0.2. The plan counts it now for every edit on MLX (`edit_gb`), so the job notes when
-less memory is free than that; how the steps could take less on the M4 is open.
+less memory is free than that; how the steps could take less on the M4 is open. In the test app afterwards: the
+masked edit planned at 14.4 GB, measured 13.5 GB, 250 s.
 
 ## 8. Earlier references (from the user guide and the changelog)
 
