@@ -1905,6 +1905,21 @@ brought the Mac mini's runtimes to the new lock at its first start: 4, 3 and 4 p
 All pictures are fine; seven pages (Start, Models, Hardware, Settings, Image to image, Restore, Licences) look as
 before. A fetch from the page to the internet stays blocked (as meant).
 
+Then uv 0.13.7, Python 3.11.18 and ComfyUI 0.44.0 (CHANGELOG, same entry): the test DMG fetched uv, made the venvs
+of Diffusers and ComfyUI again on 3.11.18 (59 packages from the cache in 7 s; MLX moved with uv's link to 3.11.18 by
+itself), fetched ComfyUI 0.44.0 and its 6 changed packages; 23 s in all. The same jobs again, and ComfyUI:
+
+| Job | time, peak | planned |
+| --- | --- | --- |
+| SD 1.5, Z-Image, klein 4B, Keep the picture, Restore, FLUX 3 MLX | 43, 191, 72, 127, 117, 74 s; peaks as above (±0.1 GB) | as above |
+| FLUX.1 [schnell] 8 bit, streamed | 248 s, 15.9 GB | 12.0 GB |
+| Anima Turbo (ComfyUI), 1024², 10 steps | 103 s, 8.8 GB | 9.1 GB |
+| MOSS-Image 8-step DMD (ComfyUI), 1024², 8 steps | 209 s, 9.1 GB | 9.2 GB |
+| NetaYume v4 (ComfyUI), 1024², 20 steps | 322 s, 10.7 GB | 8.9 GB |
+| Upscale ×2, Real-ESRGAN (ComfyUI) | 18 s, 5.9 GB | – |
+
+All pictures are fine. NetaYume took 10.7 GB as in 7af (10.8 at 45 steps, planned 11.6), but is planned 8.9 GB now; release todo.
+
 Found, not changed: FLUX.1 [schnell] 8 bit streamed takes 15.9 GB against 12.0 planned on 16 GB (and reads 105 GB
 from the disk per picture); release todo.
 

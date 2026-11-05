@@ -118,7 +118,7 @@ Concepts not built yet are in `docs/concepts/` ([Characters](https://github.com/
 | App shell | Electron 44, electron-vite 5, TypeScript 5.9 |
 | Pages | Vue 3.5, Pinia, Vue Router (hash history), lucide icons |
 | Tests | vitest (TypeScript), pytest (engines) |
-| Engines | Python 3.11 in separate runtimes (uv venvs): diffusers / PyTorch MPS, MLX (mflux), ComfyUI 0.43 with ComfyUI-GGUF |
+| Engines | Python 3.11.18 in separate runtimes (uv 0.13.7 venvs): diffusers / PyTorch MPS, MLX (mflux), ComfyUI 0.44 with ComfyUI-GGUF |
 | Packaging | electron-builder, `@electron/osx-sign`, `@electron/notarize`, notarytool |
 
 ## Layout
@@ -259,7 +259,7 @@ model or LoRA as `licence.json` (`licence_info.ts`).
 | `auraflow` | `auraflow` (`runtime: comfyui`, Pony V7; `t5_min_padding`; GGUF counted by its size), `auraflow_diffusers` (AuraFlowPipeline repositories; `max_sequence_length` 768; ComfyUI-named LoRAs converted in `lora_convert.py`) | |
 | `ernie` | `ernie_image` (`runtime: mlx`, repository layout; `pe/` not downloaded: `OPTIONAL_COMPONENTS`) | |
 | `moss_image` | `moss_image` (`runtime: comfyui`, ComfyUI 0.42 or later; `latent: flux2`, `skip_layers` 22; files ComfyUI quantized itself (int8, W4A8: `.comfy_quant` entries) counted by their size; float16 on MPS in `vulkara_memory`; 8-step DMD files by name) | |
-| `fibo2` | `fibo2` (`runtime: comfyui`, ComfyUI 0.43; `encode: fibo2`: `TextEncodeFibo2` takes the prompt, the input picture as reference and gives the latent; a mask's part is greyed out first (`masks.grey_out`) and the result blended back (`masks.blend_into`); size from the input picture at 1 megapixel; float16 on MPS in `vulkara_memory`; Dev files by name: 50 steps, CFG 5) | |
+| `fibo2` | `fibo2` (`runtime: comfyui`, ComfyUI 0.43 and later; `encode: fibo2`: `TextEncodeFibo2` takes the prompt, the input picture as reference and gives the latent; a mask's part is greyed out first (`masks.grey_out`) and the result blended back (`masks.blend_into`); size from the input picture at 1 megapixel; float16 on MPS in `vulkara_memory`; Dev files by name: 50 steps, CFG 5) | |
 | `fibo2_mlx` | `fibo2_mlx` (`runtime: mlx`, mflux 0.24: folders mflux saved, `mflux_model.json` with `model_name` fibo-2.0-*; `plan_on_disk` with 1.7 GB activations; the engine's `_generate_fibo2`: `Fibo2Edit` loaded once, text to image through `Fibo2.generate_image`, lazily loaded weights so the text encoder is dropped before the transformer's on small Macs; masks as on ComfyUI) | |
 | `wan` | `wan22_ti2v`, `wan22_i2v_14b` (`runtime: comfyui`, `kind: video`) | `5b`, `14b` |
 
@@ -789,6 +789,12 @@ A dependency changes only like this, before the release build:
    picture or video with a model of each family it runs, on the 16 GB plan too where streaming is involved.
 3. Lock it: `python3 tools/lock_runtimes.py <runtime>` freezes the accepted runtime into `constraints.txt` and the
    pins. Review the diff (what moved, which majors), note the change in `CHANGELOG.md`, commit.
+
+uv, Python and ComfyUI are pinned in `src/main/runtimes.ts` (`UV_VERSION` with the SHA-256 of its archives,
+`PYTHON` to the patch, `COMFY_RELEASE` with its content hash; `tools/pin_runtimes.py` computes the hashes). The
+Python version is part of a runtime's fingerprint: a runtime on another Python is made again at the next start
+(`venvPython`), its packages come from uv's cache. Check the security advisories before each release: OSV for every
+package of the locks, GitHub's advisories for Electron, uv and ComfyUI.
 
 `tools/check_pins.py` (step 0 of the release, and `src/main/runtime_lock.test.ts` in every `npm test`) fails when a
 requirement is not pinned, when the pins and the lock disagree, or when an installed runtime holds anything other
