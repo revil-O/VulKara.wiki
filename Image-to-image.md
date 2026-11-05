@@ -19,6 +19,11 @@ Turns an existing picture into a new one: another season, another style, a sketc
   <image_1> in the dress from <image_2>*). Each further picture makes the steps longer and takes more memory: with
   four pictures a step takes 3.5 to 4 times as long as with one (20 to 23 minutes per edit at 1024 px on an M2), on
   ComfyUI with about 5 GB more memory, on MLX with about 2 GB more.
+- **Keep the picture (FLUX.2 [klein] 4B)**: changes only what the prompt asks for and keeps the rest: the same coast
+  in a snowy night, a red coat with nothing else changed. Without it klein paints the picture anew (another coast,
+  another background). A strong change of style comes out lighter (a watercolour from a photo stays close to the
+  photo). It uses lrzjason's consistency LoRA at half strength (Apache-2.0, 0.4 GB, downloaded once on first use);
+  off at first. About 0.3 GB more memory; 9B edits without it.
 - The result has the proportions of the picture. For a different size, tick **Own size instead of the picture's
   proportions**.
 - All other settings work as in [Text to image](Text-to-image#3-text-to-image).

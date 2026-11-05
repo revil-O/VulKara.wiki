@@ -472,7 +472,8 @@ page crops the same part of the original for `CompareSlider`), at most 12 kept, 
 (`restore.FACE_FILES`). With `consistency` on and a FLUX.2 [klein] 4B model (`registry.model_variant`) the repair
 takes the helper `klein4b_consistency` (kind `lora`, pinned in helper_pins.json) as a resolved LoRA through
 `generate(job, helper_loras)`, with its measured `plan_gb` in the memory plan (MEASUREMENTS 7bh); other models repair
-without it and get a note. Choices and numbers: docs/MEASUREMENTS.md, section 4 (*Restore: faces and soft detail*).
+without it and get a note. Image to image takes the same helper at half strength when the job carries
+`keep_picture` (`engine.keep_picture_loras`, `restore.KEEP_PICTURE_SCALE`, MEASUREMENTS 7bi). Choices and numbers: docs/MEASUREMENTS.md, section 4 (*Restore: faces and soft detail*).
 
 ## Export as one file
 

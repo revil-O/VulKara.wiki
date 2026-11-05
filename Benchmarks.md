@@ -1856,6 +1856,35 @@ The mixed file loads whole now (no refusal); 9B shows the note that the LoRA is 
 first run: with the option 4B removes the lighthouse scratches entirely, without it they stay as streaks; the women stay
 sepia with scratches, dust and stain gone. The plans now lie above every peak.
 
+## 7bi. Image to image with FLUX.2 [klein] 4B and the consistency LoRA, Mac mini M4 16 GB (2026-11-05, test DMG)
+
+klein has no image to image of its own: the picture goes along as a reference and the prompt says what to change, so
+the consistency LoRA of 7bh works there too. Three edits (4 steps, guidance 1, seed 7, size of the picture): a snowy
+winter night at the lighthouse (the whole picture), a red coat for the woman on the left (a small part), the black and
+white photo of the two women as a loose watercolour (the style). The LoRA as a user LoRA (the original file).
+
+| | without | LoRA 0.5 | LoRA 1.0 |
+| --- | --- | --- | --- |
+| Time | 115–131 s | 107–121 s | 108–110 s |
+| Peak (planned 11.2) | 9.5–9.8 GB | 10.0–10.1 GB | 10.1 GB |
+| PSNR to the picture: winter / coat / watercolour | 9.2 / 11.5 / 11.8 | 10.1 / 12.6 / 12.9 | 17.7 / 13.3 / 14.3 |
+
+(PSNR on luminance, the input scaled to the result; a higher value is closer to the picture.)
+
+Seen:
+- Without the LoRA every edit is done in full, but the picture is painted anew: the winter night has another coast,
+  trees and a lamp; the watercolour has a new background in colour.
+- LoRA 1.0 keeps the picture and holds the edit back: a little frost and the sunset sky stays, a pale pink coat, the
+  watercolour only washed out.
+- LoRA 0.5 does both: night and snow on the same coast and lighthouse, a red coat with the rest unchanged, a light
+  watercolour on the same photo.
+
+Checked in the test app afterwards with the new option "Keep the picture" (the helper at 0.5): the three 4B pictures
+are pixel for pixel those of the run above, 108 s each, peak 10.0-10.1 GB, planned 12.9 GB (the helper's 1.7 GB
+counted). 9B: 216 s, 12.0 GB (planned 12.6), the note that the LoRA is made for 4B, edited without it. The first job
+waited 28 minutes between the engine's start and loading the model (every earlier run: 3-60 s); the cause is open,
+the system log shows no disk errors; the denoising itself took 108 s.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,

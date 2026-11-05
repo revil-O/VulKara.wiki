@@ -22,6 +22,11 @@ wird.
   und braucht mehr Speicher: Mit vier Bildern dauert ein Schritt 3,5- bis 4-mal so lange wie mit einem (20 bis 23
   Minuten pro Bearbeitung bei 1024 px auf einem M2), auf ComfyUI mit etwa 5 GB mehr Speicher, auf MLX mit etwa 2 GB
   mehr.
+- **Bild beibehalten (FLUX.2 [klein] 4B)**: ändert nur, was der Prompt verlangt, und behält den Rest: dieselbe Küste
+  in einer verschneiten Nacht, ein roter Mantel, sonst nichts geändert. Ohne die Option malt klein das Bild neu (eine
+  andere Küste, ein anderer Hintergrund). Ein starker Stilwechsel fällt schwächer aus (ein Aquarell aus einem Foto
+  bleibt nah am Foto). Dafür dient die Konsistenz-LoRA von lrzjason mit halber Stärke (Apache-2.0, 0,4 GB, beim
+  ersten Mal geladen); zuerst aus. Etwa 0,3 GB mehr Speicher; 9B bearbeitet ohne sie.
 - Das Ergebnis hat die Proportionen des Bildes. Für eine andere Größe aktiviere **Eigene Größe statt der Proportionen
   des Bildes**.
 - Alle anderen Einstellungen funktionieren wie bei [Text zu Bild](Text-zu-Bild-de#3-text-zu-bild).

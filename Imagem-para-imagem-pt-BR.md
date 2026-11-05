@@ -20,6 +20,11 @@ Transforma uma imagem existente numa nova: outra estação do ano, outro estilo,
   com o vestido de <image_2>*). Cada imagem a mais deixa os passos mais longos e usa mais memória: com quatro imagens
   um passo leva de 3,5 a 4 vezes mais que com uma (de 20 a 23 minutos por edição a 1024 px em um M2), no ComfyUI com
   cerca de 5 GB a mais de memória, no MLX com cerca de 2 GB a mais.
+- **Manter a imagem (FLUX.2 [klein] 4B)**: muda só o que o prompt pede e mantém o resto: a mesma costa numa noite
+  de neve, um casaco vermelho sem nenhuma outra mudança. Sem a opção, o klein pinta a imagem de novo (outra costa,
+  outro fundo). Uma mudança forte de estilo fica mais leve (uma aquarela a partir de uma foto fica perto da foto). Usa
+  a LoRA de consistência de lrzjason com metade da força (Apache-2.0, 0,4 GB, baixada no primeiro uso); desligada no
+  início. Cerca de 0,3 GB a mais de memória; o 9B edita sem ela.
 - O resultado tem as proporções da imagem. Para um tamanho diferente, marque **Tamanho próprio em vez das proporções da
   imagem**.
 - Todos os outros ajustes funcionam como em [Texto para imagem](Texto-para-imagem-pt-BR#3-texto-para-imagem).
