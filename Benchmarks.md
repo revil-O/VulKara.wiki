@@ -1882,8 +1882,37 @@ Seen:
 Checked in the test app afterwards with the new option "Keep the picture" (the helper at 0.5): the three 4B pictures
 are pixel for pixel those of the run above, 108 s each, peak 10.0-10.1 GB, planned 12.9 GB (the helper's 1.7 GB
 counted). 9B: 216 s, 12.0 GB (planned 12.6), the note that the LoRA is made for 4B, edited without it. The first job
-waited 28 minutes between the engine's start and loading the model (every earlier run: 3-60 s); the cause is open,
-the system log shows no disk errors; the denoising itself took 108 s.
+waited 28 minutes between the engine's start and loading the model (every earlier run: 3-60 s): macOS asked on
+the Mac mini's screen for the removable volume (7bj); the denoising itself took 108 s.
+
+## 7bj. Security updates checked on the Mac mini M4 16 GB (2026-11-05, test DMG)
+
+Electron 44.5.1 → 44.10.2 (Chromium 152.0.7977.169); in all three runtimes certifi 2026.10.23, filelock 4.2.9,
+setuptools 84.2.1, in Diffusers and ComfyUI Pillow 12.3.0 → 13.0.0 (CHANGELOG, *Security updates*). One job per
+engine and family, the same seed, first with Electron 44.10.2 on the old runtimes, then on the new ones (the test DMG
+brought the Mac mini's runtimes to the new lock at its first start: 4, 3 and 4 packages, 2 s each):
+
+| Job | old runtimes: time, peak | new runtimes: time, peak | planned |
+| --- | --- | --- | --- |
+| SD 1.5 (DreamShaper 8), 512², 20 steps | 34 s, 3.8 GB | 32 s, 3.8 GB | 3.6 GB |
+| Z-Image Turbo, 1024², 8 steps | 195 s, 12.0 GB | 192 s, 12.0 GB | 11.9 GB |
+| FLUX.2 [klein] 4B, 1024², 4 steps | 72 s, 7.0 GB | 71 s, 7.0 GB | 9.9 GB |
+| klein 4B, Image to image, Keep the picture | 119 s, 10.1 GB | 118 s, 10.1 GB | 12.9 GB |
+| klein 4B, Restore repair with the consistency LoRA | 120 s, 10.8 GB | 117 s, 10.9 GB | 12.9 GB |
+| FLUX 3 Image Klein (MLX, 8 bit), 1024², 4 steps | 74 s, 10.8 GB | 73 s, 10.6 GB | 10.0 GB |
+| FLUX.1 [schnell] 8 bit GGUF, streamed, 1024², 4 steps | 339 s, 15.9 GB | 258 s, 15.9 GB | 12.0 GB |
+
+All pictures are fine; seven pages (Start, Models, Hardware, Settings, Image to image, Restore, Licences) look as
+before. A fetch from the page to the internet stays blocked (as meant).
+
+Found, not changed: FLUX.1 [schnell] 8 bit streamed takes 15.9 GB against 12.0 planned on 16 GB (and reads 105 GB
+from the disk per picture); release todo.
+
+The test machine: each ad-hoc signed test build is a new app to macOS, and the first start waits for the question
+about files on the removable volume (2TB_FangX) on the Mac mini's screen, at 0 % CPU: 28 min at 18:16, 2.5 min at
+19:16, 6 min at 20:25; the permission's entry in the TCC database was written in the same second the engine or the
+runtime installation went on. Test builds are signed with one fixed self-signed identity since; the next new build
+started without the question (engine after 25 s). Released builds (Developer ID) keep their identity anyway.
 
 ## 8. Earlier references (from the user guide and the changelog)
 
