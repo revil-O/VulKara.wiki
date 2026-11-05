@@ -1783,6 +1783,24 @@ make room for a new prompt. Through the engine on the Mac mini, three jobs (the 
 quantization of T5): peak 10.9–11.0 GB, under the budget of 12; a cached prompt needs neither. How long reloading the
 transformer takes per new prompt is not measured yet. FLUX.1 Fill is in the recommended models now.
 
+## 7bg. Fibo 2.0 Edit Turbo on MLX, Mac mini M4 16 GB: where an edit takes its memory (2026-11-05)
+
+Masked edits on MLX peaked at 13.1–13.8 GB on the Mac mini (7bf, first round) against a plan of 11.5; the M2 measured
+11.0–11.1 for the same jobs (7aj). Through the app's MLX engine, 1024², 4 steps, seed 7, the footprint sampled per
+phase of mflux's run:
+
+| Job | Whole | prompt encoded | denoising | VAE decode |
+| --- | --- | --- | --- | --- |
+| masked edit (add a seagull) | 250 s | 8.7 GB | 13.2 GB | 10.8 GB |
+| masked edit (replace the fox) | 248 s | 8.8 GB | 13.2 GB | 10.8 GB |
+| edit without a mask (a snowy night) | 252 s | 8.9 GB | 13.4 GB | 10.9 GB |
+| text to image | 123 s | – | 10.5 GB | 10.7 GB |
+
+The peak lies in the steps of an edit, masked or not: the picture to edit goes along as context tokens (twice the
+tokens, twice the time per step); the prompt with its picture and the decode stay low. On the M4 that costs 2.9 GB
+above text to image, on the M2 0.2. The plan counts it now for every edit on MLX (`edit_gb`), so the job notes when
+less memory is free than that; how the steps could take less on the M4 is open.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
