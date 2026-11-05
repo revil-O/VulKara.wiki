@@ -1804,6 +1804,44 @@ above text to image, on the M2 0.2. The plan counts it now for every edit on MLX
 less memory is free than that; how the steps could take less on the M4 is open. In the test app afterwards: the
 masked edit planned at 14.4 GB, measured 13.5 GB, 250 s.
 
+## 7bh. Restore's repair with a consistency LoRA, Mac mini M4 16 GB (2026-11-05, test DMG)
+
+A helper for Restore: lrzjason's consistency LoRAs for FLUX.2 [klein] (huggingface.co/lrzjason/Consistance_Edit_Lora,
+Apache-2.0; `f2k_4B_consist_20260314` 368 MB and `f2k_9B_lcs_consist_20260415` 332 MB, made for the Base models
+against drift while editing). Restore's repair (repair only, size kept, 4 steps, seed 7, LoRA at 1.0) on three cases:
+the AI-made photo of two women (832 × 1024, made old: sepia, half size, grain, JPEG 35, five scratches, dust, a
+stain) with the damage painted and without a mask (the whole photo), and the lighthouse with painted scratches (7bf).
+LM Studio held 6.9 GB on the Mac mini during the run (the user's, left running).
+
+Both files fail in the app: they name 20 (4B) and 32 (9B) of their layers `lora.down/up` and the rest `lora_A/B`;
+diffusers' reader takes one naming per file, so 80 % / 77 % of the layers found their place and the job was refused.
+Measured with copies renamed to `lora_A/B` only (all layers found).
+
+| | 4B | 4B + LoRA | 9B | 9B + LoRA |
+| --- | --- | --- | --- | --- |
+| Women, painted damage: time, peak | 141 s, 9.7 GB | 129 s, 11.7 GB | 289 s, 13.0 GB | 271 s, 14.7 GB |
+| Women, whole photo: time, peak | 108 s, 10.6 GB | 111 s, 11.7 GB | 221 s, 12.5 GB | 251 s, 14.9 GB |
+| Lighthouse, painted scratches: time, peak | 112 s, 9.5 GB | 116 s, 11.7 GB | 227 s, 12.5 GB | 256 s, 14.8 GB |
+| Planned | 9.5 GB | 9.5 GB | 9.8 GB | 9.8 GB |
+| Guard (whole photo): change in the picture | 3.0 % | 4.1 % | 4.3 % | 3.8 % |
+| Women vs the clean picture, PSNR whole / faces (painted) | 23.6 / 25.1 | 23.1 / 25.1 | 23.8 / 25.1 | 23.4 / 25.1 |
+| Women vs the clean picture, PSNR whole / faces (whole photo) | 18.5 / 18.9 | 15.6 / 14.7 | 18.6 / 17.8 | 16.5 / 15.0 |
+
+(The damaged input: 20.5 / 25.1. PSNR on luminance with the levels matched outside the damage.)
+
+Seen at full size:
+- Lighthouse: without the LoRA both models left the scratches as light streaks; with it 4B removed them entirely and
+  9B left one faint streak.
+- Women, painted: all four removed the scratches and the stain; no difference to see.
+- Women, whole photo: 9B without the LoRA coloured the sepia photo (red bricks, green hedge) despite the rule "do not
+  colorize it"; with the LoRA it stayed sepia. 4B stayed sepia either way; with the LoRA it left a few dust specks and
+  moved the picture a little (the lower PSNR of both LoRA runs is mostly that shift).
+- All results passed the guard rails; none was refused.
+
+Memory: the plan of every FLUX.2 [klein] edit with a picture is too low. The picture goes along as reference tokens;
+the plan counts that only for inpainting with a mask (`engine.py`, `inpaint_reference`), Restore hands the generation
+no mask: 9B 12.5–13.0 GB against 9.8 planned, 4B up to 10.6 against 9.5. The LoRA adds another 1.1–2.2 GB.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
