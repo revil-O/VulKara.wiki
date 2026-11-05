@@ -469,7 +469,10 @@ them); `_face_points` moves them into a preview's part and the result's scale. A
 (`_preview_box`; "auto": around the largest face) into `<pictures>/.previews` (`preview_x…_y…_w…_h…_id.png`, the
 page crops the same part of the original for `CompareSlider`), at most 12 kept, never in the history
 (`ipc.ts` `finished`). The helper `codeformer` (kind `faces`) downloads both files from GitHub at fixed SHA-256
-(`restore.FACE_FILES`). Choices and numbers: docs/MEASUREMENTS.md, section 4 (*Restore: faces and soft detail*).
+(`restore.FACE_FILES`). With `consistency` on and a FLUX.2 [klein] 4B model (`registry.model_variant`) the repair
+takes the helper `klein4b_consistency` (kind `lora`, pinned in helper_pins.json) as a resolved LoRA through
+`generate(job, helper_loras)`, with its measured `plan_gb` in the memory plan (MEASUREMENTS 7bh); other models repair
+without it and get a note. Choices and numbers: docs/MEASUREMENTS.md, section 4 (*Restore: faces and soft detail*).
 
 ## Export as one file
 

@@ -1842,6 +1842,20 @@ Memory: the plan of every FLUX.2 [klein] edit with a picture is too low. The pic
 the plan counts that only for inpainting with a mask (`engine.py`, `inpaint_reference`), Restore hands the generation
 no mask: 9B 12.5–13.0 GB against 9.8 planned, 4B up to 10.6 against 9.5. The LoRA adds another 1.1–2.2 GB.
 
+Checked in the test app afterwards (same day, test DMG, nothing else running on the Mac mini; the original LoRA file,
+fetched as the helper on first use; option "Consistency LoRA" in Restore; repair only, 4 steps, seed 7):
+
+| | Time | Peak | Planned | Guard |
+| --- | --- | --- | --- | --- |
+| Lighthouse, 4B, option on | 130 s | 10.8 GB | 12.9 GB | 0.1 % |
+| Women, painted, 4B, option on | 116 s | 11.7 GB | 12.9 GB | 0.2 % |
+| Lighthouse, 4B, option off | 105 s | 9.6 GB | 11.2 GB | 0.1 % |
+| Lighthouse, 9B, option on (repairs without it) | 238 s | 12.5 GB | 12.6 GB | 0.2 % |
+
+The mixed file loads whole now (no refusal); 9B shows the note that the LoRA is made for 4B. The pictures match the
+first run: with the option 4B removes the lighthouse scratches entirely, without it they stay as streaks; the women stay
+sepia with scratches, dust and stain gone. The plans now lie above every peak.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
