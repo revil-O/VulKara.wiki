@@ -1929,6 +1929,40 @@ about files on the removable volume (2TB_FangX) on the Mac mini's screen, at 0 %
 runtime installation went on. Test builds are signed with one fixed self-signed identity since; the next new build
 started without the question (engine after 25 s). Released builds (Developer ID) keep their identity anyway.
 
+## 7bk. Quanto against GGUF for the denoiser, Mac mini M4 16 GB (2026-11-05/06)
+
+Diffusers' Quanto backend "is deprecated and will be removed in version 1.0.0" (its docs); VulKara quantizes the
+denoiser through it (Transformers' Quanto, for the text encoders, has no such note). The candidate with no new
+package: GGUF, written once tensor by tensor (`convert_gguf`, the diffusers names kept, which diffusers' single-file
+loader takes without converting). A probe script with the app's runtime (Python 3.11.18, diffusers 0.41, torch
+2.14.1), one process per variant, prompt encoded once before, 1024², seed 7, everything held on the GPU (so the peaks
+are higher than in the app and compare only with each other). Z-Image's 16 bit (12 GB) swapped on 16 GB (5 GB swap
+at 5 % CPU, stopped): its reference picture is from the M2 (24 GB); the same GGUF Q8_0 on the M2 and the M4 differ
+by 37.8 dB, the share of the chip.
+
+| FLUX.2 [klein] 4B, 4 steps | load | s/step | peak | read | to 16 bit |
+| --- | --- | --- | --- | --- | --- |
+| 16 bit | 11.6 s | 10.6 | 14.5 GB | 5.2 GB | – |
+| Quanto 8 bit | 26.1 s | 11.2 | 13.9 GB | 7.8 GB | 29.8 dB |
+| GGUF Q8_0 (4.12 GB, 43 s to write) | 7.4 s | 11.4 | 13.5 GB | 4.0 GB | 36.2 dB |
+| Quanto 4 bit | 24.9 s | 12.0 | 10.4 GB | 7.7 GB | 20.1 dB |
+| GGUF Q4_0 (2.18 GB, 8 s) | 3.7 s | 12.5 | 9.6 GB | 2.4 GB | 22.0 dB |
+
+| Z-Image Turbo, 8 steps | load | s/step | peak | read | to 16 bit (M2) |
+| --- | --- | --- | --- | --- | --- |
+| Quanto 8 bit | 89.9 s | 19.3 | 13.7 GB | 23.5 GB | 31.8 dB |
+| GGUF Q8_0 (6.54 GB, 108 s to write) | 13.2 s | 19.2 | 12.5 GB | 6.5 GB | 25.3 dB |
+| Quanto 4 bit | 91.4 s | 20.3 | 11.4 GB | 23.4 GB | 22.9 dB |
+| GGUF Q4_0 (3.47 GB, 102 s) | 6.7 s | 21.0 | 10.2 GB | 3.7 GB | 21.5 dB |
+
+(16 bit on the M2: 38.8 s/step, 20.0 GB; GGUF Q8_0 there 39.8 s/step, 14.9 GB, 25.4 dB.)
+
+GGUF takes 0.4–1.3 GB less and loads in a fraction of the time (written once; Quanto quantizes from 16 bit at every
+load here, the app keeps a quantized cache), and is as fast per step at 8 bit, 3–4 % slower at 4 bit. Its pictures
+are closer to 16 bit for klein and further for Z-Image; at full size all are the same fox, the 4 bit ones with
+moved details. Quality is no reason against either; the open questions for a switch are the text encoders
+(Transformers' Quanto stays) and models without a single-file mapping in diffusers.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
