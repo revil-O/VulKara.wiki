@@ -1963,6 +1963,31 @@ are closer to 16 bit for klein and further for Z-Image; at full size all are the
 moved details. Quality is no reason against either; the open questions for a switch are the text encoders
 (Transformers' Quanto stays) and models without a single-file mapping in diffusers.
 
+## 7bl. The denoiser as a GGUF copy in the app, Mac mini M4 16 GB (2026-11-06, test DMG)
+
+After 7bk the Diffusers engine writes a quantized denoiser once as GGUF (Q8_0/Q4_0, `gguf_cache.py`) instead of
+quantizing it with Diffusers' Quanto backend; ControlNets in 8 bit are quantized by optimum-quanto itself. Every family
+with a quantized denoiser on the Mac mini, through the app (Text to image on klein 4B and Z-Image runs on MLX here and
+does not touch it). The second run of a model, from the copy; the first one wrote it:
+
+| Job | copy | first run (writes the copy) | s/step | peak (plan), from the copy | with Quanto before |
+| --- | --- | --- | --- | --- | --- |
+| klein 4B, Keep the picture (LoRA) | Q8_0, 4.12 GB | 354 s (copy 46 s) | 108 s per picture | 12.6 GB (12.9), MLX still held 5.4 GB | 108 s, 10.1 GB (7bi) |
+| klein 9B, 768 px, 4 steps | Q4_0, 5.11 GB | 237 s (copy about 2 min) | 17.6 | 9.0 GB (9.8) | 17.0, 9.0 GB (7be) |
+| FLUX.1 dev + Turbo-Alpha, 8 steps | Q4_0 | 449 s | 30.2 | 10.9 GB (10.9) | about 32, 9.6 GB (7be) |
+| SD 3.5 Medium, 10 steps | Q8_0, 2.63 GB | 394 s | 8.0 | 4.8 GB (10.4) | – |
+| Qwen-Image 2.1, 8 steps, guidance 1 | Q8_0, 7.56 GB | 562 s (guidance 4) | 21.5 | 12.3 GB (11.9) | 43.9 (7bd, other settings) |
+| Juggernaut XL + ControlNet Canny, 8 bit ControlNet | – | 165 s | 6.0 | 11.2 GB (11.5) | 5.97, 11.6 GB (7bc) |
+
+Qwen-Image 2.1 with guidance 4 (two passes per step, 42.8–42.9 s/step, 11.4–12.4 GB) gave a blur at 8 steps; with its
+own guidance 1 the fox is right: the setting of the test, not the copy (all 297 tensors within 0.4 % of the source,
+none missing, the names taken as they are). A new prompt on Qwen-Image costs 31 s (435 against 404 s): the text encoder
+in its stage, then the denoiser's copy loaded again. 4 bit for "auto" in place of that would save part of those 31 s
+of 435 at 20–22 dB instead of 30–36 (7bk): left as it is. The first SD 3.5 run failed in the first test build: the
+converter had packed its position table (`pos_embed`, a buffer) to 8 bit, which was not unpacked again; now only
+weights are packed and buffers are unpacked too. Writing a copy took about as long as Quanto's one-time quantizing
+(klein 9B in 4 bit about 2 min, as in 7be). The old Quanto copies of the denoisers were removed on the way.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,

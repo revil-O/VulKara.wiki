@@ -71,6 +71,12 @@ VulKara has to work on a Mac mini M4 with 16 GB, not only on the 24 GB developme
 - A **stop** belongs to the job read before it: the command reader clears it when the next job is read, never when a
   job starts (a stop sent while an engine starts or loads would be lost).
 - LoRA loading must work on quantized models (quanto keeps `x.weight._data`): `_plain_weight_names` in `engine.py`.
+- A denoiser in 8 or 4 bit (Diffusers runtime) is a GGUF copy written once in a process of its own (`gguf_cache.py`,
+  `quantize_once.py` kind `gguf`, Q8_0/Q4_0 tensor by tensor from the shards, the diffusers names kept) and loaded like an
+  imported GGUF model; Diffusers' Quanto backend goes with version 1.0 (MEASUREMENTS 7bk). Text encoders stay with
+  Transformers' Quanto (`quant_cache.py`), ControlNets in 8 bit are quantized by optimum-quanto itself (kind
+  `controlnet`, Union/FLUX/SD3 ControlNets do not load as a single file). Writing the copy removes the component's old
+  Quanto cache.
 - New architectures and LoRA formats are tested with real headers (fixtures) and, before they are called supported,
   with a real picture; until then the docs say *not yet tried with a real picture*.
 
