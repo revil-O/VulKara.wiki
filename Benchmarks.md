@@ -1988,6 +1988,51 @@ converter had packed its position table (`pos_embed`, a buffer) to 8 bit, which 
 weights are packed and buffers are unpacked too. Writing a copy took about as long as Quanto's one-time quantizing
 (klein 9B in 4 bit about 2 min, as in 7be). The old Quanto copies of the denoisers were removed on the way.
 
+## 7bm. FLUX.1 [schnell] 8 bit GGUF: streamed in 16 bit or a 4 bit copy in memory, and NetaYume's plan (2026-11-06)
+
+The 8 bit file (12 GB) does not fit a 16 GB plan whole, so the engine streams its transformer from the SSD, unpacked to
+16 bit (`stream_cache`, 22 GB): every step reads it again, 98–106 GB per picture, 248–339 s, peak 15.9 GB against a
+plan of 12.0 (7bj). A probe (runtime of the app, everything on the GPU, prompt encoded before, 1024², 4 steps, seed 7)
+with the file written once as Q4_0 (6.7 GB, 63–74 s from the Q8_0 file, tensor by tensor):
+
+| | load | s/step | picture | read | peak (probe) |
+| --- | --- | --- | --- | --- | --- |
+| Q4_0 copy in memory | 13.2–13.7 s | 27.2 | 112 s | 6.7 GB | 14.0–14.5 GB |
+| the Q8_0 file whole (swaps on 16 GB) | 74.4 s | 38.3 | 156 s | 41.0 GB | 18.6 GB |
+
+The 4 bit picture is the same fox (21.0 dB to the 8 bit one). In the app FLUX.1 dev's 4 bit copy took 10.9 GB (7bl);
+streamed in 16 bit the plan of the blocks in flight is below what they take (15.9 against 12.0), which a 4 bit copy
+in memory avoids. Open: the 4 bit copy in the app.
+
+NetaYume v4 on ComfyUI took 10.7 GB against a plan of 8.9 (7bj): the plan counts the text encoder dropped after the
+prompt, and ComfyUI drops it only when less than the memory kept free is left (`--cache-ram`, 4 GB on 16 GB). On an
+otherwise empty Mac mini it keeps it (under the budget of 12); with 8 GB wired it used 8.7 GB (7ae). Not a fault.
+
+## 7bn. Picture to prompt on the Mac mini M4 16 GB (2026-11-06)
+
+Florence-2 base and large (florence-community, MIT, transformers' own class) with `<MORE_DETAILED_CAPTION>` (3 beams),
+Qwen3-VL 2B Instruct (Apache-2.0) asked for "one paragraph prompt for an image generator: subject, setting, light,
+colours, style, camera", 16 bit on MPS, three pictures (the two women, the lighthouse, a fox):
+
+| Model | files | load | per picture | peak |
+| --- | --- | --- | --- | --- |
+| Florence-2 base | 0.46 GB | 2.3 s | 1.0–3.7 s | 2.2 GB |
+| Florence-2 large | 1.55 GB | 1.9 s | 2.4–3.1 s | 4.2 GB |
+| Qwen3-VL 2B | 4.26 GB | 3.8 s | 8.4–9.4 s | 7.7 GB |
+
+Both Florence-2 sizes describe a third woman "in the middle" of the two and put the floral pattern on the wrong
+clothes; their texts read as descriptions ("The image is a photograph of …"). Qwen3-VL 2B gets the two women and their
+clothes right and writes prompt-like text with light, colours and camera; it called the hedge of the black and white
+photo "dark green", and 200 tokens cut its texts mid-sentence. In 8 bit it would take about half the memory (not
+measured).
+
+## 7bo. Fibo 2.0's edit on the M4 and the M2: attention (2026-11-06)
+
+7bg left open why a Fibo 2.0 edit on MLX takes 2.9 GB above text to image on the M4 and 0.2 on the M2. Twice the tokens
+would need 3.8 GB if the attention scores were materialised (24 heads, 9216 tokens, 16 bit). `mx.fast.scaled_dot_product_attention`
+of that size (MLX 0.32.4) takes no memory beyond its inputs on either Mac (bfloat16 and float16): the fused kernel runs
+on both. The cause lies elsewhere and stays open.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
