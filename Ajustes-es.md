@@ -168,6 +168,12 @@ Cortafuegos).
 Los prompts, las imágenes y las rutas nunca salen del Mac, y los informes de uso de las bibliotecas (Hugging Face,
 diffusers, transformers) están desactivados.
 
+Lo que VulKara descarga de internet, y cuándo: **Hugging Face** y **Civitai** cuando buscas, instalas o actualizas un
+modelo, una LoRA o un modelo auxiliar (Civitai también para la búsqueda por suma de comprobación de abajo, si está
+activada); **GitHub** para la comprobación diaria de actualizaciones de la app y sus entornos y para descargas como uv,
+ComfyUI y los modelos de caras de Restaurar; **PyPI** cuando se instala o actualiza un entorno. Cada uno de ellos ve la
+dirección IP del Mac y lo que se descarga; no se envía ningún prompt, imagen ni ruta, y VulKara no tiene telemetría.
+
 Las páginas de la app solo ven las imágenes de las propias carpetas de VulKara (imágenes, modelos, LoRAs), las imágenes
 del historial y las que tú mismo le has dado, elegidas en un diálogo o soltadas sobre un campo. Las demás imágenes del
 Mac quedan fuera de su alcance, también para el código que pudiera colarse en una página. Una imagen usada antes sigue

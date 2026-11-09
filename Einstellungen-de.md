@@ -166,6 +166,12 @@ Wenn die URL auf dem Remote-Gerät nicht geöffnet werden kann, erlaube in macOS
 Prompts, Bilder und Pfade verlassen den Mac nie, und die Nutzungsberichte der Bibliotheken (Hugging Face, diffusers,
 transformers) sind abgeschaltet.
 
+Was VulKara aus dem Internet holt, und wann: **Hugging Face** und **Civitai**, wenn du ein Modell, eine LoRA oder ein
+Hilfsmodell suchst, installierst oder aktualisierst (Civitai auch für die Prüfsummen-Suche unten, wenn eingeschaltet);
+**GitHub** für die tägliche Update-Prüfung der App und ihrer Laufzeiten und für Downloads wie uv, ComfyUI und die
+Gesichtsmodelle von Restaurieren; **PyPI**, wenn eine Laufzeit installiert oder aktualisiert wird. Jeder dieser Dienste sieht
+die IP-Adresse des Macs und was geholt wird; kein Prompt, Bild oder Pfad wird gesendet, und VulKara hat keine Telemetrie.
+
 Die Seiten der App sehen nur Bilder in VulKaras eigenen Ordnern (Bilder, Modelle, LoRAs), die Bilder des Verlaufs und
 die, die du ihr selbst gegeben hast, in einem Dialog ausgewählt oder auf ein Feld gezogen. Andere Bilder auf dem Mac
 bleiben außer Reichweite, auch für Code, der vielleicht in eine Seite eingeschleust wird. Ein schon einmal verwendetes

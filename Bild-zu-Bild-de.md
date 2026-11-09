@@ -27,6 +27,12 @@ wird.
   andere Küste, ein anderer Hintergrund). Ein starker Stilwechsel fällt schwächer aus (ein Aquarell aus einem Foto
   bleibt nah am Foto). Dafür dient die Konsistenz-LoRA von lrzjason mit halber Stärke (Apache-2.0, 0,4 GB, beim
   ersten Mal geladen); zuerst aus. Etwa 0,3 GB mehr Speicher; 9B bearbeitet ohne sie.
+- **Prompt aus Bild**: schreibt einen Prompt für das gewählte Bild: Motiv, Umgebung, Licht, Farben, Stil und Kamera in
+  einem englischen Absatz, den du vor dem Erstellen ändern kannst. Das macht Qwen3-VL 2B (Qwen, Apache-2.0) auf diesem
+  Mac, auf einem Mac mini M4 in etwa 15 s; es wird einmal geladen (4,1 GB), das geladene Bildmodell wird dafür
+  freigegeben, und der Knopf wartet, während ein Auftrag läuft. Ein Prompt, der schon im Feld steht, wird erst nach
+  einer Rückfrage ersetzt. Die Farben eines Schwarzweißfotos sind geraten (eine graue Hecke nannte es dunkelgrün).
+  Nicht in der Fern-Weboberfläche.
 - Das Ergebnis hat die Proportionen des Bildes. Für eine andere Größe aktiviere **Eigene Größe statt der Proportionen
   des Bildes**.
 - Alle anderen Einstellungen funktionieren wie bei [Text zu Bild](Text-zu-Bild-de#3-text-zu-bild).

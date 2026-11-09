@@ -23,3 +23,7 @@ einen Neustart hinweg.
 - Wenn der letzte wartende Auftrag fertig ist, spielt der Mac einen kurzen Ton. Das lässt sich unter Einstellungen →
   Inhalte → *Signalton abspielen, wenn die Warteschlange abgearbeitet wurde* ausschalten.
 - Während ein LoRA trainiert wird, startet kein Auftrag.
+- Das Schließen des Fensters hält die Aufträge nicht an: VulKara läuft mit seinem Symbol in der Menüleiste weiter (der
+  laufende Auftrag, sein Fortschritt und wie viele warten; **VulKara öffnen**, **Monitor**, **Einstellungen**).
+  **VulKara beenden** (⌘Q oder im Menü des Symbols) beendet es samt Engines; ist der Fernzugriff an, bleibt die
+  Fern-Weboberfläche bis dahin erreichbar, und das Menü des Symbols sagt es. **Einstellungen …** im App-Menü hat ⌘, .

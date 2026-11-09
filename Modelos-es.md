@@ -215,6 +215,8 @@ Qué ocurre al importar:
   historial lo muestran como *Nota*. Krea 2, que solo ejecuta MLX, libera su codificador de texto tras leer el prompt en
   un Mac pequeño: cabe en 16 GB, y un prompt nuevo vuelve a cargar el modelo. Eso tarda unos 12 segundos, ya que el
   modelo de 4 bits se guarda una vez a su lado (`mlx_q4` en la carpeta del modelo, unos 9 GB) en el primer inicio, si hay
-  espacio en el disco.
+  espacio en el disco. Z-Image, ERNIE-Image y FLUX.2 [klein] con MLX se guardan igual en su primer inicio (`mlx_q8` o
+  `mlx_q4`; Z-Image Turbo de 8 bits unos 10 GB, klein 4B 4,3 GB): los inicios siguientes solo leen eso (Z-Image Turbo
+  en un Mac mini M4: 10 en lugar de 30 GB, la primera imagen 188 en lugar de 214 segundos).
 
   ![Nota en el historial: creada con Diffusers en lugar de MLX](images/screenshots/es/history_note.jpg)

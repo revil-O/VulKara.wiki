@@ -2033,6 +2033,280 @@ would need 3.8 GB if the attention scores were materialised (24 heads, 9216 toke
 of that size (MLX 0.32.4) takes no memory beyond its inputs on either Mac (bfloat16 and float16): the fused kernel runs
 on both. The cause lies elsewhere and stays open.
 
+## 7bp. FLUX.1 [schnell] 8 bit GGUF streamed: the peak is the one-time unpacking, done again when the compute type flips (2026-11-06, Mac mini M4 16 GB, test DMG)
+
+Through the app (queue taken, no other job on the Mac mini; 1024², 4 steps, a new prompt each), the engine's
+footprint sampled every 2 s and `VK_STREAM_PROFILE=1`:
+
+| Run | what happened before denoising | picture | job | peak (plan 12.0) | swap |
+| --- | --- | --- | --- | --- | --- |
+| first | the GGUF file unpacked into the stream cache again (16:27:20–16:29:01) | 147 s | 466 s | 14.2 GB | up to 6.7 GB |
+| second | the cache used as it is | 122 s | 138 s | 9.0 GB | unchanged |
+
+Denoising streamed takes 9.2 GB in both, under the plan; each picture reads 80.9 GB of blocks (3.4 GB/s, 20 %
+waiting for the SSD when nothing else reads). The peak of 7bj and 7bm (15.9 GB, 248–339 s) was the unpacking, not the
+blocks in flight: Diffusers reads the whole 12.7 GB GGUF file into memory (`tensor.data.copy()` in
+`load_gguf_checkpoint`) before the blocks are written one by one. It ran again because the stream cache is kept per
+compute type and the engine's check whether bfloat16 is slow flips on the M4: its logs say "fast" and "slow" on the
+same days (2026-11-05: one of each, 2026-11-06: two "fast", one "slow"), a timing of ten 1024×2048 matmuls against a
+limit of 1.3. Every flip unpacks the cache again (and computes the next pictures in the other type). Steady, the
+streamed picture takes 122 s against 112 s for a 4 bit copy in memory (7bm).
+
+After the fix (the unpacking reads the GGUF file memory-mapped, the bfloat16 check timed once and kept; the cache's
+marker removed to unpack it again): unpacking 17:17:31–17:18:46, the engine at 4.9 GB at most, swap unchanged (2.4
+GB); the blocks are byte for byte those of the copying read (flux1-dev Q4_K_S on the Mac mini, under the queue: 58
+files the same, 3.2 GB instead of 8.8, 53 s instead of 58). Two pictures: 9.2 / 8.9 GB (plan 12.0), 270 s with the unpacking, 162 s without, 139 s
+for the picture itself (bfloat16, timed "fast" and kept).
+
+## 7bq. Fibo 2.0 Edit Turbo on the M4: where the edit's extra memory lies (2026-11-06, Mac mini M4 16 GB, test DMG)
+
+Through the app (queue taken, 1024², 4 steps, seed 7, the engine sampled every 2 s): text to image 129 s, peak 10.95
+GB (plan 11.5), MLX's own peak 10.2 GB; the edit of the lighthouse ("Make it a snowy winter night") 248 s, peak 13.41
+GB (plan 14.4), MLX's peak 14.6 GB, swap 2.4 → 5.6 GB. Both load the model again for the job (8.8 GB in use, the text
+encoder loaded only to encode). The edit's footprint stays at about 11 GB through its steps (text to image about 10);
+its peak is one short rise to 13 GB right before the first step. A probe with mflux alone (text encoder kept, one
+step) splits the parts: encoding the picture to edit takes +3.9 GB in one piece and +1.9 GB in the tiles the engine
+uses on 16 GB (so not the cause), a step of the edit +1.6 GB above what is held, the same with every block evaluated
+on its own (no graph held over). Left as the likely cause: the prompt is encoded with the picture (Fibo's text encoder
+sees it) while the transformer is in memory; not measured yet.
+
+Measured with mflux alone (the engine's order: all but the text encoder read at load, the text encoder dropped
+before the loop; 1024², 2 steps, seed 7, queue taken, no okAI job): as the engine runs it 123 s, MLX's peak 2.0 GB
+encoding the picture, 10.1 / 10.2 GB in the steps, 10.3 GB decoding, swap 2.0 → 1.9 GB; with the prompt evaluated
+and the text encoder dropped right after it 123 s, 5.3 GB for the prompt, then the same 2.0 / 10.1 / 10.2 / 10.3 GB.
+So the late prompt costs nothing: evaluated lazily inside the first step, the dropped text encoder's weights come in
+and go again as they are used. The suspected cause is ruled out, and mflux alone does not reach the app's 14.6 GB.
+A first run of the same probe right after an okAI job (swap 5.6 GB used at its start) ended in Metal's
+"Insufficient Memory"; the app's own measurement above also started with 2.4 GB in swap. The app measured again
+on a quiet Mac (queue taken, no okAI job, swap 1.9 GB at the start, same picture, 4 steps, seed 7): 252 s, 55 s a
+step, peak 13.53 GB (plan 14.4), MLX's peak 14.6 GB again, swap 1.85 → 4.75 GB within 8 s of the first step, back to
+2.3 GB a minute later. So the rise is the app's, not okAI's. The probe differs in one point: its loop over the model's
+attributes read nothing at load (an mlx Module keeps its parts as items; "loaded 0.0 GB"), so the transformer came in
+lazily inside the first step, after the prompt; the engine reads the transformer at load (8.8 GB in use) and the
+staged text encoder then comes in on top of it for the prompt, inside the first step. A corrected probe (the parts read as the
+engine does, 4 steps, queue taken, swap 2.1 GB) splits it: in the engine's order, but the picture to edit evaluated as
+soon as it is encoded, load 13 s, 232 s, MLX's peak 10.7 GB encoding the picture, 10.3/10.4 GB in the steps and the
+decode, swap 2.06 → 2.22 GB; with the prompt evaluated and the text encoder dropped before the rest is read, 244 s,
+5.5 GB for the prompt, 10.8 / 10.3 GB, the same. So the order of prompt and transformer does not matter; what lifts
+the app to 14.6 GB is that nothing is evaluated before the loop: the picture's encoding (VAE in tiles), the lazy
+prompt and the first step run as one graph. Evaluating the encoded picture on its own looked enough (−3.9 GB, same time),
+but in the app it was not: with it the test app still peaked at 13.21 GB (MLX 14.2 GB, 254 s, swap 2.0 → 5.1 GB). A
+probe through the engine's own _generate_fibo2 (source copy, 4 steps, three runs) finds the peak before the loop:
+MLX 14.2 GB up to the encoded picture, then 10.4 / 10.3 GB in the steps, the same with keep_encodings switched off and
+with Progress not evaluating (245–250 s each). Fibo's prompt of an edit is encoded with the picture by the text
+encoder and evaluated there, with the transformer already read: 8.8 + about 5.5 GB. The probe above with the prompt
+first and the rest read after it peaked at 10.8 GB.
+In the test app that order (prompt evaluated, text encoder dropped, then the rest read) changed nothing: 259 s, peak
+13.25 GB (MLX 14.3 GB), swap 2.3 → 5.7 GB. The reason the probes stayed lower: they set mflux's TilingConfig
+themselves, while the engine's low_ram() leaves Fibo untiled, because mflux marks the FLUX.2 VAE Fibo uses as
+supports_implicit_tiling = False (each tile has its own GroupNorm statistics, which shifts colour between tiles). So
+the app encodes the picture to edit in one piece, +3.9 GB (probe 1), next to the transformer: 8.8 + 3.9 + the
+activations. The tiled numbers of the probes (10.7 GB) are not a fair target for the app: they would cost colour
+seams.
+
+## 7br. Picture to prompt: Qwen3-VL 2B in 16 and 8 bit on the Mac mini M4 16 GB (2026-11-07)
+
+Qwen/Qwen3-VL-2B-Instruct (Apache-2.0, revision 8964489, SHA256 checked) in the diffusers runtime (transformers
+5.18.0, MPS), asked for "one paragraph that an image generator can use as its prompt … the subject, the setting, the
+light, the colours, the style and the camera", greedy, at most 300 new tokens, four pictures (the sepia photo of two
+women, the lighthouse, a fox, the same two women in black and white); queue taken, swap 0.2 → 0.5 GB:
+
+| Weights | load | per picture | tokens | peak footprint |
+| --- | --- | --- | --- | --- |
+| bfloat16 | 7.4 s | 7.8–11.7 s | 156–212 | 5.30 GB |
+| int8 (optimum-quanto qint8, bf16 activations) | 10.4 s | 54.0–63.7 s | 159–190 | 5.58 GB |
+
+8 bit saves only 1 GB at load (4.07 against 5.07 GB) and not at the peak, and is 5–6 times slower (quanto's int8
+matmul on MPS); 16 bit stays. Every text ended on its own before 300 tokens (200 cut them in 7bn). Both describe the
+two women, their clothes and the pose right in both photos; both still call the hedge of the black and white photo
+"dark green", and the sepia one adds a "red brick wall". The texts read as prompts (light, colours, style, camera).
+
+## 7bs. Phase 3: the recommended models, five runs each, against the target (2026-11-08, Mac mini M4 16 GB, test DMG)
+
+Target (agreed 2026-11-06): the measured footprint at most 10 % above the app's plan, swap added at most 2 GB, five
+runs per model. Test DMG 0.7.11 25b4894+ (built 2026-11-07 18:06), Hardware → Benchmark over CDP, the model's own
+settings, 1024² (DreamShaper 512²), the benchmark prompt and seed. One model per queue lock (~/mini-queue): the test
+app started under the lock and quit before it was freed; 30 s free between two models. 13 models, one per runtime and
+plan kind (plans/BENCHMARK_PHASE3.md); the first seven ran 12:23–13:55, the other six 14:17–18:29.
+
+| Model | Precision | Steps | s/step | First picture | Pictures 2–5 | Peak (first / 2–5) | Plan | Over plan | Swap added (max) | Target |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DreamShaper-8 | unet 16 bit | 25 | 0.51 | 24 s | 14–14 s | 3.80 / 3.78–3.79 GB | 3.6 GB | +6 % | 0.00 GB | met |
+| Juggernaut-XL-v7 | unet 16 bit | 35 | 3.87 | 165 s | 140–140 s | 8.91 / 8.72–8.76 GB | 9.4 GB | -5 % | 2.03 GB | **missed** |
+| FLUX.2-klein-4B | transformer 4 bit, text encoder 4 bit | 4 | 11.13 | 76 s | 50–50 s | 6.85 / 6.85–6.85 GB | 9.9 GB | -31 % | 0.00 GB | met |
+| Z-Image-Turbo | transformer 8 bit, text encoder 8 bit | 9 | 17.49 | 214 s | 162–162 s | 12.03 / 8.87–8.87 GB | 11.9 GB | +1 % | 2.80 GB | **missed** |
+| Anima-Turbo | transformer 16 bit, text encoder 16 bit | 10 | 5.94 | 98 s | 62–85 s | 9.36 / 9.42–9.99 GB | 9.1 GB | +10 % | 0.00 GB | met |
+| SD3.5-Medium-repaired | transformer 8 bit, text encoder 3 8 bit | 40 | 8.10 | 365 s | 324–329 s | 9.72 / 5.94–5.94 GB | 10.4 GB | -7 % | 2.94 GB | **missed** |
+| FLUX-3-Image-Klein-MLX-8bit | transformer 8 bit, text encoder 8 bit | 16 | 13.21 | 235 s | 216–218 s | 10.36 / 10.55–10.63 GB | 10 GB | +6 % | 0.63 GB | met |
+| Fibo-2.0-Edit-Turbo-MLX | transformer 8 bit, text encoder 8 bit | 4 | 24.63 | 129 s | 124–132 s | 10.94 / 10.83–11.02 GB | 11.5 GB | -4 % | 1.61 GB | met |
+| ERNIE-Image-Turbo | transformer 4 bit, text encoder 4 bit | 8 | 28.47 | 273 s | 232–235 s | 10.11 / 8.73–8.73 GB | 11.2 GB | -10 % | 0.42 GB | met |
+| FLUX.2-klein-9B | transformer 4 bit, text encoder 8 bit | 4 | 27.52 | 174 s | 116–116 s | 11.41 / 8.96–9.01 GB | 9.8 GB | +16 % | 4.35 GB | **missed** |
+| FLUX.1-schnell-Q8 | transformer 16 bit, streamed from the SSD, text encoder 2 8 bit | 4 | 29.25 | 134 s | 122–122 s | 8.92 / 8.91–8.93 GB | 12 GB | -26 % | 0.00 GB | met |
+| NetaYume-Lumina-v4 | transformer 16 bit, text encoder 16 bit | 45 | 14.06 | 688 s | 677–680 s | 10.43 / 10.51–10.51 GB | 8.9 GB | +18 % | 2.39 GB | **missed** |
+| GonzaLomo-Chroma | transformer 16 bit, streamed from the SSD, text encoder 8 bit | 30 | 53.66 | 1744 s | 1611–1623 s | 9.46 / 8.92–9.32 GB | 11.5 GB | -18 % | 2.29 GB | **missed** |
+
+Swap added per run: Juggernaut 2.03 / 0 / 0 / 0 / 0, Z-Image 2.80 / 0 …, SD 3.5 2.94 / 0 …, klein 9B 4.35 / 0 …,
+Chroma 2.29 / 0 …, NetaYume 2.22 / 2.39 / 2.07 / 1.78 / 1.85 GB. Swap in use at the start of a run stayed between 0.4
+and 1.4 GB.
+
+Result: 7 of 13 meet the target in all five runs (DreamShaper, klein 4B, Anima, FLUX 3 Klein, Fibo MLX, ERNIE,
+FLUX.1 schnell Q8). Five miss it only with the first picture, the one that loads the model: Juggernaut, Z-Image,
+SD 3.5 and Chroma by the swap (2.0–2.9 GB), klein 9B by both (11.41 GB, +16 %, 4.35 GB swap); pictures 2–5 of these
+stay inside the plan with no swap. NetaYume misses it in every run: 10.4–10.5 GB against a plan of 8.9 (+17–18 %),
+swap 1.8–2.4 GB, the same as 7bj (10.7 GB). The times per picture spread by less than 2 % after the first one
+(Anima 62–85 s the exception), so five runs are enough to compare builds.
+
+Queue state per model (owner of the lock before the run, other projects' processes before and after, from 14:17 on):
+the lock was always held by the measurement itself; no okAI or LmAI job ran during any run. LM Studio was open at the
+start of DreamShaper (idle), closed for all others. During Chroma an okAI job (LmAI-test/monitor/p1.command) queued
+at 16:35 and waited on the lock without load; it started at 18:29:46, after the lock was freed (the count "others=3"
+after Chroma is its waiting shell and tee). An LmAI job is scheduled for 2026-11-09 02:00 through the same lock.
+FLUX 3 Klein's queue state after the run was taken at 14:15 (the first script stopped after the run; owner unchanged,
+nothing else ran).
+
+## 7bt. Phase 3 after the approved changes: before and after (2026-11-09, Mac mini M4 16 GB, test DMG)
+
+Changes (approved 2026-11-08): the MLX engine saves the quantized model of Z-Image, ERNIE-Image and FLUX.2 [klein]
+(`mlx_q<bits>`, as for Krea 2 and Ideogram 4); ComfyUI encodes with VulKara's node VulKaraEncodeAndFree, which frees
+the text encoder before the sampler, when the plan counts it staged (SHARED, a picture, no LoRAs, no prompt padding,
+not Fibo); Hardware → Benchmark has *New prompt per picture*. Test DMG 0.7.11 fc4da6a (built 2026-11-08 19:19); the
+tests on the mini passed first (typecheck, vitest 398, i18n, clean, pytest 485 + 18 skipped). Same conditions as 7bs:
+one model per queue lock, model defaults, 1024², the benchmark prompt and seed, five pictures. First pass 2026-11-09
+03:09–03:34 and 06:41–10:31 (paused for an LmAI job), second pass 11:45–12:42. No other project's job ran during a
+run (others=0, apart from NetaYume same prompt: 3 waiting shells of a queued okAI job); LM Studio closed throughout.
+Raw data: plans/bench/2026-11-08_phase3_after.jsonl and 2026-11-09_phase3_cold.jsonl.
+
+| Model | Case | First picture before → after | Peak first before → after | Swap first before → after | Pictures 2–5 before → after | Peak 2–5 before → after | Swap 2–5 after | Target |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| FLUX.2-klein-4B | MLX, from mlx_q4 (2nd pass) | 76 → 62 s, 14.9 → 4.2 GB read | 6.85 → 6.91 GB | 0 → 0 | 50 → 51 s | 6.85 → 6.91 GB | 0 | met |
+| Z-Image-Turbo | MLX, from mlx_q8 (2nd pass) | 214 → 188 s, 30.5 → 10.1 GB read | 12.03 → 11.69 GB | 2.80 → 2.71 GB | 162 → 165 s | 8.87 → 8.89 GB | 0 | **missed** by the first picture's swap |
+| ERNIE-Image-Turbo | MLX, from mlx_q4 (2nd pass) | 273 → 252 s, 21.6 → 6.2 GB read | 10.11 → 8.97 GB | 0.42 → 0 | 232–235 → 238 s | 8.73 → 8.87–8.98 GB | 0 | met |
+| NetaYume-Lumina-v4 | ComfyUI, same prompt | 688 → 692 s | 10.43 → 9.22 GB | 2.22 → 0 | 677–680 → 683–684 s | 10.51 → 9.18–9.22 GB | ≤ 0.25 GB | **met** (plan 8.9, +4 %) |
+| NetaYume-Lumina-v4 | ComfyUI, new prompt per picture | – → 692 s | – → 9.22 GB | – → 0 | – → 683–687 s | – → 9.21–9.22 GB | ≤ 0.38 GB | met |
+| Anima-Turbo | ComfyUI, same prompt | 98 → 100 s | 9.36 → 8.63 GB | 0 → 0 | 62–85 → 64–87 s | 9.42–9.99 → 8.06–10.02 GB | 0 | met (+10 %, at the limit as in 7bs) |
+| Anima-Turbo | ComfyUI, new prompt per picture | – → 101 s | – → 9.78 GB | – → 0 | – → 63–86 s | – → 8.70–10.01 GB | 0 | met (+10 %) |
+| FLUX.2-klein-9B | Diffusers, same prompt | 174 → 140 s | 11.41 → 10.13 GB | 4.35 → 0 | 116 → 116 s | 8.96–9.01 → 8.99–9.04 GB | 0 | met, see below |
+| FLUX.2-klein-9B | Diffusers, new prompt per picture | – → 172 s | – → 11.64 GB | – → 4.33 GB | – → 165–169 s | – → 8.98–12.41 GB | 3.59–5.34 GB | **missed** in every picture |
+
+The first pass wrote `mlx_q4`/`mlx_q8` during its first picture (Z-Image Turbo 10 GB in 16 s, klein 4B 4.3 GB): its
+first pictures (klein 4B 80.5 s, Z-Image 228.5 s, ERNIE 281.5 s) were that one-time cost; the table takes the first
+picture of the second pass, the first start reading only the saved files. Disk: 4.3 + 10 GB + ERNIE's mlx_q4 more.
+
+NetaYume: the picture at the same prompt and seed is identical pixel for pixel before (CLIPLoader, 2026-11-08 15:26) and
+after (VulKaraEncodeAndFree, 2026-11-09 08:37). ComfyUI still reads about 10 GB per picture: it drops the model after
+each picture below --cache-ram, unchanged.
+
+FLUX.2 [klein] 9B: the first pass's better first picture was not a change of ours: its encodings came from the prompt
+cache on disk (log: "prompt embeddings from the prompt cache"), filled by 7bs, so the text encoder never loaded; in
+7bs it did. With a new prompt per picture (the real case for a user) every picture loads the text encoder (Qwen3 8B,
+8 bit, 34–37 s, about 14.5 GB read per picture) and misses the target: peak up to 12.41 GB against 9.8 planned
+(+27 %), 3.6–5.3 GB swap per picture, 165–172 s instead of 116 s. The footprint sampled every second
+(~/vk_test/klein9b_probe_fresh.log on the mini): while the text encoder loads the engine grows to 10–11 GB and the swap
+jumps by up to 3 GB; after it is freed the engine drops to 2–3.5 GB, loads the transformer and then holds 11–12 GB
+while generating, where the same prompt holds 9.0 GB. Why 2–3 GB more stay while generating after a text encoder load
+is open (not measured further).
+
+Result against the target: NetaYume now meets it in every run (was +17–18 % and 2.4 GB swap); ERNIE's first picture
+no longer swaps; klein 4B, Z-Image and ERNIE load 13–26 s faster from a third of the data. Still missed: Z-Image's
+first picture by its swap (2.71 GB): the saved model loads transformer and text encoder together (engine log "after
+loaded: 11.0 GB in use", MLX peak 12.0 GB in the first picture) and frees the text encoder only before denoising,
+although the encodings came from the prompt cache; and klein 9B whenever the prompt is new, which 7bs did not show (its pictures 2–5 reused the prompt).
+
+## 7bu. Z-Image without its text encoder, klein 9B probe (2026-11-09, Mac mini M4 16 GB, test DMG 8aaf6c1)
+
+Approved after 7bt: (A) the MLX engine no longer reads the text encoder of a staged model (Z-Image, Krea 2, Ideogram 4)
+when the prompt's encodings are in the prompt cache on disk (the weights stay lazy until materialize, which now
+skips it; a new prompt loads the model again, as after a freed text encoder); (B) a probe for FLUX.2 [klein] 9B: the
+Diffusers engine logs what PyTorch and Metal hold after the text encoder is freed, after the denoiser is loaded and
+after each picture (and empties Metal's cache once more after loading the denoiser). Tests on the mini first (typecheck,
+vitest 398, i18n, clean, pytest 485 + 18 skipped), then one model per lock, 13:07–13:37, others=0, LM Studio closed.
+Raw data: plans/bench/2026-11-09_phase3_fix.jsonl.
+
+| Model | Case | First picture | Peak first | Swap first | Pictures 2–5 | Peak 2–5 | Swap 2–5 | Target |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Z-Image-Turbo | MLX, mlx_q8, prompt cached | 214 (7bs) → 188 (7bt) → 180.5 s | 12.03 → 11.69 → 8.97 GB | 2.80 → 2.71 → 0 GB | 165 s | 8.91–8.97 GB | 0 | **met** |
+| FLUX.2-klein-9B | Diffusers, new prompt per picture | 172 → 175 s | 11.64 → 11.76 GB | 4.33 → 5.32 GB | 164–169 s | 12.41–12.42 GB | 4.5–5.2 GB | missed |
+
+Z-Image's log: "text encoder not read (prompt encoded before)", 6.7 GB in use after loading (11.0 before), 6.5 GB read
+from disk instead of 10.1.
+
+klein 9B, engine log per picture (the same in all five): after the text encoder is freed 0.2 GB in tensors, Metal held
+11.4 GB and still 2.4 GB once its cache was emptied (1.3 GB at the first picture); after the transformer loaded 5.3 GB
+in tensors, 5.6 GB held by Metal. The process footprint at the same times (sampled every second): 3.9 GB right after
+the text encoder (Metal 1.3 GB, so about 2.6 GB outside Metal), 9.3–9.7 GB after the transformer (Metal 5.6 GB, about
+4 GB outside), 11 GB while generating. With the same prompt (7bt) it holds 9.0 GB while generating. So the 2–3 GB that
+stay after a new prompt are memory of the process outside Metal's tensors: about 1–2 GB that Metal keeps although
+empty_cache ran, the rest CPU memory left from loading the text encoder (Qwen3 8B, 8 bit, about 8.7 GB read per
+picture). Which allocation holds the CPU part is open. Emptying Metal's cache after loading the transformer changed
+nothing (5.6 GB before and after).
+
+## 7bv. Diffusers with a new prompt: the cause, two attempts that did not help, the GGUF denoiser read mapped (2026-11-09, Mac mini M4 16 GB)
+
+Follow-up of 7bu (FLUX.2 [klein] 9B missed the target with a new prompt per picture). Each step measured on the mini
+through the queue lock, tests passed first each time; raw data plans/bench/2026-11-09_phase3_{b2,b1,c}.jsonl, the
+probe plans/bench/reload_probe.py.
+
+1. **Heap given back** (malloc_zone_pressure_relief after the text encoder, the denoiser and each picture): 0.0 GB
+   given back each time, klein 9B unchanged (peak 11.4–12.4 GB, swap 2.8–5.2 GB). Taken out again.
+2. **Text encoder in a short process of its own** (the embeddings handed over through the prompt cache; its whole
+   memory goes back when it ends): klein 9B peak 11.8–12.1 GB, swap 4.0–5.1 GB, 166–174 s, the same as without.
+   The footprint showed why: the engine held 0.7 GB while the other process encoded, and 10–11 GB again while
+   generating once it had loaded the transformer. Taken out again.
+3. **Probe, the denoiser alone** (the engine's LoadedModel: load, then the transformer out and in three times, no
+   text encoder). After loading the 4 bit GGUF copy of klein 9B's transformer the process held 8.8 GB with 5.6 GB in
+   Metal, and kept 8.8 GB with the transformer out again (Metal 0.2 GB, no CPU tensor or numpy array alive, malloc gave
+   back 0.0 GB). `footprint` at that point: 3.2 GB MALLOC_LARGE, 2.2 GB IOAccelerator. diffusers 0.41 reads a GGUF file
+   with a copy of every tensor (`load_gguf_checkpoint`: `torch.from_numpy(tensor.data.copy())`); read as views of the
+   mapped file instead (streaming._gguf_mapped, used for unpacking since 7bp) the process held 5.75 GB after loading
+   and fell back to 0.7–2.7 GB with the transformer out.
+4. **Change kept (2102d25): every GGUF denoiser copy loads mapped.** Measured with a new prompt per picture:
+
+| Model | Peak before (B1 build) → after | Swap per picture before → after | Time per picture before → after | Generating (engine, sampled) |
+| --- | --- | --- | --- | --- |
+| FLUX.2-klein-9B | 11.78–12.05 → 11.41–12.42 GB | 3.99–5.13 → 3.92–5.40 GB | 166–174 → 158–170 s | 11–12 → 10 GB |
+| SD3.5-Medium-repaired | 11.08–11.12 → 9.72–10.77 GB | 3.97–4.61 → 3.48–4.14 GB | 364–375 → 359–373 s | – |
+
+The pictures came out as before (looked at: klein 9B and SD 3.5, full picture). klein 9B is about 6 s faster per
+picture and holds about 1–2 GB less while generating; SD 3.5's peak is now inside its plan (10.4 GB, at most +4 %).
+What stays: loading the text encoder for a new prompt. Qwen3 8B in 8 bit (klein 9B) alone took the separate process
+to 11 GB (step 2), more than the 9.8 GB the plan counts for the stage, and macOS swapped while it loaded (3.6–6 GB in
+use for a few seconds, then back to about 1.7 GB). This is the peak the benchmark shows for klein 9B; with the same
+prompt (encodings from the prompt cache) klein 9B meets the target (7bt). Not changed further in Phase 3: the plan's
+count of the text encoder stage and how its 8 bit copy loads are a separate task (plans/RELEASE_TODO.md).
+
+## 7bw. The staged text encoder of FLUX.2 [klein] 9B: three ways to load its 8 bit copy (2026-11-09, Mac mini M4 16 GB)
+
+Probe plans/bench/te_probe.py (the engine's LoadedModel, the text encoder pipeline as encode() loads it, two new
+prompts, footprint sampled every 0.05 s), one run per way through the queue lock:
+
+| Way | Load | Peak | Tensors / Metal loaded | Left in the process once freed |
+| --- | --- | --- | --- | --- |
+| today: load_file into CPU memory, requantize on the CPU, then to the GPU | 26–27 s | 11.17 GB | 9.50 / 10.08 GB | 4.90–4.92 GB (Metal 0.08) |
+| the file read as views of a copy-on-write mapping | 32–39 s | 11.16 GB | 9.50 / 10.08 GB | 4.91–4.92 GB |
+| load_file and requantize straight on the GPU | 245–248 s | 20.51–20.56 GB | 9.50 / 13.43 GB | 2.83–5.91 GB |
+
+Qwen3 8B in 8 bit holds 9.5 GB of tensors itself, so the stage peaks at about 11 GB on any way (the plan counts 9.8 for
+the whole stage). The 4.9 GB left after freeing do not come from reading the file (mapped, the same is left): they
+stay from rebuilding the model with optimum-quanto on the CPU. That library is deprecated in diffusers (removed with
+1.0, plans/RELEASE_TODO.md); replacing it for text encoders is the place to fix this. Nothing changed in the app.
+
+## 7bx. Fibo 2.0 Edit (MLX) on 16 GB: the transformer read after the text encoder and the picture (2026-11-09, Mac mini M4)
+
+The idea deferred in 7bq, tried (b9f76b7): staged, the transformer stays lazy at loading and DropTextEncoder reads it
+once the text encoder is dropped; the encoded picture to edit is evaluated at once (mflux left it lazy, computed only
+at the first step beside the transformer). Hardware → Benchmark over CDP with an input picture
+(plans/bench/bench_edit.mjs): Fibo-2.0-Edit-Turbo-MLX, 4 steps, guidance 1, "the same place on a snowy winter evening",
+seeds 11-13, one model per queue lock, others=0; before with the test DMG of 4fa5185, after with b9f76b7.
+
+| | Engine peak | Swap added | Time per picture | App peak |
+| --- | --- | --- | --- | --- |
+| before | 13.53–13.56 GB | 2.76–3.29 GB | 253–258 s | 12.9–13.9 GB |
+| after | 11.02–11.05 GB | 1.60–1.96 GB | 254–274 s | 11.2–11.9 GB |
+
+The pictures are identical pixel for pixel (all three seeds). The plan (14.4 GB) still counts the old peak; the
+engine now stays 3.4 GB under it, and the swap is inside the target (at most 2 GB). The MLX log after a picture:
+8.8 GB in use, peak 10.3 GB.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,

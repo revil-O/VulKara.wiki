@@ -22,3 +22,7 @@ volta, assim como uma tela ou uma pose. Cada página de geração também lembra
 - Quando a última tarefa em espera termina, o Mac toca um som curto. Você pode desativar isso em Ajustes → Conteúdo →
   *Tocar um som quando a fila terminar*.
 - Nenhuma tarefa começa enquanto uma LoRA está em treinamento.
+- Fechar a janela não para as tarefas: o VulKara continua rodando com seu ícone na barra de menus (a tarefa em
+  andamento, o progresso e quantas aguardam; **Abrir VulKara**, **Monitor**, **Ajustes**). **Sair do VulKara** (⌘Q, ou
+  no menu do ícone) encerra o app e seus motores; com o acesso remoto ligado, a interface web remota continua
+  acessível até lá, e o menu do ícone avisa. **Ajustes…** no menu do app tem ⌘, .

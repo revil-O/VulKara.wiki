@@ -24,6 +24,11 @@ Turns an existing picture into a new one: another season, another style, a sketc
   another background). A strong change of style comes out lighter (a watercolour from a photo stays close to the
   photo). It uses lrzjason's consistency LoRA at half strength (Apache-2.0, 0.4 GB, downloaded once on first use);
   off at first. About 0.3 GB more memory; 9B edits without it.
+- **Prompt from picture**: writes a prompt for the chosen picture: subject, setting, light, colours, style and camera
+  in one English paragraph, to change before you create. Qwen3-VL 2B (Qwen, Apache-2.0) does it on this Mac, in about
+  15 s on a Mac mini M4; it is downloaded once (4.1 GB), the loaded picture model is freed for it, and the button
+  waits while a job runs. A prompt already in the field is replaced only after a question. The colours of a
+  black-and-white photo are its guess (it called a grey hedge dark green). Not in the remote web UI.
 - The result has the proportions of the picture. For a different size, tick **Own size instead of the picture's
   proportions**.
 - All other settings work as in [Text to image](Text-to-image#3-text-to-image).

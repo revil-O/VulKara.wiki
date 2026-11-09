@@ -159,6 +159,12 @@ Firewall).
 Prompts, imagens e caminhos nunca saem do Mac, e os relatórios de uso das bibliotecas (Hugging Face, diffusers,
 transformers) ficam desativados.
 
+O que o VulKara baixa da internet, e quando: **Hugging Face** e **Civitai** quando você procura, instala ou atualiza um
+modelo, uma LoRA ou um modelo auxiliar (Civitai também para a busca pelo checksum abaixo, se estiver ligada); **GitHub**
+para a verificação diária de atualizações do app e dos seus ambientes e para downloads como uv, ComfyUI e os modelos de
+rosto do Restaurar; **PyPI** quando um ambiente é instalado ou atualizado. Cada um deles vê o endereço IP do Mac e o que
+é baixado; nenhum prompt, imagem ou caminho é enviado, e o VulKara não tem telemetria.
+
 As páginas do app só veem imagens nas pastas do próprio VulKara (imagens, modelos, LoRAs), as imagens do histórico e as
 que você mesmo entregou a ele, escolhidas em um diálogo ou soltas em um campo. As outras imagens do Mac ficam fora de
 alcance, inclusive para código que possa ser contrabandeado para uma página. Uma imagem já usada continua disponível;

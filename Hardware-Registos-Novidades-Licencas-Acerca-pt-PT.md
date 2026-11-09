@@ -10,7 +10,9 @@
   área de transferência, para um relatório de erro.
   **Benchmark** mede um modelo neste Mac: escolha o modelo, um tamanho (o dele, 512, 768 ou 1024 px) e de uma a três
   imagens, depois **Medir**. As imagens passam pela fila com os passos, a orientação e o sampler do modelo e o mesmo
-  prompt e a mesma seed para todos os modelos; a primeira também carrega o modelo. A tabela mostra os segundos por
+  prompt e a mesma seed para todos os modelos; a primeira também carrega o modelo. **Prompt novo por imagem** acrescenta um número ao prompt de cada imagem, para
+  que cada uma codifique o seu prompt como um prompt alterado; sem isto, as imagens depois da primeira tiram o prompt
+  codificado da cache. A tabela mostra os segundos por
   passo, a imagem inteira (a primeira com o carregamento), a memória máxima do VulKara com os seus motores (como o macOS
   a conta, com o que a GPU ocupa) e do sistema e o swap que a
   imagem adicionou (destacado a partir de 0,5 GB: a memória ficou curta e cada passo fica mais lento), e numa coluna própria as
@@ -27,6 +29,13 @@
   tabela Markdown com o chip e a respetiva memória. Cada medição indica a versão da app e o estado do código com que foi
   compilada (commit, + com alterações não confirmadas, hora da compilação), para que medições de versões diferentes não
   se misturem. As imagens ficam no histórico.
+  **Monitor** (menu da app VulKara → Monitor, ou o ícone do VulKara na barra de menus) abre uma janela pequena com o
+  trabalho em curso: modelo, tamanho, passos, progresso, segundos por passo, tempo restante e a memória do VulKara com
+  os seus motores (com a parte da GPU) comparada com o plano de memória do próprio trabalho, com o pico e o swap
+  adicionado. No Mac em que as medições foram feitas (Mac mini M4, 16 GB) compara também o tempo por imagem e o pico
+  com os números medidos do modelo (docs/MEASUREMENTS.md), só com as definições padrão. Verde fica abaixo, laranja mais
+  de 10 % acima, vermelho mais de 25 %; entre trabalhos nada é comparado. Abaixo: CPU e GPU deste Mac com os últimos
+  minutos, memória, swap e a cache de streaming do SSD.
 
 - **Registos**: o que os motores e instaladores comunicam, cada linha com data e hora. As transferências concluídas
   mostram tamanho e velocidade. **Copiar tudo** copia as linhas desta sessão tal como estão. Cada arranque do VulKara

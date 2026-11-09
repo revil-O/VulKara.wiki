@@ -10,7 +10,9 @@
   report.
   **Benchmark** measures one model on this Mac: choose it, a size (its own, 512, 768 or 1024 px) and one to three
   pictures, then **Measure**. The pictures run through the queue with the model's own steps, guidance and sampler and
-  the same prompt and seed for every model; the first one also loads the model. The table shows the seconds per step, the
+  the same prompt and seed for every model; the first one also loads the model. **New prompt per picture** adds a number to the prompt of each picture, so
+  every one encodes its prompt as a changed prompt does; without it the pictures after the first take the encoded
+  prompt from the cache. The table shows the seconds per step, the
   whole picture (the first one with loading), the most memory VulKara with its engines (as macOS counts it, with what
   the GPU holds) and the system used, and the swap the picture
   added (marked from 0.5 GB: memory ran short and every step is slower), and in a column of its own the
@@ -25,6 +27,13 @@
   the job bar) stops all pictures of the benchmark; stopped runs leave the list, as they measured nothing whole. **Copy as table** puts the runs on the clipboard as a Markdown table with the chip and its
   memory. Each run notes the app version and the code state it was built from (commit, + for uncommitted changes, build
   time), so runs of different versions stay apart. The pictures are kept in the history.
+  **Monitor** (app menu VulKara → Monitor, or the VulKara icon in the menu bar) opens a small window with the running
+  job: model, size, steps, progress, seconds per step, time left, and the memory VulKara and its engines hold (with
+  the GPU's share) against the job's own memory plan, with its peak and the swap it added. On the Mac the measurements
+  were made on (Mac mini M4, 16 GB) it also compares the time per picture and the peak with the measured figures of the
+  model (docs/MEASUREMENTS.md), at its standard settings only. Green is under it, orange more than 10 % over it, red
+  more than 25 %; between jobs nothing is compared. Below: this Mac's CPU and GPU with the last minutes, memory, swap
+  and the SSD streaming cache.
 
 - **Logs**: what the engines and installers report, each line with date and time. Finished downloads show their size
   and speed. **Copy all** copies the lines of this session as they are. Every start of VulKara writes a log file

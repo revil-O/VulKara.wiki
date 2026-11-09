@@ -11,7 +11,9 @@
   todo en el portapapeles, para un informe de error.
   **Benchmark** mide un modelo en este Mac: elige el modelo, un tamaño (el suyo, 512, 768 o 1024 px) y de una a tres
   imágenes, y pulsa **Medir**. Las imágenes pasan por la cola con los pasos, la guía y el sampler del modelo y el mismo
-  prompt y la misma semilla para todos los modelos; la primera también carga el modelo. La tabla muestra los segundos por
+  prompt y la misma semilla para todos los modelos; la primera también carga el modelo. **Prompt nuevo por imagen** añade un número al prompt de cada imagen, para que
+  cada una codifique su prompt como lo hace un prompt cambiado; sin esto, las imágenes después de la primera toman el
+  prompt codificado de la caché. La tabla muestra los segundos por
   paso, la imagen entera (la primera con la carga), la memoria máxima de VulKara con sus motores (como la cuenta macOS,
   con lo que ocupa la GPU) y del sistema y el swap que
   añadió la imagen (resaltado desde 0,5 GB: faltó memoria y cada paso es más lento), y en una columna propia las
@@ -28,6 +30,13 @@
   y su memoria. Cada medición indica la versión de la app y el estado del código con que se compiló (commit, + con
   cambios sin confirmar, hora de compilación), así se distinguen las mediciones de versiones distintas. Las imágenes se
   guardan en el historial.
+  **Monitor** (menú de la app VulKara → Monitor, o el icono de VulKara en la barra de menús) abre una ventana pequeña
+  con el trabajo en curso: modelo, tamaño, pasos, progreso, segundos por paso, tiempo restante y la memoria de VulKara
+  con sus motores (con la parte de la GPU) frente al plan de memoria del propio trabajo, con su máximo y el swap
+  añadido. En el Mac donde se hicieron las mediciones (Mac mini M4, 16 GB) compara además el tiempo por imagen y el
+  máximo con las cifras medidas del modelo (docs/MEASUREMENTS.md), solo con sus ajustes estándar. Verde está por debajo,
+  naranja más de un 10 % por encima, rojo más de un 25 %; entre trabajos no se compara nada. Debajo: CPU y GPU de este
+  Mac con los últimos minutos, memoria, swap y la caché de streaming SSD.
 
 - **Registros**: lo que informan los motores y los instaladores, cada línea con fecha y hora. Las descargas terminadas
   muestran su tamaño y su velocidad. **Copiar todo** copia las líneas de esta sesión tal como están. Cada inicio de

@@ -219,6 +219,8 @@ Was beim Import passiert:
   der Verlauf zeigen es als *Hinweis*. Krea 2, das nur MLX ausführt, gibt auf einem kleinen Mac seinen Text-Encoder
   nach dem Lesen des Prompts frei: So passt es in 16 GB, und ein neuer Prompt lädt das Modell erneut. Das dauert etwa
   12 Sekunden, da das 4-Bit-Modell beim ersten Start einmal daneben gespeichert wird (`mlx_q4` im Ordner des Modells,
-  etwa 9 GB), wenn die Festplatte Platz hat.
+  etwa 9 GB), wenn die Festplatte Platz hat. Z-Image, ERNIE-Image und FLUX.2 [klein] mit MLX werden beim ersten Start
+  genauso gespeichert (`mlx_q8` oder `mlx_q4`; Z-Image Turbo 8 Bit etwa 10 GB, klein 4B 4,3 GB); spätere Starts lesen
+  nur noch das (Z-Image Turbo auf einem Mac mini M4: 10 statt 30 GB, das erste Bild 188 statt 214 Sekunden).
 
   ![Hinweis im Verlauf: mit Diffusers statt MLX erstellt](images/screenshots/de/history_note.jpg)

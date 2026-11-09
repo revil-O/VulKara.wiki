@@ -22,3 +22,7 @@ lienzo o una pose. Cada página de generación recuerda además sus ajustes tras
 - Cuando termina la última tarea en espera, el Mac reproduce un sonido corto. Puedes desactivarlo en Ajustes →
   Contenido → *Reproducir un sonido cuando la cola esté terminada*.
 - Ninguna tarea empieza mientras se entrena una LoRA.
+- Cerrar la ventana no detiene las tareas: VulKara sigue en marcha con su icono en la barra de menús (la tarea en
+  curso, su progreso y cuántas esperan; **Abrir VulKara**, **Monitor**, **Ajustes**). **Salir de VulKara** (⌘Q, o en el
+  menú del icono) lo cierra junto con sus motores; con el acceso remoto activado, la interfaz web remota sigue
+  accesible hasta entonces, y el menú del icono lo indica. **Ajustes…** en el menú de la app tiene ⌘, .

@@ -156,6 +156,12 @@ opened on the remote device, allow incoming connections for VulKara in macOS (Sy
 Prompts, pictures and paths never leave the Mac, and the usage reports of the libraries (Hugging Face, diffusers,
 transformers) are switched off.
 
+What VulKara fetches from the internet, and when: **Hugging Face** and **Civitai** when you find, install or update a
+model, LoRA or helper model (Civitai also for the checksum lookup below, if switched on); **GitHub** for the daily
+update check of the app and its runtimes and for downloads such as uv, ComfyUI and the face models of Restore; **PyPI**
+when a runtime is installed or updated. Each of them sees the Mac's IP address and what is fetched; no prompt, picture
+or path is sent, and VulKara has no telemetry.
+
 The app's pages only see pictures in VulKara's own folders (pictures, models, LoRAs), the pictures of the history
 and the ones you gave it yourself, chosen in a dialog or dropped onto a field. Other pictures on the Mac stay out of
 reach, also for code that might be smuggled into a page. A picture used before stays available; one that was never

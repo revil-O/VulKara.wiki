@@ -10,7 +10,9 @@
   alles in die Zwischenablage, für einen Fehlerbericht.
   **Benchmark** misst ein Modell auf diesem Mac: Modell, Größe (seine eigene, 512, 768 oder 1024 px) und ein bis drei
   Bilder wählen, dann **Messen**. Die Bilder laufen mit den Schritten, der Guidance und dem Sampler des Modells durch
-  die Warteschlange, für jedes Modell mit demselben Prompt und Seed; das erste lädt auch das Modell. Die Tabelle zeigt
+  die Warteschlange, für jedes Modell mit demselben Prompt und Seed; das erste lädt auch das Modell. **Neuer Prompt je Bild** hängt an den Prompt jedes Bildes eine Zahl an, damit
+  jedes seinen Prompt neu kodiert, wie ein geänderter Prompt; ohne das nehmen die Bilder nach dem ersten den kodierten
+  Prompt aus dem Cache. Die Tabelle zeigt
   die Sekunden pro Schritt, das ganze Bild (das erste mit Laden), den höchsten Speicher von VulKara mit seinen Engines
   (wie macOS ihn zählt, mit dem, was die GPU hält) und vom System und den Swap, den das Bild dazu brauchte (ab 0,5 GB hervorgehoben: der Speicher wurde knapp und jeder Schritt
   ist langsamer), und in einer eigenen Spalte die Abschnitte, die die Engine
@@ -27,6 +29,13 @@
   Läufe als Markdown-Tabelle mit Chip und Arbeitsspeicher in die Zwischenablage. Jeder Lauf nennt die App-Version und
   den Code-Stand, aus dem sie gebaut ist (Commit, + bei nicht eingecheckten Änderungen, Bauzeit), so bleiben Läufe
   verschiedener Versionen auseinander. Die Bilder bleiben im Verlauf.
+  **Monitor** (App-Menü VulKara → Monitor oder das VulKara-Symbol in der Menüleiste) öffnet ein kleines Fenster mit
+  dem laufenden Auftrag: Modell, Größe, Schritte, Fortschritt, Sekunden pro Schritt, Restzeit und der Speicher von
+  VulKara mit seinen Engines (mit dem Anteil der GPU) gegen den Speicherplan des Auftrags, mit Spitze und Swap dazu. Auf
+  dem Mac, auf dem gemessen wurde (Mac mini M4, 16 GB), vergleicht er außerdem Zeit pro Bild und Spitze mit den
+  Messwerten des Modells (docs/MEASUREMENTS.md), nur bei dessen Standardeinstellungen. Grün liegt darunter, Orange mehr
+  als 10 % darüber, Rot mehr als 25 %; zwischen den Aufträgen wird nichts verglichen. Darunter CPU und GPU dieses Macs
+  mit den letzten Minuten, Speicher, Swap und SSD-Streaming-Cache.
 
 - **Protokolle**: was die Engines und Installationsprogramme melden, jede Zeile mit Datum und Uhrzeit. Fertige
   Downloads zeigen ihre Größe und Geschwindigkeit. **Alles kopieren** kopiert die Zeilen dieser Sitzung, wie sie sind.

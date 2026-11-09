@@ -21,3 +21,7 @@ canvas or a pose. Each generate page also remembers its settings after a restart
 - When the last waiting job is done, the Mac plays a short sound. You can switch this off in Settings → Content →
   *Play a sound when the queue is finished*.
 - No job starts while a LoRA is training.
+- Closing the window does not stop the jobs: VulKara keeps running with its icon in the menu bar (the running job,
+  its progress and how many wait; **Open VulKara**, **Monitor**, **Settings**). **Quit VulKara** (⌘Q, or in the menu bar
+  menu) ends it and its engines; with remote access on, the remote web UI stays reachable until then, and the menu
+  bar menu says so. **Settings…** in the app menu has ⌘, .

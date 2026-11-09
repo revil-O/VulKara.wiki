@@ -202,6 +202,8 @@ What happens on import:
   **ⓘ** that shows it when the pointer is on it, and the large view and the history show it as *Note*. Krea 2, which only MLX runs, frees its text encoder
   after reading the prompt on a small Mac: it fits 16 GB, and a new prompt loads the model again. That takes about
   12 seconds, as the 4 bit model is saved once next to it (`mlx_q4` in the model's folder, about 9 GB) on the first
-  start, when the disk has room.
+  start, when the disk has room. Z-Image, ERNIE-Image and FLUX.2 [klein] on MLX are saved the same way on their first
+  start (`mlx_q8` or `mlx_q4`; Z-Image Turbo 8 bit about 10 GB, klein 4B 4.3 GB): later starts read only that
+  (Z-Image Turbo on a Mac mini M4: 10 instead of 30 GB, the first picture 188 instead of 214 seconds).
 
   ![Note in the history: made with Diffusers instead of MLX](images/screenshots/history_note.jpg)

@@ -25,6 +25,12 @@ Transforma uma imagem existente numa nova: outra estação do ano, outro estilo,
   outro fundo). Uma mudança forte de estilo fica mais leve (uma aquarela a partir de uma foto fica perto da foto). Usa
   a LoRA de consistência de lrzjason com metade da força (Apache-2.0, 0,4 GB, baixada no primeiro uso); desligada no
   início. Cerca de 0,3 GB a mais de memória; o 9B edita sem ela.
+- **Prompt a partir da imagem**: escreve um prompt para a imagem escolhida: tema, cenário, luz, cores, estilo e câmera
+  em um parágrafo em inglês, que você pode mudar antes de criar. Quem faz isso é o Qwen3-VL 2B (Qwen, Apache-2.0),
+  neste Mac, em cerca de 15 s em um Mac mini M4; ele é baixado uma vez (4,1 GB), o modelo de imagem carregado é
+  liberado para isso e o botão espera enquanto um trabalho está em andamento. Um prompt que já está no campo só é
+  substituído depois de uma pergunta. As cores de uma foto em preto e branco são um palpite (chamou uma sebe cinza de
+  verde-escura). Não está na interface web remota.
 - O resultado tem as proporções da imagem. Para um tamanho diferente, marque **Tamanho próprio em vez das proporções da
   imagem**.
 - Todos os outros ajustes funcionam como em [Texto para imagem](Texto-para-imagem-pt-BR#3-texto-para-imagem).
