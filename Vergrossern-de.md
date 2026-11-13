@@ -44,6 +44,13 @@ Linie die Lizenz, ihren Hinweis und die Quelle.
 - **Charakter** (Entrauschen): *Natürlich* bleibt nah am Foto; *Scharf* nutzt die GAN-Gewichte von SCUNet, knackiger,
   mit feiner Struktur, die dort erfunden wird, wo das Rauschen war. Scharf wird beim ersten Einsatz einmalig
   heruntergeladen (72 MB).
+- **Charakter** (Vergrößern ×4): *Standard* ist SwinIR; *Natürlich (langsam)* nutzt 4xBHI_dat2_real von Philip
+  Hofmann (CC BY 4.0), das die natürlichste Struktur erhält (Asphalt, Ziegel, Laub), aber etwa dreimal so lange braucht;
+  bei stark verrauschten Bildern kann aus dem Rauschen ein feines Gitter werden, dort ist Standard besser. Es wird beim
+  ersten Einsatz einmalig heruntergeladen (140 MB). Auf einem Mac mini mit 16 GB wurde ein Foto mit 512 px samt
+  erstem Herunterladen in etwa 24 s zu 2048 px (MEASUREMENTS 7ce).
+
+  ![Vergrößern ×4 mit Natürlich (langsam)](images/screenshots/de/enhance_natural.jpg)
 - **Vergrößern** (Werkzeuge, die vergrößern, etwa Vergrößern ×4): dieselben vorgegebenen Kacheln und derselbe Regler
   wie auf der Seite „Vergrößern“; das Ergebnis ist so viel Mal so groß wie dein Bild.
 - **Hintergrund entfernen**: *Transparent* ergibt ein PNG mit transparentem Hintergrund, *Maske* die Maske in Schwarz

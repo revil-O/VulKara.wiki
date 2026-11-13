@@ -61,6 +61,21 @@ clic en una miniatura para abrirla en la [vista grande](La-vista-grande-es#18-la
 | **LoRAs** | hasta 3 | Complementos que enseñan al modelo un estilo, una persona o un objeto, cada uno con su propio peso (−2 a 2; los botones − y + de al lado la cambian en décimas, también en el móvil). Solo se ofrecen LoRAs de la familia del modelo. |
 | **No en la imagen** | texto | El prompt negativo: lo que no debe aparecer. Solo aparece si el modelo admite uno. |
 
+### Refinar caras (SD 1.5, SDXL)
+
+SD 1.5 y SDXL suelen pintar las caras pequeñas borrosas o deformadas (imágenes de cuerpo entero, grupos, calles). Con
+**Refinar caras**, después de la imagen cada una de las cuatro caras más grandes se vuelve a pintar: la zona que la
+rodea a tamaño completo, con el mismo modelo, prompt y semilla a una **Intensidad** del 40 % (20–60 %), y se devuelve
+con un borde suave. Una cara que ya ocupa gran parte de la imagen (un retrato) se queda como está; la nota del
+trabajo dice cuántas caras se refinaron. El detector de caras (YuNet, MIT, 0,2 MB) se descarga una vez; no hace falta
+ningún otro modelo y la memoria queda como para la propia imagen.
+
+En un Mac mini de 16 GB cada cara tardó unos 10–25 s con SD 1.5 y 40–70 s con SDXL (MEASUREMENTS 7cf). En una
+multitud, una cara diminuta se pinta junto con su cabeza, así que un transeúnte borroso puede convertirse en otra
+persona. Solo para modelos SD 1.5 y SDXL en el motor Diffusers, en Texto a imagen e Imagen a imagen.
+
+![Refinar caras](images/screenshots/es/generate_face_detail.jpg)
+
 ### Cambiar de modelo
 
 El primer modelo de una página trae sus propios pasos, guidance y tamaño. A partir de ahí, elegir otro modelo conserva

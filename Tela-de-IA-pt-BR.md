@@ -35,4 +35,12 @@ O painel sempre explica qual dessas opções vai acontecer.
 - **Quadro** define as proporções: 1:1, 3:4, 4:3, 16:9 ou 9:16, ou arraste os cantos do quadro para qualquer tamanho.
 - Estender precisa de um modelo SDXL, SD 3.5, FLUX.1, Chroma ou Z-Image, ou de um modelo de inpainting. Os outros modelos são marcados com *(só imagens
   novas)*.
+- **Estender com o FLUX.2 [klein] 4B** usa o LoRA de outpainting da fal (73 MB, baixado na primeira vez): a parte nova
+  continua as linhas, a luz e as pessoas da imagem, também uma pessoa cortada pela borda. A própria imagem fica igual
+  pixel a pixel, só a parte nova é pintada; o prompt é opcional e é acrescentado ao do LoRA. Cerca de 105–125 s e
+  10 GB num Mac mini com 16 GB. Bordas muito largas (um quarto da imagem em cada lado) podem desviar na cor. Com o
+  FLUX.2 [klein] 9B escolhido, a extensão sem LoRAs próprios roda num klein 4B instalado com o LoRA (o 9B deixou a
+  borda borrada em 7 de 10 imagens de teste); a nota do trabalho informa isso.
+
+  ![Estender com o FLUX.2 [klein] 4B](images/screenshots/pt-BR/canvas_extend.jpg)
 - A tela, incluindo suas imagens, visualização, prompt e modelo, é mantida depois de reiniciar.

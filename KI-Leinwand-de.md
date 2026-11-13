@@ -37,4 +37,12 @@ Der Bereich rechts erklärt immer, welcher dieser Fälle eintritt.
   beliebige Größe.
 - Zum Erweitern braucht es ein SDXL-, SD 3.5-, FLUX.1-, Chroma- oder Z-Image-Modell oder ein Inpainting-Modell. Andere
   Modelle sind mit *(nur neue Bilder)* markiert.
+- **Erweitern mit FLUX.2 [klein] 4B** nimmt die Outpaint-LoRA von fal (73 MB, beim ersten Mal geladen): Der neue Teil
+  setzt Linien, Licht und Personen des Bildes fort, auch eine vom Rand angeschnittene Person. Das Bild selbst bleibt
+  pixelgenau, nur der neue Teil wird gemalt; ein Prompt ist freiwillig und wird an den der LoRA angehängt. Etwa
+  105–125 s und 10 GB auf einem Mac mini mit 16 GB. Sehr breite Ränder (ein Viertel des Bildes an jeder Seite) können
+  in der Farbe abweichen. Ist FLUX.2 [klein] 9B gewählt, läuft das Erweitern ohne eigene LoRAs mit einem installierten
+  klein 4B und der LoRA (9B ließ den Rand in 7 von 10 Testbildern verschmiert); die Notiz des Auftrags sagt das.
+
+  ![Erweitern mit FLUX.2 [klein] 4B](images/screenshots/de/canvas_extend.jpg)
 - Die Leinwand samt ihren Bildern, Ansicht, Prompt und Modell bleibt über einen Neustart hinweg erhalten.

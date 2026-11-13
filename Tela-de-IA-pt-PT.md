@@ -35,4 +35,12 @@ O painel explica sempre qual destas opções vai acontecer.
 - **Quadro** define as proporções: 1:1, 3:4, 4:3, 16:9 ou 9:16, ou arraste os cantos do quadro para qualquer tamanho.
 - Prolongar precisa de um modelo SDXL, SD 3.5, FLUX.1, Chroma ou Z-Image, ou de um modelo de inpainting. Os outros modelos são marcados com *(só imagens
   novas)*.
+- **Prolongar com o FLUX.2 [klein] 4B** usa o LoRA de outpainting da fal (73 MB, descarregado na primeira vez): a
+  parte nova continua as linhas, a luz e as pessoas da imagem, também uma pessoa cortada pela margem. A própria imagem
+  fica igual píxel a píxel, só a parte nova é pintada; o prompt é opcional e é acrescentado ao do LoRA. Cerca de
+  105–125 s e 10 GB num Mac mini com 16 GB. Margens muito largas (um quarto da imagem em cada lado) podem desviar na
+  cor. Com o FLUX.2 [klein] 9B escolhido, o prolongamento sem LoRAs próprios corre num klein 4B instalado com o LoRA
+  (o 9B deixou a margem esborratada em 7 de 10 imagens de teste); a nota do trabalho indica-o.
+
+  ![Prolongar com o FLUX.2 [klein] 4B](images/screenshots/pt-PT/canvas_extend.jpg)
 - A tela, incluindo as suas imagens, vista, prompt e modelo, é mantida depois de reiniciar.

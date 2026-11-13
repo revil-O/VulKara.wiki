@@ -23,6 +23,6 @@ uma tela ou uma pose. Cada página de geração também se lembra das suas defin
   *Reproduzir um som quando a fila terminar*.
 - Nenhuma tarefa começa enquanto uma LoRA está a ser treinada.
 - Fechar a janela não para as tarefas: o VulKara continua a correr com o seu ícone na barra de menus (a tarefa em
-  curso, o progresso e quantas esperam; **Abrir VulKara**, **Monitor**, **Definições**). **Sair do VulKara** (⌘Q, ou no
+  curso, o progresso e quantas esperam; **Abrir VulKara**, **Monitor**, **Verificar atualização…**, **Definições**). **Sair do VulKara** (⌘Q, ou no
   menu do ícone) termina a app e os seus motores; com o acesso remoto ligado, a interface web remota continua
   acessível até lá, e o menu do ícone avisa. **Definições…** no menu da app tem ⌘, .

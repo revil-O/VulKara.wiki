@@ -40,6 +40,12 @@ download size, and below a line the licence, its note and the source.
   one more gently.
 - **Character** (Denoise): *Natural* keeps the photo faithful; *Sharp* uses SCUNet's GAN weights, crisper, with fine
   texture made up where the noise was. Sharp is downloaded once (72 MB) when first used.
+- **Character** (Upscale ×4): *Standard* is SwinIR; *Natural (slow)* uses 4xBHI_dat2_real by Philip Hofmann
+  (CC BY 4.0), which keeps the most natural texture (asphalt, brick, foliage) but takes about three times as long; on
+  very noisy pictures it can turn the noise into a fine grid, there Standard is better. It is downloaded once (140 MB)
+  when first used. On a 16 GB Mac mini a 512 px photo became 2048 px in about 24 s, the first download included (MEASUREMENTS 7ce).
+
+  ![Upscale ×4 with Natural (slow)](images/screenshots/enhance_natural.jpg)
 - **Enlarge** (tools that enlarge, such as Upscale ×4): the same preset tiles and slider as on the Upscale page; the
   result is that many times the size of your picture.
 - **Remove background**: *Transparent* gives a PNG with a transparent background, *Mask* the mask in black and white.

@@ -63,6 +63,21 @@ Klicke auf eine Kachel, um sie in der [großen Ansicht](Die-grosse-Ansicht-de#18
 | **LoRAs** | bis zu 3 | Erweiterungen, die dem Modell einen Stil, eine Person oder ein Objekt beibringen, jede mit eigener Gewichtung (−2 bis 2; − und + daneben ändern sie in Zehntelschritten, auch am Handy). Angeboten werden nur LoRAs der Familie des Modells. |
 | **Nicht im Bild** | Text | Der Negativ-Prompt: was nicht erscheinen soll. Nur sichtbar, wenn das Modell einen unterstützt. |
 
+### Gesichter verfeinern (SD 1.5, SDXL)
+
+SD 1.5 und SDXL malen kleine Gesichter oft verschwommen oder verzerrt (Ganzkörperbilder, Gruppen, Straßen). Mit
+**Gesichter verfeinern** wird nach dem Bild jedes der vier größten Gesichter neu gemalt: der Bereich darum in voller
+Bildgröße, mit demselben Modell, Prompt und Seed bei **Stärke** 40 % (20–60 %), und weich zurückgesetzt. Ein Gesicht,
+das schon einen großen Teil des Bildes füllt (ein Porträt), bleibt, wie es ist; der Hinweis zum Auftrag nennt, wie
+viele Gesichter verfeinert wurden. Der Gesichtsfinder (YuNet, MIT, 0,2 MB) wird einmal geladen; ein weiteres Modell
+ist nicht nötig, der Speicher bleibt wie beim Bild selbst.
+
+Auf einem Mac mini mit 16 GB brauchte jedes Gesicht mit SD 1.5 etwa 10–25 s, mit SDXL 40–70 s (MEASUREMENTS 7cf). In
+einer Menschenmenge wird ein winziges Gesicht samt Kopf neu gemalt, ein verschwommener Passant kann dann ein anderer
+werden. Nur für SD-1.5- und SDXL-Modelle auf der Diffusers-Engine, bei Text zu Bild und Bild zu Bild.
+
+![Gesichter verfeinern](images/screenshots/de/generate_face_detail.jpg)
+
 ### Modell wechseln
 
 Das erste Modell einer Seite bringt seine eigenen Schritte, seine Guidance und Größe mit. Danach behält die Wahl eines

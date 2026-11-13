@@ -2,7 +2,10 @@
 
 ![Historial](images/screenshots/es/history.jpg)
 
-Todas las tareas terminadas, de la más reciente a la más antigua, con todos sus ajustes.
+Todas las tareas terminadas, de la más reciente a la más antigua, con todos sus ajustes. Una imagen que ya no está
+donde se guardó (otro disco, una carpeta movida) se vuelve a encontrar por su nombre en la carpeta `pictures` del
+historial o en la carpeta de imágenes; el historial guarda entonces la nueva ruta (resultados y favoritos; el archivo anterior se
+conserva como `entries.jsonl.before-repair-<fecha>`).
 
 - **Buscar** encuentra palabras en los prompts, los nombres de modelo y las etiquetas.
 - **Seleccionar**: un clic selecciona una entrada, ⌘-clic añade o quita una, ⇧-clic selecciona un intervalo, ⌘A

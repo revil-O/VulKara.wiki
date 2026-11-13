@@ -36,4 +36,12 @@ El panel siempre explica cuál de estas cosas ocurrirá.
   tamaño.
 - Para ampliar hace falta un modelo SDXL, SD 3.5, FLUX.1, Chroma o Z-Image, o un modelo de inpainting. Los demás
   modelos aparecen marcados con *(solo imágenes nuevas)*.
+- **Ampliar con FLUX.2 [klein] 4B** usa el LoRA de outpainting de fal (73 MB, se descarga la primera vez): la parte
+  nueva continúa las líneas, la luz y las personas de la imagen, también una persona cortada por el borde. La imagen
+  misma queda igual píxel a píxel, solo se pinta la parte nueva; el prompt es opcional y se añade al del LoRA. Unos
+  105–125 s y 10 GB en un Mac mini con 16 GB. Los bordes muy anchos (un cuarto de la imagen en cada lado) pueden
+  desviarse de color. Con FLUX.2 [klein] 9B elegido, la ampliación sin LoRAs propios se hace con un klein 4B instalado
+  y el LoRA (9B dejó el borde borroso en 7 de 10 imágenes de prueba); la nota del trabajo lo indica.
+
+  ![Ampliar con FLUX.2 [klein] 4B](images/screenshots/es/canvas_extend.jpg)
 - El lienzo, con sus imágenes, la vista, el prompt y el modelo, se conserva tras reiniciar.

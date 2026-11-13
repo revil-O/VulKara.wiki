@@ -35,4 +35,12 @@ The panel always explains which of these will happen.
 - **Frame** sets the proportions: 1:1, 3:4, 4:3, 16:9 or 9:16, or drag the frame's corners for any size.
 - Extending needs an SDXL, SD 3.5, FLUX.1, Chroma or Z-Image model, or an inpainting model. Other models are marked *(new pictures
   only)*.
+- **Extending with FLUX.2 [klein] 4B** takes fal's outpaint LoRA (73 MB, downloaded the first time): the new part goes
+  on with the picture's lines, light and people, also a person cut by the edge. The picture itself stays to the pixel,
+  only the new part is painted; a prompt is optional and is added to the LoRA's own. About 105–125 s and 10 GB on a
+  16 GB Mac mini. Very wide borders (a quarter of the picture on every side) can drift in colour. With
+  FLUX.2 [klein] 9B chosen, extending runs on an installed klein 4B with the LoRA, unless LoRAs of its own are chosen
+  (9B left the edge smeared in 7 of 10 test pictures); the job's note says so.
+
+  ![Extending with FLUX.2 [klein] 4B](images/screenshots/canvas_extend.jpg)
 - The canvas, including its pictures, view, prompt and model, is kept after a restart.

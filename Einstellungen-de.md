@@ -35,7 +35,7 @@ Es wird kein Token gesendet und nichts über deine Dateien; gelesen werden nur d
 
 #### App-Updates
 
-Mit derselben täglichen Prüfung (und **Auf Update prüfen** auf der Seite Änderungen) fragt VulKara GitHub nach seinem
+Mit derselben täglichen Prüfung (und **Auf Update prüfen** auf der Seite Änderungen, oder **Auf Update prüfen …** im App-Menü und im Menü der Menüleiste: öffnet diese Seite und prüft sofort) fragt VulKara GitHub nach seinem
 neuesten Release. Gibt es ein neueres, sagt es eine Karte in der Ecke: **Aktualisieren und neu starten** lädt es,
 prüft es (die SHA-256-Prüfsumme, die GitHub für die Datei angibt, die Version darin, die Developer-ID-Signatur der
 VulKara-Releases und Gatekeeper) und setzt es an die Stelle der App, sobald VulKara beendet ist; dann startet die neue

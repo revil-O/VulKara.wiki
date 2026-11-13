@@ -2,7 +2,10 @@
 
 ![Histórico](images/screenshots/pt-BR/history.jpg)
 
-Todas as tarefas concluídas, as mais recentes primeiro, com todos os ajustes.
+Todas as tarefas concluídas, as mais recentes primeiro, com todos os ajustes. Uma imagem que não está mais onde foi
+salva (outro disco, uma pasta movida) é encontrada de novo pelo nome na pasta `pictures` do histórico ou na pasta de
+imagens; o histórico passa a guardar o novo caminho (resultados e favoritos; o arquivo anterior fica como
+`entries.jsonl.before-repair-<data>`).
 
 - **Buscar** encontra palavras em prompts, nomes de modelos e rótulos.
 - **Selecionar**: um clique seleciona um item, ⌘ + clique adiciona ou remove um, ⇧ + clique seleciona um intervalo, ⌘A

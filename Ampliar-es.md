@@ -43,6 +43,13 @@ nota y el origen.
   también detalle fino), una más alta, con más suavidad.
 - **Carácter** (Reducir ruido): *Natural* mantiene la foto fiel; *Nítido* usa los pesos GAN de SCUNet, más nítido, con
   textura fina inventada donde había ruido. Nítido se descarga una vez (72 MB) la primera vez que se usa.
+- **Carácter** (Ampliar ×4): *Estándar* es SwinIR; *Natural (lento)* usa 4xBHI_dat2_real de Philip Hofmann
+  (CC BY 4.0), que conserva la textura más natural (asfalto, ladrillo, follaje) pero tarda unas tres veces más; en
+  imágenes con mucho ruido puede convertir el ruido en una cuadrícula fina, ahí Estándar es mejor. Se descarga una vez
+  (140 MB) la primera vez que se usa. En un Mac mini de 16 GB una foto de 512 px pasó a 2048 px en unos 24 s,
+  incluida la primera descarga (MEASUREMENTS 7ce).
+
+  ![Ampliar ×4 con Natural (lento)](images/screenshots/es/enhance_natural.jpg)
 - **Ampliar** (herramientas que amplían, como Ampliar ×4): los mismos botones predefinidos y el mismo control
   deslizante que en la página Ampliar; el resultado tiene ese múltiplo del tamaño de tu imagen.
 - **Quitar fondo**: *Transparente* da un PNG con fondo transparente; *Máscara*, la máscara en blanco y negro.

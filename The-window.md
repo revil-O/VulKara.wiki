@@ -22,6 +22,6 @@ canvas or a pose. Each generate page also remembers its settings after a restart
   *Play a sound when the queue is finished*.
 - No job starts while a LoRA is training.
 - Closing the window does not stop the jobs: VulKara keeps running with its icon in the menu bar (the running job,
-  its progress and how many wait; **Open VulKara**, **Monitor**, **Settings**). **Quit VulKara** (⌘Q, or in the menu bar
+  its progress and how many wait; **Open VulKara**, **Monitor**, **Check for Update…**, **Settings**). **Quit VulKara** (⌘Q, or in the menu bar
   menu) ends it and its engines; with remote access on, the remote web UI stays reachable until then, and the menu
   bar menu says so. **Settings…** in the app menu has ⌘, .

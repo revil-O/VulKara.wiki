@@ -2,7 +2,9 @@
 
 ![History](images/screenshots/history.jpg)
 
-Every finished job, newest first, with all its settings.
+Every finished job, newest first, with all its settings. A picture that is no longer where it was saved (another
+drive, a moved folder) is found again by its name in the history's `pictures` folder or the pictures folder; the
+history then keeps the new path (results and favourites; the file before is kept as `entries.jsonl.before-repair-<date>`).
 
 - **Search** finds words in prompts, model names and labels.
 - **Select**: click selects one entry, ⌘-click adds or removes one, ⇧-click selects a range, ⌘A selects all and

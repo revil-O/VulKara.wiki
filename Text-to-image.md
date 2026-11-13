@@ -58,6 +58,21 @@ running job shows its progress on its tile, and a waiting job shows its place in
 | **LoRAs** | up to 3 | Add-ons that teach the model a style, person or object, each with its own weight (−2 to 2; the − and + next to it step it by a tenth, also on a phone). Only LoRAs of the model's family are offered. |
 | **Not in the picture** | text | The negative prompt: what should not appear. Only shown when the model supports one. |
 
+### Refine faces (SD 1.5, SDXL)
+
+SD 1.5 and SDXL often paint small faces blurred or distorted (full-body pictures, groups, streets). With **Refine
+faces** on, each of the four largest faces is painted again after the picture: the part around it at the picture's
+full size, with the same model, prompt and seed at **Strength** 40 % (20–60 %), and put back with a soft edge. A
+face that already fills much of the picture (a portrait) stays as it is; the job's note says how many faces were
+refined. The face finder (YuNet, MIT, 0.2 MB) is downloaded once; no other model is needed and the memory stays as
+for the picture itself.
+
+On a 16 GB Mac mini each face took about 10–25 s with SD 1.5 and 40–70 s with SDXL (MEASUREMENTS 7cf). In a crowd a
+tiny face is painted together with its head, so a blurred passer-by may become someone else. Only for SD 1.5 and SDXL
+models on the Diffusers engine, on Text to image and Image to image.
+
+![Refine faces](images/screenshots/generate_face_detail.jpg)
+
 ### Switching the model
 
 The first model of a page brings its own steps, guidance and size. After that, choosing another model keeps the

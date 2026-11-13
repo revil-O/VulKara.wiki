@@ -61,6 +61,21 @@ fila. Clique numa miniatura para abri-la na [visualização grande](A-visualizac
 | **LoRAs** | até 3 | Complementos que ensinam ao modelo um estilo, uma pessoa ou um objeto, cada um com seu próprio peso (−2 a 2; os botões − e + ao lado mudam em décimos, também no celular). Só são oferecidas LoRAs da família do modelo. |
 | **Fora da imagem** | texto | O prompt negativo: o que não deve aparecer. Só aparece quando o modelo tem suporte. |
 
+### Refinar rostos (SD 1.5, SDXL)
+
+SD 1.5 e SDXL costumam pintar rostos pequenos borrados ou distorcidos (imagens de corpo inteiro, grupos, ruas). Com
+**Refinar rostos**, depois da imagem cada um dos quatro maiores rostos é pintado de novo: a área ao redor em tamanho
+total, com o mesmo modelo, prompt e seed a uma **Intensidade** de 40 % (20–60 %), e devolvido com borda suave. Um
+rosto que já ocupa grande parte da imagem (um retrato) fica como está; a nota do trabalho diz quantos rostos foram
+refinados. O detector de rostos (YuNet, MIT, 0,2 MB) é baixado uma vez; nenhum outro modelo é necessário e a memória
+fica como para a própria imagem.
+
+Num Mac mini de 16 GB cada rosto levou cerca de 10–25 s com SD 1.5 e 40–70 s com SDXL (MEASUREMENTS 7cf). Numa
+multidão, um rosto minúsculo é pintado junto com a cabeça, então um pedestre borrado pode virar outra pessoa. Só para
+modelos SD 1.5 e SDXL no motor Diffusers, em Texto para imagem e Imagem para imagem.
+
+![Refinar rostos](images/screenshots/pt-BR/generate_face_detail.jpg)
+
 ### Trocar de modelo
 
 O primeiro modelo de uma página traz seus próprios passos, guidance e tamanho. Depois disso, escolher outro modelo

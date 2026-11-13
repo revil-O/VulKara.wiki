@@ -2,7 +2,10 @@
 
 ![Verlauf](images/screenshots/de/history.jpg)
 
-Jeder fertige Auftrag, der neueste zuerst, mit allen seinen Einstellungen.
+Jeder fertige Auftrag, der neueste zuerst, mit allen seinen Einstellungen. Ein Bild, das nicht mehr dort liegt, wo es
+gespeichert wurde (andere Platte, verschobener Ordner), wird über seinen Namen im Ordner `pictures` des Verlaufs oder
+im Bilderordner wiedergefunden; der Verlauf merkt sich dann den neuen Pfad (Ergebnisse und Favoriten; die Datei davor bleibt als
+`entries.jsonl.before-repair-<Datum>` erhalten).
 
 - **Suchen** findet Wörter in Prompts, Modellnamen und Bezeichnungen.
 - **Auswählen**: Ein Klick wählt einen Eintrag aus, ⌘-Klick fügt einen hinzu oder nimmt ihn heraus, ⇧-Klick wählt einen
