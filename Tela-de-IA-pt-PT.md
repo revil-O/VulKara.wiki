@@ -40,7 +40,8 @@ O painel explica sempre qual destas opções vai acontecer.
   fica igual píxel a píxel, só a parte nova é pintada; o prompt é opcional e é acrescentado ao do LoRA. Cerca de
   105–125 s e 10 GB num Mac mini com 16 GB. Margens muito largas (um quarto da imagem em cada lado) podem desviar na
   cor. Com o FLUX.2 [klein] 9B escolhido, o prolongamento sem LoRAs próprios corre num klein 4B instalado com o LoRA
-  (o 9B deixou a margem esborratada em 7 de 10 imagens de teste); a nota do trabalho indica-o.
+  (o 9B deixou a margem esborratada em 7 de 10 imagens de teste); a nota do trabalho indica-o. Com LoRAs
+  próprios ou sem um klein 4B, o 9B prolonga sozinho, sem a margem esborratada.
 
   ![Prolongar com o FLUX.2 [klein] 4B](images/screenshots/pt-PT/canvas_extend.jpg)
 - A tela, incluindo as suas imagens, vista, prompt e modelo, é mantida depois de reiniciar.

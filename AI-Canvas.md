@@ -40,7 +40,8 @@ The panel always explains which of these will happen.
   only the new part is painted; a prompt is optional and is added to the LoRA's own. About 105–125 s and 10 GB on a
   16 GB Mac mini. Very wide borders (a quarter of the picture on every side) can drift in colour. With
   FLUX.2 [klein] 9B chosen, extending runs on an installed klein 4B with the LoRA, unless LoRAs of its own are chosen
-  (9B left the edge smeared in 7 of 10 test pictures); the job's note says so.
+  (9B left the edge smeared in 7 of 10 test pictures); the job's note says so. With LoRAs of its own or
+  without a klein 4B, 9B extends itself, without the smeared edge.
 
   ![Extending with FLUX.2 [klein] 4B](images/screenshots/canvas_extend.jpg)
 - The canvas, including its pictures, view, prompt and model, is kept after a restart.

@@ -2628,6 +2628,43 @@ With the stand-in (test build, FLUX.2-klein-9B chosen, klein 4B installed beside
 15 %, landscape 15 % and painting 25 % ran on 4B with the LoRA, 106–121 s, peak 10.1 GB, all three extended without
 bars or seams; each job carries the note.
 
+## 7ch. FLUX.2 [klein] inpainting: the start picture as reference, without it, or with the mask blanked (2026-11-14, Mac mini M4 16 GB)
+
+Flux2KleinInpaintPipeline (diffusers 0.41.0, unchanged on main and in 0.43.0) always takes the start picture as
+reference tokens too (`ref_images = [image_latents_encoded]`, line 1136). Probe on VulKara's own engine (source copy,
+no app change), only the reference swapped: **R** as today, **N** reference tokens dropped, **M** reference with the
+masked part's latents set to 0 (the VAE's mean). Extensions took the prefill + inpaint route (outpaint LoRA and 4B
+stand-in switched off). 4 steps, guidance 1, seed 77. Queue lock held throughout, no okAI or LmAI job; swap 0 GB
+before the 4B series, 1.0 GB left from an aborted 9B load before the 9B series, 1.0 GB after. Cases: bottles (green
+bottle → "a shiny red apple"), fox → "a grey wolf", cabin → "empty sandy lake shore … no building", landscape and
+street from 7cg extended left and right by 15 %. 9B ran R and M only (N was the worst in all five 4B cases).
+
+| Model | Variant | Time per picture | Peak |
+| --- | --- | --- | --- |
+| klein 4B | R | 114–116 s (126 s with load) | 9.4–10.0 GB |
+| klein 4B | N | 51–52 s | 7.9–8.1 GB |
+| klein 4B | M | 101–102 s | 8.9–9.1 GB |
+| klein 9B | R | 255–259 s (223 s for the first) | 10.9–11.7 GB |
+| klein 9B | M | 213–214 s | 10.7–11.9 GB |
+
+R ran first for each case, so it alone encoded the case's new prompt; the 12–17 % lead of M over R is most likely that,
+not the blanking (open, not checked). N's halving is real: half the image tokens.
+
+Seen side by side:
+
+| Case | 4B R | 4B N | 4B M | 9B R | 9B M |
+| --- | --- | --- | --- | --- | --- |
+| bottle → apple | bottle gone, no apple | box and pink blob, seam | like R | like 4B R | like R |
+| fox → wolf | wolf in the fox's pose and tail | wolf, square seam in the snow | **own wolf, no seam** | fox pose and tail | **own wolf**, faint edge |
+| cabin gone | **clean** | picture in picture | trees, rectangle visible | clean | clean |
+| landscape 15 % | **prefill bars stay** | extended, hard seams | **extended**, light haze left | **bars stay** | **extended**, smudge at one edge |
+| street 15 % | **clean** | wrong scale, seams | seam on the right | **blur left, bar right** | **clean** |
+
+- N (no reference) loses the picture's context: seams and pasted-looking parts in all five 4B cases.
+- M fixes every case where R kept the prefill bars (4B landscape, 9B landscape and street) and lets a repaint leave
+  the old shape (wolf); it is worse than R where R was already clean (4B cabin, 4B street).
+- No apple in any variant: the mask (130 × 370 px around the bottle) or 4 steps; not a reference effect.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,

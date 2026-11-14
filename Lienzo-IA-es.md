@@ -41,7 +41,8 @@ El panel siempre explica cuál de estas cosas ocurrirá.
   misma queda igual píxel a píxel, solo se pinta la parte nueva; el prompt es opcional y se añade al del LoRA. Unos
   105–125 s y 10 GB en un Mac mini con 16 GB. Los bordes muy anchos (un cuarto de la imagen en cada lado) pueden
   desviarse de color. Con FLUX.2 [klein] 9B elegido, la ampliación sin LoRAs propios se hace con un klein 4B instalado
-  y el LoRA (9B dejó el borde borroso en 7 de 10 imágenes de prueba); la nota del trabajo lo indica.
+  y el LoRA (9B dejó el borde borroso en 7 de 10 imágenes de prueba); la nota del trabajo lo indica. Con LoRAs propios o
+  sin un klein 4B, 9B amplía por sí mismo, sin el borde borroso.
 
   ![Ampliar con FLUX.2 [klein] 4B](images/screenshots/es/canvas_extend.jpg)
 - El lienzo, con sus imágenes, la vista, el prompt y el modelo, se conserva tras reiniciar.

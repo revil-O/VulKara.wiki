@@ -40,7 +40,8 @@ O painel sempre explica qual dessas opções vai acontecer.
   pixel a pixel, só a parte nova é pintada; o prompt é opcional e é acrescentado ao do LoRA. Cerca de 105–125 s e
   10 GB num Mac mini com 16 GB. Bordas muito largas (um quarto da imagem em cada lado) podem desviar na cor. Com o
   FLUX.2 [klein] 9B escolhido, a extensão sem LoRAs próprios roda num klein 4B instalado com o LoRA (o 9B deixou a
-  borda borrada em 7 de 10 imagens de teste); a nota do trabalho informa isso.
+  borda borrada em 7 de 10 imagens de teste); a nota do trabalho informa isso. Com LoRAs próprios ou sem um
+  klein 4B, o 9B estende sozinho, sem a borda borrada.
 
   ![Estender com o FLUX.2 [klein] 4B](images/screenshots/pt-BR/canvas_extend.jpg)
 - A tela, incluindo suas imagens, visualização, prompt e modelo, é mantida depois de reiniciar.

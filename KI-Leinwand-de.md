@@ -42,7 +42,8 @@ Der Bereich rechts erklärt immer, welcher dieser Fälle eintritt.
   pixelgenau, nur der neue Teil wird gemalt; ein Prompt ist freiwillig und wird an den der LoRA angehängt. Etwa
   105–125 s und 10 GB auf einem Mac mini mit 16 GB. Sehr breite Ränder (ein Viertel des Bildes an jeder Seite) können
   in der Farbe abweichen. Ist FLUX.2 [klein] 9B gewählt, läuft das Erweitern ohne eigene LoRAs mit einem installierten
-  klein 4B und der LoRA (9B ließ den Rand in 7 von 10 Testbildern verschmiert); die Notiz des Auftrags sagt das.
+  klein 4B und der LoRA (9B ließ den Rand in 7 von 10 Testbildern verschmiert); die Notiz des Auftrags sagt das. Mit eigenen LoRAs oder
+  ohne klein 4B erweitert 9B selbst, ohne verschmierten Rand.
 
   ![Erweitern mit FLUX.2 [klein] 4B](images/screenshots/de/canvas_extend.jpg)
 - Die Leinwand samt ihren Bildern, Ansicht, Prompt und Modell bleibt über einen Neustart hinweg erhalten.
