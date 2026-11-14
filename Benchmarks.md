@@ -2665,6 +2665,28 @@ Seen side by side:
   the old shape (wolf); it is worse than R where R was already clean (4B cabin, 4B street).
 - No apple in any variant: the mask (130 × 370 px around the bottle) or 4 steps; not a reference effect.
 
+## 7ci. ObjectClear painting the object again: caught by its edges (2026-11-14, Mac mini M4 16 GB)
+
+Hand test (test build): the bottles picture with a 16 % mask (the blue bottle painted loosely with the brush, the
+orange one chosen with Select subject); With shadows left both bottles paler, Auto (ObjectClear) painted the blue one
+dark grey, LaMa removed both. Probe on the engine's own code (queue lock held, no okAI or LmAI job), ObjectClear's raw
+output and the app's result after colour match and blend, seeds 1 and 2:
+
+| Mask | Seed 1 | Seed 2 |
+| --- | --- | --- |
+| both bottles | dark and olive bottles painted | both removed |
+| blue bottle, brush | a brown bottle painted | a clear bottle painted |
+| orange bottle, Select subject | removed | removed |
+
+Raw output and app result look alike: the colour match does not cause it. Signal: correlation of the grey gradients
+inside the painted mask, result against photo. The three failures 0.46–0.63, the three removals 0.08–0.21; all 128
+kept results of 7bz–7cd (LaMa 39, RORem 39, ObjectClear 50; arch/run, arch/run2, oc45 before/after) at most 0.21,
+median 0.01–0.04. Limit 0.35 (`remove.KEPT`); above it the part is filled again as Auto without ObjectClear.
+
+In the app (test build, queue lock held): Auto on the same mask, seed 1: "ObjectClear kept the object: filled again
+without it", then RORem (16 %), 66 s, peak 8.8 GB, both bottles gone; seed 2: ObjectClear kept its result, 35 s,
+7.1 GB, both bottles gone. Only three failures are known, all on this picture; other kinds of pictures are open.
+
 ## 8. Earlier references (from the user guide and the changelog)
 
 - Training on the M2 (2025–26): SDXL about 2.5 s per step at 768 px, FLUX.2 [klein] 4B about 15 s, 9B about 30 s,
