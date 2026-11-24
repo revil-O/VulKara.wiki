@@ -50,6 +50,35 @@ nota y el origen.
   incluida la primera descarga (MEASUREMENTS 7ce).
 
   ![Ampliar ×4 con Natural (lento)](images/screenshots/es/enhance_natural.jpg)
+
+- *Detallado (IA, muy lento)* usa SeedVR2-3B de ByteDance Seed (Apache-2.0), un modelo de difusión que funciona con el
+  entorno MLX: reconstruye caras, follaje y estructuras finas claramente mejor que los otros dos, pero **inventa
+  detalles**: textos, matrículas y estructuras pequeñas pueden salir distintos que en la foto (el **!** junto a
+  Carácter lo indica). No para documentos, textos ni fotos de prueba. Se descarga una vez (7,3 GB) la primera vez que
+  se usa; el modelo de imagen cargado antes se libera mientras trabaja. En un Mac mini de 16 GB una foto de 512 px pasó
+  a 1024 px en unos 40 s y a 2048 px en unos 2 minutos, con 11,3 GB de memoria como máximo; el resultado tiene como
+  máximo 2048 px en el lado más largo (MEASUREMENTS 7cl).
+
+  ![Ampliar ×4 con Detallado (IA, muy lento)](images/screenshots/es/enhance_detailed.jpg)
+
+- **Carácter** (Quitar fondo): *Estándar* es BiRefNet; *Apple Vision (rápido)* usa el detector de sujetos integrado en
+  macOS, el mismo que *Seleccionar sujeto* en el pincel de máscara: unos 0,2 s en lugar de 5 s y casi nada de memoria
+  en lugar de unos 9 GB, nada que descargar. Con un sujeto claro ambos recortan igual de bien (el borde de Apple Vision
+  es algo más suave); con varias cosas conserva todo lo que está en primer plano (un grupo entero, el plato junto al
+  vaso), mientras BiRefNet toma lo más llamativo, y en una imagen sin un sujeto claro no encuentra nada y lo dice:
+  entonces elige Estándar (MEASUREMENTS 7cm).
+
+  ![Quitar fondo con Apple Vision (rápido)](images/screenshots/es/enhance_vision.jpg)
+
+**Varias imágenes a la vez.** *Varias imágenes …* en el campo de imagen vacío (o más de una imagen arrastrada a él)
+crea un lote: las imágenes elegidas, o todas las imágenes de una carpeta elegida (sin subcarpetas), hasta 100,
+aparecen como lista. Los ajustes de la derecha valen para cada una; *Aplicar a todas* pone un trabajo por imagen en la
+cola y se ejecutan una tras otra. *Cancelar el resto* quita los que aún esperan. Una imagen que la herramienta no
+acepta (Apple Vision no encuentra sujeto) falla sola con su mensaje y las demás siguen. *Seleccionar objetos* necesita
+clics en cada imagen y por eso no funciona en un lote. En un Mac mini de 16 GB, Reducir ruido tardó 66 s para 12
+imágenes de 1024 px.
+
+![Un lote de imágenes en Mejorar](images/screenshots/es/enhance_batch.jpg)
 - **Ampliar** (herramientas que amplían, como Ampliar ×4): los mismos botones predefinidos y el mismo control
   deslizante que en la página Ampliar; el resultado tiene ese múltiplo del tamaño de tu imagen.
 - **Quitar fondo**: *Transparente* da un PNG con fondo transparente; *Máscara*, la máscara en blanco y negro.

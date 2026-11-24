@@ -15,7 +15,7 @@
 5. [Bild zu Bild](Bild-zu-Bild-de)
 6. [Inpainting](Inpainting-de)
 7. [KI-Leinwand](KI-Leinwand-de)
-8. [Bild zu Video](Bild-zu-Video-de)
+8. [Video](Video-de)
 9. [Vergrößern](Vergrossern-de)
 10. [Restaurieren](Restaurieren-de)
 11. [Pose-Editor](Pose-Editor-de)

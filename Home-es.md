@@ -15,7 +15,7 @@
 5. [Imagen a imagen](Imagen-a-imagen-es)
 6. [Inpainting](Inpainting-es)
 7. [Lienzo IA](Lienzo-IA-es)
-8. [Imagen a vídeo](Imagen-a-video-es)
+8. [Vídeo](Video-es)
 9. [Ampliar](Ampliar-es)
 10. [Restaurar](Restaurar-es)
 11. [Editor de poses](Editor-de-poses-es)

@@ -15,7 +15,7 @@
 - [Image to image](Image-to-image)
 - [Inpainting](Inpainting)
 - [AI Canvas](AI-Canvas)
-- [Image to video](Image-to-video)
+- [Video](Video)
 - [Upscale](Upscale)
 - [Restore](Restore)
 - [Pose editor](Pose-editor)

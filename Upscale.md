@@ -46,6 +46,33 @@ download size, and below a line the licence, its note and the source.
   when first used. On a 16 GB Mac mini a 512 px photo became 2048 px in about 24 s, the first download included (MEASUREMENTS 7ce).
 
   ![Upscale ×4 with Natural (slow)](images/screenshots/enhance_natural.jpg)
+
+- *Detailed (AI, very slow)* uses SeedVR2-3B by ByteDance Seed (Apache-2.0), a diffusion model run by the MLX
+  runtime: it rebuilds faces, foliage and fine structure clearly better than the other two, but it **invents detail**:
+  lettering, number plates and small structures can come out other than in the photo (the **!** beside Character
+  says so). Not for documents, text or evidence. It is downloaded once (7.3 GB) when first used; the picture model
+  loaded before is freed while it runs. On a 16 GB Mac mini a 512 px photo became 1024 px in about 40 s and 2048 px in
+  about 2 minutes, at most 11.3 GB of memory; the result is at most 2048 px on the longer side (MEASUREMENTS 7cl).
+
+  ![Upscale ×4 with Detailed (AI, very slow)](images/screenshots/enhance_detailed.jpg)
+
+- **Character** (Remove background): *Standard* is BiRefNet; *Apple Vision (fast)* uses the subject finder built into
+  macOS, the same as *Select subject* in the mask brush: about 0.2 s instead of 5 s and hardly any memory instead of
+  about 9 GB, nothing to download. With one clear subject both cut equally well (Apple Vision's edge is a little
+  softer); with several things it keeps everything in the foreground (a whole group, the plate beside the glass) where
+  BiRefNet takes the most striking one, and in a picture without a clear subject it finds nothing and says so: then
+  take Standard (MEASUREMENTS 7cm).
+
+  ![Remove background with Apple Vision (fast)](images/screenshots/enhance_vision.jpg)
+
+**Several pictures at once.** *Several pictures …* in the empty picture field (or more than one picture dropped onto
+it) makes a batch: the chosen pictures, or every picture of a chosen folder (not its subfolders), up to 100, appear as
+a list. The settings on the right count for each; *Apply to all* puts one job per picture into the queue, and they run
+one after another. *Cancel the rest* takes out those still waiting. A picture the tool can not take (Apple Vision finds
+no subject) fails on its own with its message, the others go on. *Select objects* needs clicks on each picture and so
+does not work in a batch. On a 16 GB Mac mini Denoise took 66 s for 12 pictures of 1024 px.
+
+![A batch of pictures on Enhance](images/screenshots/enhance_batch.jpg)
 - **Enlarge** (tools that enlarge, such as Upscale ×4): the same preset tiles and slider as on the Upscale page; the
   result is that many times the size of your picture.
 - **Remove background**: *Transparent* gives a PNG with a transparent background, *Mask* the mask in black and white.

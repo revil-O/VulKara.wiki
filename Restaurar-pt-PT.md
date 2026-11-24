@@ -4,6 +4,13 @@
 
 ![Uma foto feita por IA, envelhecida e restaurada pelo VulKara: pó e riscos removidos, detalhes reparados, o rosto restaurado](images/restore_example.jpg)
 
+**Várias imagens de uma vez** também funciona aqui, como em Melhorar: cada imagem é restaurada inteira com as etapas e
+a nota escolhidas (uma máscara pintada e a pré-visualização pertencem a uma imagem e ficam de fora; os rostos são
+procurados em cada imagem). O modelo de IA é carregado uma vez para o lote inteiro: num Mac mini de 16 GB seis imagens
+com *Danos graves* demoraram 153 s a primeira e cerca de 120 s cada uma das outras.
+
+![Um lote de imagens em Restaurar](images/screenshots/pt-PT/restore_batch.jpg)
+
 Restaura fotografias antigas: dominantes de cor, cores desbotadas, imagens e rostos suaves e desfocados, riscos,
 vincos, manchas, furos e preto e branco. Escolha a foto (ou largue-a sobre o campo) e prima **Restaurar** ou ⌘↩. Uma
 foto a preto e branco ou virada é reconhecida e fica com *Colorir uma foto a preto e branco* ativado.

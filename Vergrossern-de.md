@@ -51,6 +51,35 @@ Linie die Lizenz, ihren Hinweis und die Quelle.
   erstem Herunterladen in etwa 24 s zu 2048 px (MEASUREMENTS 7ce).
 
   ![Vergrößern ×4 mit Natürlich (langsam)](images/screenshots/de/enhance_natural.jpg)
+
+- *Detailreich (KI, sehr langsam)* nutzt SeedVR2-3B von ByteDance Seed (Apache-2.0), ein Diffusionsmodell, das über
+  die MLX-Laufzeit läuft: Es stellt Gesichter, Laub und feine Strukturen deutlich besser wieder her als die beiden
+  anderen, **erfindet aber Details**: Schrift, Kennzeichen und kleine Strukturen können anders herauskommen als im Foto
+  (das **!** neben Charakter weist darauf hin). Nicht für Dokumente, Texte oder Beweisfotos. Es wird beim ersten
+  Einsatz einmalig heruntergeladen (7,3 GB); ein vorher geladenes Bildmodell wird währenddessen freigegeben. Auf einem
+  Mac mini mit 16 GB wurde ein Foto mit 512 px in etwa 40 s zu 1024 px und in etwa 2 Minuten zu 2048 px, mit
+  höchstens 11,3 GB Speicher; das Ergebnis hat höchstens 2048 px an der längeren Seite (MEASUREMENTS 7cl).
+
+  ![Vergrößern ×4 mit Detailreich (KI, sehr langsam)](images/screenshots/de/enhance_detailed.jpg)
+
+- **Charakter** (Hintergrund entfernen): *Standard* ist BiRefNet; *Apple Vision (schnell)* nutzt die in macOS
+  eingebaute Motiverkennung, dieselbe wie *Motiv auswählen* im Maskenpinsel: etwa 0,2 s statt 5 s und kaum Speicher
+  statt etwa 9 GB, nichts herunterzuladen. Bei einem klaren Motiv schneiden beide gleich gut aus (die Kante von Apple
+  Vision ist etwas weicher); bei mehreren Dingen behält es alles im Vordergrund (eine ganze Gruppe, den Teller neben
+  dem Glas), wo BiRefNet das auffälligste nimmt, und in einem Bild ohne klares Motiv findet es nichts und sagt das:
+  dann Standard wählen (MEASUREMENTS 7cm).
+
+  ![Hintergrund entfernen mit Apple Vision (schnell)](images/screenshots/de/enhance_vision.jpg)
+
+**Mehrere Bilder auf einmal.** *Mehrere Bilder …* im leeren Bildfeld (oder mehr als ein Bild ins Feld gezogen) macht
+einen Stapel: Die gewählten Bilder oder alle Bilder eines gewählten Ordners (ohne Unterordner), bis zu 100, erscheinen
+als Liste. Die Einstellungen rechts gelten für jedes; *Auf alle anwenden* stellt je Bild einen Auftrag in die
+Warteschlange, sie laufen nacheinander. *Rest abbrechen* nimmt die noch wartenden heraus. Ein Bild, das das Werkzeug
+nicht nimmt (Apple Vision findet kein Motiv), schlägt allein mit seiner Meldung fehl, die anderen laufen weiter.
+*Objekte auswählen* braucht Klicks in jedes Bild und geht deshalb nicht im Stapel. Auf einem Mac mini mit 16 GB
+brauchte Entrauschen 66 s für 12 Bilder mit 1024 px.
+
+![Ein Stapel Bilder auf Verbessern](images/screenshots/de/enhance_batch.jpg)
 - **Vergrößern** (Werkzeuge, die vergrößern, etwa Vergrößern ×4): dieselben vorgegebenen Kacheln und derselbe Regler
   wie auf der Seite „Vergrößern“; das Ergebnis ist so viel Mal so groß wie dein Bild.
 - **Hintergrund entfernen**: *Transparent* ergibt ein PNG mit transparentem Hintergrund, *Maske* die Maske in Schwarz

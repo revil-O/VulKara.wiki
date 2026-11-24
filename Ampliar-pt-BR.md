@@ -49,6 +49,35 @@ detalhes, limites de tamanho e tamanho do download e, abaixo de uma linha, a lic
   incluindo o primeiro download (MEASUREMENTS 7ce).
 
   ![Ampliar ×4 com Natural (lento)](images/screenshots/pt-BR/enhance_natural.jpg)
+
+- *Detalhado (IA, muito lento)* usa o SeedVR2-3B da ByteDance Seed (Apache-2.0), um modelo de difusão que roda no
+  ambiente MLX: reconstrói rostos, folhagem e estruturas finas bem melhor que os outros dois, mas **inventa
+  detalhes**: letras, placas de carro e estruturas pequenas podem sair diferentes da foto (o **!** ao lado de Caráter
+  avisa). Não use para documentos, textos ou fotos de prova. É baixado uma vez (7,3 GB) no primeiro uso; o modelo de
+  imagem carregado antes é liberado enquanto ele trabalha. Num Mac mini de 16 GB uma foto de 512 px virou 1024 px em
+  cerca de 40 s e 2048 px em cerca de 2 minutos, com no máximo 11,3 GB de memória; o resultado tem no máximo 2048 px no
+  lado maior (MEASUREMENTS 7cl).
+
+  ![Ampliar ×4 com Detalhado (IA, muito lento)](images/screenshots/pt-BR/enhance_detailed.jpg)
+
+- **Caráter** (Remover fundo): *Padrão* é o BiRefNet; *Apple Vision (rápido)* usa o detector de motivos embutido no
+  macOS, o mesmo de *Selecionar motivo* no pincel de máscara: cerca de 0,2 s em vez de 5 s e quase nenhuma memória em
+  vez de cerca de 9 GB, nada para baixar. Com um motivo claro os dois recortam igualmente bem (a borda do Apple Vision é
+  um pouco mais suave); com várias coisas ele mantém tudo o que está em primeiro plano (um grupo inteiro, o prato ao
+  lado do copo), enquanto o BiRefNet pega o mais chamativo, e numa imagem sem um motivo claro não encontra nada e
+  avisa: aí escolha Padrão (MEASUREMENTS 7cm).
+
+  ![Remover fundo com Apple Vision (rápido)](images/screenshots/pt-BR/enhance_vision.jpg)
+
+**Várias imagens de uma vez.** *Várias imagens …* no campo de imagem vazio (ou mais de uma imagem arrastada para ele)
+cria um lote: as imagens escolhidas, ou todas as imagens de uma pasta escolhida (sem subpastas), até 100, aparecem
+como lista. Os ajustes à direita valem para cada uma; *Aplicar a todas* coloca um trabalho por imagem na fila, e eles
+rodam um após o outro. *Cancelar o resto* tira os que ainda esperam. Uma imagem que a ferramenta não aceita (o Apple
+Vision não encontra motivo) falha sozinha com a mensagem dela, as outras continuam. *Selecionar objetos* precisa de
+cliques em cada imagem e por isso não funciona em lote. Num Mac mini de 16 GB, Reduzir ruído levou 66 s para 12
+imagens de 1024 px.
+
+![Um lote de imagens em Melhorar](images/screenshots/pt-BR/enhance_batch.jpg)
 - **Ampliar** (ferramentas que ampliam, como Ampliar ×4): os mesmos botões predefinidos e o mesmo controle deslizante da
   página Ampliar; o resultado tem essa quantidade de vezes o tamanho da sua imagem.
 - **Remover fundo**: *Transparente* gera um PNG com fundo transparente, *Máscara* a máscara em preto e branco.

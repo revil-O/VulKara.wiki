@@ -13,4 +13,4 @@ its own without a title bar), so it never hides the app out of reach.
 - The side panel holds only buttons; prompt and settings are in the history.
 - **Save as**, **Show in Finder**, **Share** (macOS's share menu) and **Copy picture** (onto the clipboard).
 - **Use these settings**: prompt, settings and seed back into the form.
-- **Image to image**, **Inpaint**, **Image to video**, **Upscale** send the picture to that page of the main window.
+- **Image to image**, **Inpaint**, **Image to video**, **Upscale** send the picture to that page of the main window (Image to video opens the Video page).

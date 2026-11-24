@@ -15,7 +15,7 @@
 5. [Imagem para imagem](Imagem-para-imagem-pt-PT)
 6. [Inpainting](Inpainting-pt-PT)
 7. [Tela de IA](Tela-de-IA-pt-PT)
-8. [Imagem para vídeo](Imagem-para-video-pt-PT)
+8. [Vídeo](Video-pt-PT)
 9. [Ampliar](Ampliar-pt-PT)
 10. [Restaurar](Restaurar-pt-PT)
 11. [Editor de pose](Editor-de-pose-pt-PT)

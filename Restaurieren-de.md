@@ -4,6 +4,13 @@
 
 ![Ein von KI erstelltes Foto, künstlich gealtert und von VulKara restauriert: Staub und Kratzer entfernt, Details repariert, das Gesicht restauriert](images/restore_example.jpg)
 
+**Mehrere Bilder auf einmal** geht auch hier, wie auf Verbessern: Jedes Bild wird als Ganzes mit den gewählten
+Schritten und der Notiz restauriert (eine gemalte Maske und die Vorschau gehören zu einem Bild und entfallen; die
+Gesichter werden in jedem Bild gesucht). Das KI-Modell wird für den ganzen Stapel einmal geladen: Auf einem Mac mini
+mit 16 GB brauchten sechs Bilder mit *Starke Schäden* 153 s für das erste und etwa 120 s für jedes weitere.
+
+![Ein Stapel Bilder auf Restaurieren](images/screenshots/de/restore_batch.jpg)
+
 Restauriert alte Fotos: Farbstiche, verblasste Farben, weiche und unscharfe Bilder und Gesichter, Kratzer, Knicke,
 Flecken, Löcher und Schwarzweiß. Wähle das Foto (oder zieh es auf das Feld) und klicke auf **Restaurieren** oder drücke ⌘↩.
 Ein schwarzweißes oder getöntes Foto wird erkannt, und *Schwarzweißfoto kolorieren* wird dafür eingeschaltet.

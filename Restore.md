@@ -4,6 +4,13 @@
 
 ![An AI-made photo made old, and restored by VulKara: dust and scratches removed, details repaired, the face restored](images/restore_example.jpg)
 
+**Several pictures at once** works here too, as on Enhance: every picture is restored as a whole with the steps and
+the note set (a painted mask and the preview belong to one picture and are left out; the faces are found in each
+picture). The AI model is loaded once for the whole batch: on a 16 GB Mac mini six pictures with *Heavy damage* took
+153 s for the first and about 120 s for each of the others.
+
+![A batch of pictures on Restore](images/screenshots/restore_batch.jpg)
+
 Restores old photos: colour casts, faded colours, soft and blurred pictures and faces, scratches, creases, spots, holes,
 and black and white. Choose the photo (or drop it onto the field) and press **Restore** or ⌘↩. A black-and-white or
 toned photo is recognised and gets *Colour a black-and-white photo* switched on.
