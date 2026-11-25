@@ -179,6 +179,10 @@ Einzeldateien wie GGUF-Quantisierungen) antwortet mit der Liste seiner Modelldat
 Datei prüft diese. **Herunterladen** (Hugging Face, Civitai) oder **Importieren** (Datei, Ordner) startet es dann; das
 Namensfeld und das Komprimierungsmenü daneben sind optional.
 
+**Von einer Hugging-Face-Seite**: Ein Link `vulkara://import/hf?repo=besitzer/name` (ab 0.11.0, z. B. „Use this
+model“ auf Hugging Face, sobald VulKara dort gelistet ist) öffnet Hinzufügen mit eingetragenem Repository und prüft
+es; heruntergeladen wird erst, wenn du auf Herunterladen klickst. Andere Links werden nicht beachtet.
+
 Was beim Import passiert:
 
 - **Namen**: Ohne eigenen Namen wird ein Dateiimport nach der Datei benannt, die oft die Variante verrät

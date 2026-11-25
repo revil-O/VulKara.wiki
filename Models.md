@@ -166,6 +166,10 @@ GGUF quantizations) answers with the list of its model files and their sizes; a 
 **Download** (Hugging Face, Civitai) or **Import** (file, folder) then starts it; the name field and the compression
 menu next to it are optional.
 
+**From a Hugging Face page**: a `vulkara://import/hf?repo=owner/name` link (from 0.11.0, e.g. "Use this model"
+on Hugging Face once VulKara is listed there) opens Add with the repository filled in and checks it; it is downloaded
+only when you click Download. Any other link is ignored.
+
 What happens on import:
 
 - **Names**: without a name of your own, a file import is named after the file, which often tells the variant

@@ -173,6 +173,10 @@ quantizações GGUF) responde com a lista dos arquivos de modelo e seus tamanhos
 arquivo. **Baixar** (Hugging Face, Civitai) ou **Importar** (arquivo, pasta) então o inicia; o campo de nome e o menu de
 compressão ao lado são opcionais.
 
+**De uma página do Hugging Face**: um link `vulkara://import/hf?repo=dono/nome` (a partir da 0.11.0, por ex.
+“Use this model” no Hugging Face quando o VulKara estiver listado lá) abre Adicionar com o repositório preenchido e
+o verifica; o download só começa quando você clica em Baixar. Qualquer outro link é ignorado.
+
 O que acontece na importação:
 
 - **Nomes**: sem um nome escolhido por você, a importação de um arquivo recebe o nome do arquivo, que muitas vezes

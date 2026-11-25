@@ -175,6 +175,10 @@ cuantizaciones GGUF) responde con la lista de sus archivos de modelo y sus tama�
 **Descargar** (Hugging Face, Civitai) o **Importar** (archivo, carpeta) lo inicia después; el campo de nombre y el menú
 de compresión de al lado son opcionales.
 
+**Desde una página de Hugging Face**: un enlace `vulkara://import/hf?repo=propietario/nombre` (desde 0.11.0, p. ej.
+«Use this model» en Hugging Face cuando VulKara aparezca allí) abre Añadir con el repositorio ya escrito y lo
+comprueba; solo se descarga cuando pulsas Descargar. Cualquier otro enlace se ignora.
+
 Qué ocurre al importar:
 
 - **Nombres**: sin un nombre propio, una importación de archivo recibe el nombre del archivo, que a menudo indica la

@@ -175,6 +175,10 @@ ficheiros únicos, como quantizações GGUF) responde com a lista dos ficheiros 
 num ficheiro verifica esse ficheiro. **Transferir** (Hugging Face, Civitai) ou **Importar** (ficheiro, pasta) inicia-o
 então; o campo do nome e o menu de compressão ao lado são opcionais.
 
+**A partir de uma página do Hugging Face**: uma ligação `vulkara://import/hf?repo=dono/nome` (a partir da 0.11.0,
+por ex. «Use this model» no Hugging Face quando o VulKara lá estiver listado) abre Adicionar com o repositório
+preenchido e verifica-o; a transferência só começa quando clica em Transferir. Qualquer outra ligação é ignorada.
+
 O que acontece na importação:
 
 - **Nomes**: sem um nome escolhido por si, a importação de um ficheiro recebe o nome do ficheiro, que muitas vezes
