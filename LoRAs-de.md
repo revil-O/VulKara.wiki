@@ -16,6 +16,7 @@ FLUX.2, FLUX 3, Krea 2 …). Du kannst sie nach Familie filtern und ihre Namen, 
 - **Von der Seite**: was die Ersteller der LoRA auf Civitai oder Hugging Face geschrieben haben: Beschreibung, Tags,
   Versionshinweise, Lizenz und kommerzielle Nutzung. Es wird einmal gelesen, zwischengespeichert und lässt sich mit der
   Pfeiltaste aktualisieren.
+- **Eine neuere Version**: Bei einer LoRA von Civitai sagt die Seite, wenn es neuere Versionen für dieselbe Basis gibt (sie fragt Civitai einmal pro Sitzung); **Installieren** legt eine davon neben die LoRA, mit der Version im Namen.
 - **Empfohlene Einstellungen**: Stärke, Schritte, Guidance, Sampler und Clip Skip, wie von den Erstellern angegeben oder
   aus ihren Beispielbildern ermittelt.
 - **Prompts der Ersteller**: Beispiel-Prompts. **Ausprobieren** öffnet sie im Stärkenvergleich.

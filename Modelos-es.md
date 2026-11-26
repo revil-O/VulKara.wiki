@@ -110,7 +110,7 @@ lista.
 
 Cada tarjeta muestra una vista previa, los autores, la base, las descargas, los me gusta, las palabras clave, el tamaño y
 una línea sobre la licencia. **Instalar** pone la LoRA en las descargas de arriba de la página; después aparece en LoRAs
-y en la página LoRA. Para un repositorio de Hugging Face con varios archivos, el menú de la tarjeta elige el archivo.
+y en la página LoRA. Para un repositorio de Hugging Face con varios archivos, el menú de la tarjeta elige el archivo. Para una LoRA o un modelo de Civitai con varias versiones, el menú **Versión** elige una (nombre, base, fecha; *para otra base*, *instalada*); la imagen, las palabras clave y el tamaño la siguen. Una segunda versión de algo instalado se coloca al lado, con la versión en su nombre.
 Algunas LoRAs necesitan un token de acceso o una licencia aceptada en su página; la tarjeta lo indica. La flecha abre la
 página de la LoRA en el navegador.
 
@@ -174,6 +174,8 @@ repositorio de Hugging Face sin un modelo completo (sin estructura de Diffusers,
 cuantizaciones GGUF) responde con la lista de sus archivos de modelo y sus tamaños; un clic en un archivo comprueba ese.
 **Descargar** (Hugging Face, Civitai) o **Importar** (archivo, carpeta) lo inicia después; el campo de nombre y el menú
 de compresión de al lado son opcionales.
+
+Con un enlace de Civitai, la comprobación también muestra las versiones del modelo: el menú comprueba otra, y las versiones que este Mac no puede ejecutar aparecen en gris con el motivo.
 
 **Desde una página de Hugging Face**: un enlace `vulkara://import/hf?repo=propietario/nombre` (desde 0.11.0, p. ej.
 «Use this model» en Hugging Face cuando VulKara aparezca allí) abre Añadir con el repositorio ya escrito y lo

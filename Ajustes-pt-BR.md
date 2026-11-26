@@ -43,7 +43,7 @@ A barra de título de cada página mostra a versão (*v0.7.9*, um clique abre No
 *Atualização para a versão … disponível!*: um clique traz o cartão de volta. Se algo
 ainda estiver em andamento (imagens, downloads, um treinamento, a instalação de um runtime, uma descrição de imagem ou a
 exportação de um modelo), o cartão mostra e oferece **Atualizar depois** (o VulKara atualiza e reinicia assim que
-terminar; **Não esperar** desfaz isso) ou **Interromper e atualizar agora** (pergunta antes; um runtime sendo instalado
+terminar; **Não esperar** desfaz isso; enquanto isso nada novo começa) ou **Interromper e atualizar agora** (pergunta antes; um runtime sendo instalado
 termina primeiro). Só atualiza um app numa pasta onde ele pode escrever (em Aplicativos, não aberto
 pela imagem de disco). Instalado com o Homebrew? Funciona igual; `brew upgrade --cask vulkara` também.
 

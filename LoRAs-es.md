@@ -16,6 +16,7 @@ FLUX 3, Krea 2 …). Puedes filtrarlas por familia y buscar en sus nombres, pala
 - **De su página**: lo que los autores de la LoRA escribieron en Civitai o Hugging Face: descripción, etiquetas, notas
   de la versión, licencia y uso comercial. Se lee una vez, se guarda en caché y se puede actualizar con el botón de la
   flecha.
+- **Una versión más nueva**: para una LoRA de Civitai, la página avisa cuando hay versiones más nuevas para la misma base (pregunta a Civitai una vez por sesión); **Instalar** coloca una al lado de la LoRA, con la versión en su nombre.
 - **Ajustes recomendados**: intensidad, pasos, guidance, sampler y clip skip, tal como los indican los autores o
   deducidos de sus imágenes de ejemplo.
 - **Prompts de sus autores**: prompts de ejemplo. **Probar** los abre en la comparación de intensidades.

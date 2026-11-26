@@ -14,6 +14,7 @@ Pode filtrá-las por família e pesquisar nos nomes, palavras-gatilho e categori
 - **Categoria**: o seu próprio agrupamento, utilizado pela pesquisa.
 - **Da página dela**: o que os criadores da LoRA escreveram no Civitai ou no Hugging Face: descrição, etiquetas, notas
   da versão, licença e uso comercial. É lido uma vez, guardado em cache e pode ser atualizado com o botão da seta.
+- **Uma versão mais recente**: para uma LoRA do Civitai, a página indica quando há versões mais recentes para a mesma base (consulta o Civitai uma vez por sessão); **Instalar** coloca uma ao lado da LoRA, com a versão no nome.
 - **Definições recomendadas**: intensidade, passos, guidance, sampler e clip skip, conforme indicados pelos criadores
   ou deduzidos das respetivas imagens de exemplo.
 - **Prompts dos criadores**: prompts de exemplo. **Experimentar** abre-os na comparação de intensidades.

@@ -15,6 +15,7 @@ family and search their names, trigger words and categories.
 - **Category**: your own grouping, used by the search.
 - **From its page**: what the LoRA's makers wrote on Civitai or Hugging Face: description, tags, version notes,
   licence and commercial use. It is read once, cached, and can be refreshed with the arrow button.
+- **A newer version**: for a LoRA from Civitai, the page says when newer versions for the same base are there (it asks Civitai once per session); **Install** puts one beside the LoRA, with the version in its name.
 - **Recommended settings**: strength, steps, guidance, sampler and clip skip, as given by the makers or worked out
   from their example pictures.
 - **Prompts of its makers**: example prompts. **Try it** opens them in the strength comparison.

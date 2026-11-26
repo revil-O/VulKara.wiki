@@ -41,7 +41,7 @@ the release notes, **Later** hides the card until the next version. The title ro
 (*v0.7.9*, a click opens the Changelog) or, with a newer one, *Update to version … available!*: a click brings the
 card back. If something still runs (pictures, downloads, a training, a
 runtime install, a picture description or a model export), the card lists it and offers **Update afterwards** (VulKara
-updates and restarts as soon as it is done; **Don't wait** takes that back) or **Stop and update now** (asks first; a
+updates and restarts as soon as it is done; **Don't wait** takes that back; meanwhile no new work starts) or **Stop and update now** (asks first; a
 runtime being installed still finishes). It updates only an app in a folder it may write to (in Applications, not started from the disk image). Installed
 with Homebrew? It works the same; `brew upgrade --cask vulkara` does too.
 

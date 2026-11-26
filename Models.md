@@ -105,7 +105,7 @@ next to the source switch picks another base, and the search field (Return) narr
 
 Each card shows a preview, the makers, the base, downloads, likes, trigger words, the size and a line on the licence.
 **Install** puts the LoRA into the downloads at the top of the page; it then appears under LoRAs and on the LoRA page.
-For a Hugging Face repository with several files, the menu on the card picks the file. Some LoRAs need an access token
+For a Hugging Face repository with several files, the menu on the card picks the file. For a Civitai LoRA or model with several versions, the **Version** menu picks one (name, base, date; *for another base*, *installed*); picture, trigger words and size follow it. A second version of one that is installed goes beside it, with the version in its name. Some LoRAs need an access token
 or a licence accepted on their page; the card says so. The arrow opens the LoRA's page in the browser.
 
 While nudity is not allowed (Settings → Content), LoRAs and pictures for adults are left out: those Civitai marks as
@@ -165,6 +165,8 @@ words of a LoRA. A Hugging Face repository without a complete model (no diffuser
 GGUF quantizations) answers with the list of its model files and their sizes; a click on a file checks that one.
 **Download** (Hugging Face, Civitai) or **Import** (file, folder) then starts it; the name field and the compression
 menu next to it are optional.
+
+For a Civitai link the check also lists the model's versions: the menu checks another one, and versions this Mac can not run are greyed out with the reason.
 
 **From a Hugging Face page**: a `vulkara://import/hf?repo=owner/name` link (from 0.11.0, e.g. "Use this model"
 on Hugging Face once VulKara is listed there) opens Add with the repository filled in and checks it; it is downloaded

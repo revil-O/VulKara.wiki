@@ -109,7 +109,7 @@ pesquisa (Return) restringe a lista.
 
 Cada cartão mostra uma pré-visualização, os criadores, a base, transferências, gostos, palavras-gatilho, o tamanho e
 uma linha sobre a licença. **Instalar** coloca a LoRA nas transferências no topo da página; depois aparece em LoRAs e
-na página LoRA. Para um repositório do Hugging Face com vários ficheiros, o menu no cartão escolhe o ficheiro. Algumas
+na página LoRA. Para um repositório do Hugging Face com vários ficheiros, o menu no cartão escolhe o ficheiro. Para uma LoRA ou um modelo do Civitai com várias versões, o menu **Versão** escolhe uma (nome, base, data; *para outra base*, *instalada*); imagem, palavras-gatilho e tamanho acompanham a escolha. Uma segunda versão de algo instalado fica ao lado, com a versão no nome. Algumas
 LoRAs precisam de um token de acesso ou de uma licença aceite na respetiva página; o cartão indica-o. A seta abre a
 página da LoRA no navegador.
 
@@ -174,6 +174,8 @@ palavras-gatilho de uma LoRA. Um repositório do Hugging Face sem um modelo comp
 ficheiros únicos, como quantizações GGUF) responde com a lista dos ficheiros de modelo e respetivos tamanhos; um clique
 num ficheiro verifica esse ficheiro. **Transferir** (Hugging Face, Civitai) ou **Importar** (ficheiro, pasta) inicia-o
 então; o campo do nome e o menu de compressão ao lado são opcionais.
+
+Com uma ligação do Civitai, a verificação também lista as versões do modelo: o menu verifica outra, e as versões que este Mac não consegue executar aparecem a cinzento com o motivo.
 
 **A partir de uma página do Hugging Face**: uma ligação `vulkara://import/hf?repo=dono/nome` (a partir da 0.11.0,
 por ex. «Use this model» no Hugging Face quando o VulKara lá estiver listado) abre Adicionar com o repositório

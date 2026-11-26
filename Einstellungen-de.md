@@ -44,7 +44,7 @@ Die Titelzeile jeder Seite zeigt die Version (*v0.7.9*, ein Klick öffnet die Ä
 *Update auf Version … vorhanden!*: ein Klick holt die Karte zurück.
 Läuft noch etwas (Bilder, Downloads, ein Training, eine
 Laufzeit-Installation, eine Bildbeschreibung oder ein Modell-Export), nennt die Karte es und bietet **Danach
-aktualisieren** (VulKara aktualisiert und startet neu, sobald es fertig ist; **Nicht warten** nimmt das zurück) oder
+aktualisieren** (VulKara aktualisiert und startet neu, sobald es fertig ist; **Nicht warten** nimmt das zurück; solange startet nichts Neues) oder
 **Abbrechen und jetzt aktualisieren** (fragt vorher; eine Laufzeit, die gerade installiert wird, läuft noch zu Ende).
 Aktualisiert wird nur eine App in einem Ordner, in den sie
 schreiben darf (in Programme, nicht aus dem Disk-Image gestartet). Mit Homebrew installiert? Das geht genauso;

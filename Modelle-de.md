@@ -113,7 +113,7 @@ das Suchfeld (Return) grenzt die Liste ein.
 
 Jede Karte zeigt eine Vorschau, die Ersteller, die Basis, Downloads, Likes, Trigger-Wörter, die Größe und eine Zeile
 zur Lizenz. **Installieren** legt die LoRA in die Downloads oben auf der Seite; danach erscheint sie unter LoRAs und auf
-der Seite LoRA. Bei einem Hugging-Face-Repository mit mehreren Dateien wählt das Menü auf der Karte die Datei. Manche
+der Seite LoRA. Bei einem Hugging-Face-Repository mit mehreren Dateien wählt das Menü auf der Karte die Datei. Bei einer Civitai-LoRA oder einem Civitai-Modell mit mehreren Versionen wählt das Menü **Version** eine aus (Name, Basis, Datum; *für eine andere Basis*, *installiert*); Bild, Triggerwörter und Größe folgen der Wahl. Eine zweite Version von etwas Installiertem kommt daneben, mit der Version im Namen. Manche
 LoRAs brauchen ein Zugriffstoken oder eine auf ihrer Seite akzeptierte Lizenz; die Karte sagt es dann. Der Pfeil öffnet
 die Seite der LoRA im Browser.
 
@@ -178,6 +178,8 @@ und die Trigger-Wörter einer LoRA. Ein Hugging-Face-Repository ohne vollständi
 Einzeldateien wie GGUF-Quantisierungen) antwortet mit der Liste seiner Modelldateien und ihrer Größen; ein Klick auf eine
 Datei prüft diese. **Herunterladen** (Hugging Face, Civitai) oder **Importieren** (Datei, Ordner) startet es dann; das
 Namensfeld und das Komprimierungsmenü daneben sind optional.
+
+Bei einem Civitai-Link nennt die Prüfung auch die Versionen des Modells: Das Menü prüft eine andere, Versionen, die dieser Mac nicht ausführen kann, sind ausgegraut und nennen den Grund.
 
 **Von einer Hugging-Face-Seite**: Ein Link `vulkara://import/hf?repo=besitzer/name` (ab 0.11.0, z. B. „Use this
 model“ auf Hugging Face, sobald VulKara dort gelistet ist) öffnet Hinzufügen mit eingetragenem Repository und prüft
