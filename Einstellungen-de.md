@@ -42,7 +42,11 @@ VulKara-Releases und Gatekeeper) und setzt es an die Stelle der App, sobald VulK
 Version. **Was ist neu** öffnet die Release-Notizen, **Später** blendet die Karte bis zur nächsten Version aus.
 Die Titelzeile jeder Seite zeigt die Version (*v0.7.9*, ein Klick öffnet die Änderungen) oder bei einer neueren
 *Update auf Version … vorhanden!*: ein Klick holt die Karte zurück.
-Aktualisiert wird nur, während nichts erzeugt oder installiert wird, und nur eine App in einem Ordner, in den sie
+Läuft noch etwas (Bilder, Downloads, ein Training, eine
+Laufzeit-Installation, eine Bildbeschreibung oder ein Modell-Export), nennt die Karte es und bietet **Danach
+aktualisieren** (VulKara aktualisiert und startet neu, sobald es fertig ist; **Nicht warten** nimmt das zurück) oder
+**Abbrechen und jetzt aktualisieren** (fragt vorher; eine Laufzeit, die gerade installiert wird, läuft noch zu Ende).
+Aktualisiert wird nur eine App in einem Ordner, in den sie
 schreiben darf (in Programme, nicht aus dem Disk-Image gestartet). Mit Homebrew installiert? Das geht genauso;
 `brew upgrade --cask vulkara` auch.
 

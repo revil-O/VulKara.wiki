@@ -39,8 +39,10 @@ release. When there is a newer one, a card in the corner says so: **Update and r
 and Gatekeeper) and puts it in place of the app once VulKara has quit; then the new version starts. **What's new** opens
 the release notes, **Later** hides the card until the next version. The title row of every page shows the version
 (*v0.7.9*, a click opens the Changelog) or, with a newer one, *Update to version … available!*: a click brings the
-card back. It updates only while nothing is being made or
-installed, and only an app in a folder it may write to (in Applications, not started from the disk image). Installed
+card back. If something still runs (pictures, downloads, a training, a
+runtime install, a picture description or a model export), the card lists it and offers **Update afterwards** (VulKara
+updates and restarts as soon as it is done; **Don't wait** takes that back) or **Stop and update now** (asks first; a
+runtime being installed still finishes). It updates only an app in a folder it may write to (in Applications, not started from the disk image). Installed
 with Homebrew? It works the same; `brew upgrade --cask vulkara` does too.
 
 ### Folders

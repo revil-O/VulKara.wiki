@@ -128,6 +128,7 @@ anderen Modells die Einstellungen bei, damit sich Modelle mit denselben Werten v
 
 - Lass **Es ist ein Foto: zuerst aufbereiten** eingeschaltet, wenn das Steuerbild ein normales Foto ist. Schalte es
   aus, wenn das Steuerbild schon ein Skelett, eine Tiefenkarte oder ein Kantenbild ist.
+- **Tiefenmodell** (bei Tiefe und einem Foto): *Small* (schnell, Standard) oder *Base* (feinere Kanten: Haare, Pflanzen, dünne Masten; 0,2 s, einmal geladen, 390 MB, nicht kommerzielle Lizenz).
 - **Gewichtung** (0–2) legt fest, wie streng das Ergebnis dem Steuerbild folgt.
 - Das Steuerungsmodell wird beim ersten Einsatz heruntergeladen.
 

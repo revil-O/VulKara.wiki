@@ -41,8 +41,11 @@ verifica-a (o checksum SHA-256 que o GitHub indica para o ficheiro, a versão qu
 versões do VulKara e o Gatekeeper) e coloca-a no lugar da app quando o VulKara é encerrado; depois a nova versão
 arranca. **Notas da versão** abre as notas da versão, **Mais tarde** esconde o cartão até à próxima versão.
 A barra de título de cada página mostra a versão (*v0.7.9*, um clique abre Novidades) ou, com uma mais recente,
-*Atualização para a versão … disponível!*: um clique traz o cartão de volta. Só atualiza
-enquanto nada está a ser gerado ou instalado, e só uma app numa pasta onde pode escrever (em Aplicações, não aberta a
+*Atualização para a versão … disponível!*: um clique traz o cartão de volta. Se algo
+ainda estiver em curso (imagens, transferências, um treino, a instalação de um runtime, uma descrição de imagem ou a
+exportação de um modelo), o cartão indica-o e oferece **Atualizar depois** (o VulKara atualiza e reinicia assim que
+terminar; **Não esperar** anula isso) ou **Parar e atualizar agora** (pergunta antes; um runtime a ser instalado termina
+primeiro). Só atualiza uma app numa pasta onde pode escrever (em Aplicações, não aberta a
 partir da imagem de disco). Instalada com o Homebrew? Funciona da mesma forma; `brew upgrade --cask vulkara` também.
 
 ### Pastas

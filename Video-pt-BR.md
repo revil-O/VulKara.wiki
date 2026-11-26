@@ -16,6 +16,7 @@ Cria um vídeo curto. Dois tipos de modelos fazem isso (Modelos → Recomendados
   começa só com o prompt.
 - **Prompt**: o que acontece, como movimento, câmera, clima e, no LTX-2.3, o som: *a red fox trots through fresh snow
   at sunrise, soft crunching footsteps and distant birdsong*.
-- **Duração**: 1–5 segundos.
-- **Resolução**: 480p ou 720p (o LTX-2.3 arredonda os lados para passos de 64 px).
+- **Duração**: 1–5 segundos, com o LTX-2.3 até 20 segundos (num Mac mini M4 com 16 GB, 10 s levaram cerca de 15 minutos e 20 s cerca de 35; a memória continua a mesma).
+- **Quadros por segundo** (LTX-2.3): 24 ou 30 fps.
+- **Resolução**: 480p ou 720p, com o LTX-2.3 num Mac a partir de 24 GB também 1080p (o LTX-2.3 arredonda os lados para passos de 64 px; com 16 GB, 1080p usou toda a memória e cerca de uma hora para 5 s).
 - **Com som** (LTX-2.3): desligado, cria o vídeo sem faixa de som.

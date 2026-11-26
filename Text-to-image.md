@@ -119,6 +119,7 @@ settings, so that models can be compared with the same ones:
 
 - Leave **It is a photo: prepare it first** on when the control picture is a normal photo. Switch it off when the
   control picture is already a skeleton, depth map or edge picture.
+- **Depth model** (with Depth and a photo): *Small* (fast, the default) or *Base* (finer edges: hair, plants, thin poles; 0.2 s, downloaded once, 390 MB, non-commercial licence).
 - **Weight** (0–2) sets how strictly the result follows the control picture.
 - The control model is downloaded the first time it is used.
 

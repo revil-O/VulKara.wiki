@@ -124,6 +124,7 @@ mantém os ajustes, para que os modelos possam ser comparados com os mesmos valo
 
 - Deixe **É uma foto: prepará-la antes** ativado quando a imagem de controle for uma foto normal. Desative quando a
   imagem de controle já for um esqueleto, um mapa de profundidade ou uma imagem de bordas.
+- **Modelo de profundidade** (com Profundidade e uma foto): *Small* (rápido, padrão) ou *Base* (bordas mais finas: cabelo, plantas, postes finos; 0,2 s, baixado uma vez, 390 MB, licença não comercial).
 - **Peso** (0–2) define o quanto o resultado segue rigorosamente a imagem de controle.
 - O modelo de controle é baixado na primeira vez que é usado.
 

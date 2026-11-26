@@ -124,6 +124,7 @@ mantém as definições, para que os modelos possam ser comparados com os mesmos
 
 - Deixe **É uma foto: prepará-la primeiro** ativado quando a imagem de controlo for uma foto normal. Desative-o quando a
   imagem de controlo já for um esqueleto, um mapa de profundidade ou uma imagem de contornos.
+- **Modelo de profundidade** (com Profundidade e uma foto): *Small* (rápido, predefinição) ou *Base* (contornos mais finos: cabelo, plantas, postes finos; 0,2 s, transferido uma vez, 390 MB, licença não comercial).
 - **Peso** (0–2) define com que rigor o resultado segue a imagem de controlo.
 - O modelo de controlo é transferido na primeira vez que é utilizado.
 

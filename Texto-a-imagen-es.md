@@ -124,6 +124,7 @@ los ajustes, para poder comparar modelos con los mismos:
 
 - Deja activado **Es una foto: prepararla primero** cuando la imagen de control sea una foto normal. Desactívalo
   cuando la imagen de control ya sea un esqueleto, un mapa de profundidad o una imagen de bordes.
+- **Modelo de profundidad** (con Profundidad y una foto): *Small* (rápido, por defecto) o *Base* (bordes más finos: pelo, plantas, postes finos; 0,2 s, se descarga una vez, 390 MB, licencia no comercial).
 - **Peso** (0–2) ajusta con qué rigor sigue el resultado a la imagen de control.
 - El modelo de control se descarga la primera vez que se usa.
 

@@ -16,6 +16,7 @@ Macht ein kurzes Video. Das können zwei Arten von Modellen (Modelle → Empfohl
   auch nur aus dem Prompt.
 - **Prompt**: was passiert, etwa Bewegung, Kamera, Stimmung und bei LTX-2.3 der Ton: *a red fox trots through fresh
   snow at sunrise, soft crunching footsteps and distant birdsong*.
-- **Länge**: 1–5 Sekunden.
-- **Auflösung**: 480p oder 720p (LTX-2.3 rundet die Seiten auf Schritte von 64 px).
+- **Länge**: 1–5 Sekunden, mit LTX-2.3 bis 20 Sekunden (auf einem Mac mini M4 mit 16 GB brauchten 10 s etwa 15 Minuten, 20 s etwa 35; der Speicher bleibt gleich).
+- **Bildrate** (LTX-2.3): 24 oder 30 fps.
+- **Auflösung**: 480p oder 720p, mit LTX-2.3 auf einem Mac ab 24 GB auch 1080p (LTX-2.3 rundet die Seiten auf Schritte von 64 px; auf 16 GB brauchte 1080p den ganzen Speicher und etwa eine Stunde für 5 s).
 - **Mit Ton** (LTX-2.3): aus macht das Video ohne Tonspur.
