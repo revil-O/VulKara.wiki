@@ -75,3 +75,29 @@ gelöscht.
 
 Der **Hinweis** ist ein dreizeiliges Textfeld (an seiner rechten unteren Ecke lässt es sich höher ziehen) für das, was
 das Foto zeigt, z. B. *ein Hochzeitsfoto aus den 1950ern*; er hilft der KI.
+
+### Scans: Fotos aus einem Flachbett-Scan
+
+![Scans](images/screenshots/de/scans.jpg)
+
+**Scans** (im Menü unter Restaurieren) schneidet die Fotos aus Flachbett-Scans aus: Das Weiß des Scannerdeckels drumherum
+fällt weg, jedes Foto wird gerade gestellt, und mehrere Fotos auf einem Scan werden zu je einer Datei. Zieh PNG- oder
+JPEG-Scans auf die Seite oder wähle mit **Scans laden …** Dateien oder einen ganzen Ordner; die Fotos werden sofort
+gefunden, ohne KI (etwa eine Sekunde für einen A4-Scan mit 600 dpi).
+
+Jedes Foto bekommt einen nummerierten Rahmen. Zieh den Rahmen, um ihn zu verschieben, seine Ecken und Kanten, um die
+Größe zu ändern, und den runden Griff darüber, um ihn von Hand gerade zu stellen. **↻** dreht ein Foto, das quer oder
+kopfüber lag, um 90° im Uhrzeigersinn; der Pfeil in der Mitte zeigt, welche Seite oben wird. **×** entfernt einen
+Rahmen, mit **Neuer Rahmen** ziehst du einen über ein Foto, das nicht gefunden wurde (das kann bei einem hellen Foto
+auf weißem Deckel passieren). Ein weißer Papierrand alter Abzüge wird mit dem Deckel abgeschnitten. Ein Foto, das in zwei Rahmen geteilt wurde (ein heller Streifen
+quer hindurch): beide entfernen, einen neuen ziehen; zwei Fotos mit weniger als etwa einem Millimeter Abstand: je einen
+Rahmen ziehen.
+
+**Alle exportieren** speichert jedes Foto als PNG mit dem Namen seines Scans, z. B. *Album 3 – Foto 1.png*, im
+Export-Ordner (Einstellungen → Ordner → *Ausgeschnittene Scans*, Standard `~/VulKara/scans`). Die Nummern folgen der
+Lage der Fotos auf dem Scan, zeilenweise von oben. Ein 16-Bit-Scan ergibt 16-Bit-Fotos; DPI und Farbprofil bleiben
+erhalten. Eine vorhandene Datei wird nie überschrieben: Die neue bekommt (2), (3) …
+
+**In Restore wiederherstellen** schickt alle exportierten Fotos als Stapel an Restaurieren, mit eingeschaltetem **Auch
+in den Export-Ordner**: Jedes restaurierte Foto wird dort als *… – restauriert.png* abgelegt, neben dem ausgeschnittenen
+Foto, das unverändert bleibt. Restaurierte Fotos haben 8 Bit je Farbe.

@@ -73,3 +73,28 @@ incluidas y se eliminan con su **×**.
 
 La **nota** es un campo de texto de tres líneas (se puede agrandar desde su esquina inferior derecha) para lo que muestra
 la foto, p. ej. *una foto de boda de los años 50*; ayuda a la IA.
+
+### Escaneos: fotos de un escáner plano
+
+![Escaneos](images/screenshots/es/scans.jpg)
+
+**Escaneos** (en el menú, debajo de Restaurar) recorta las fotos de escaneos de escáner plano: el blanco de la tapa del
+escáner alrededor desaparece, cada foto se endereza y varias fotos en un escaneo pasan a ser un archivo cada una.
+Arrastra escaneos PNG o JPEG a la página, o elige archivos o una carpeta entera con **Cargar escaneos …**; las fotos se
+encuentran al instante, sin IA (alrededor de un segundo para un escaneo A4 a 600 dpi).
+
+Cada foto recibe un marco numerado. Arrastra el marco para moverlo, sus esquinas y bordes para cambiar el tamaño, y el
+tirador redondo de arriba para enderezarlo a mano. **↻** gira 90° en el sentido de las agujas del reloj una foto que
+estaba de lado o del revés; la flecha del centro indica qué lado queda arriba. **×** quita un marco y con **Nuevo
+marco** dibujas uno sobre una foto que no se encontró (puede pasar con una foto clara sobre una tapa blanca). El borde
+blanco de papel de las copias antiguas se recorta junto con la tapa. Una foto partida en dos marcos (una franja clara la cruza): quita ambos y dibuja uno; dos fotos
+a menos de un milímetro: dibuja un marco para cada una.
+
+**Exportar todo** guarda cada foto como PNG con el nombre de su escaneo, p. ej. *Álbum 3 – Foto 1.png*, en la carpeta de
+exportación (Ajustes → Carpetas → *Escaneos recortados*, por defecto `~/VulKara/scans`). Los números siguen el lugar de
+las fotos en el escaneo, fila por fila desde arriba. Un escaneo de 16 bits da fotos de 16 bits; se conservan los DPI y
+el perfil de color. Nunca se sobrescribe un archivo: el nuevo recibe (2), (3) …
+
+**Restaurarlas en Restore** envía todas las fotos exportadas a Restaurar como lote, con **También a la carpeta de
+exportación** activado: cada foto restaurada se copia allí como *… – restaurada.png*, junto a la foto recortada, que
+queda igual. Las fotos restauradas tienen 8 bits por color.

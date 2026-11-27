@@ -70,3 +70,28 @@ name of your own; own templates appear after the built-in ones and are deleted w
 
 The **note** is a three-line text field (it can be made taller at its lower right corner) for what the photo shows,
 e.g. *a wedding photo from the 1950s*; it helps the AI.
+
+### Scans: photos from a flatbed scan
+
+![Scans](images/screenshots/scans.jpg)
+
+**Scans** (under Restore in the menu) cuts the photos out of flatbed scans: the white of the scanner lid around them
+goes, each photo is straightened, and several photos on one scan become one file each. Drop PNG or JPEG scans onto the
+page, or choose files or a whole folder with **Load scans …**; the photos are found at once, without AI (about one
+second for an A4 scan at 600 dpi).
+
+Each photo gets a numbered frame. Drag the frame to move it, its corners and edges to resize it, and the round handle
+above it to straighten it by hand. **↻** turns a photo that lay sideways or upside down by a quarter clockwise; the
+arrow in the middle shows which side becomes the top. **×** removes a frame, **New frame** lets you draw one over a
+photo that was missed (a light photo on a white lid can be). A white paper border of old prints is cut off with the
+lid. A photo split into two frames (a light band across it): remove both and draw one; two photos less
+than about a millimetre apart: draw one frame for each.
+
+**Export all** saves every photo as a PNG named after its scan, e.g. *Album 3 – Photo 1.png*, into the export folder
+(Settings → Folders → *Cut-out scans*, by default `~/VulKara/scans`). The numbers follow the photos' places on the scan,
+row by row from the top. A 16-bit scan gives 16-bit photos; DPI and colour profile are kept. An existing file is
+never overwritten: the new one gets (2), (3) …
+
+**Restore them** sends all exported photos to Restore as a batch, with **Also into the export folder** switched on:
+each restored photo is copied there as *… – restored.png*, next to the cut-out photo, which stays as it is. Restored
+photos have 8 bits per colour.

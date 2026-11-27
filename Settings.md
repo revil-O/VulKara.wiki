@@ -142,7 +142,7 @@ A browser shows only the pages for generating and watching — Text, Image, Vide
 Models, History (view, favourite, delete), Favorites, Tips, Changelog. On **Models** it chooses, finds (*Find models*,
 *Find LoRAs*) and installs models and LoRAs from *Recommended*, Hugging Face and Civitai; adding files of the Mac,
 renaming, exporting and removing stay on the Mac, as do helper models. The other pages that belong on the Mac stay
-there (Settings, Training, Enhance, Upscale, Restore, Canvas, Hardware, Logs, Licenses, About): a browser cannot change
+there (Settings, Training, Enhance, Upscale, Restore, Scans, Canvas, Hardware, Logs, Licenses, About): a browser cannot change
 settings, install runtimes, or reach any file on the Mac other than the pictures it is shown. Each device
 keeps its own language, chosen in the browser; the Mac's own language is untouched. In the browser, **Share** opens
 the phone's share sheet (WhatsApp, Signal, Telegram, Threema, Mail …) and **Copy picture** is there as well, both

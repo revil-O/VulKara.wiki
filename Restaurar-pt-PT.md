@@ -73,3 +73,30 @@ das incorporadas e são apagadas com o respetivo **×**.
 
 A **nota** é um campo de texto de três linhas (pode ser aumentado pelo canto inferior direito) para o que a foto
 mostra, por ex. *uma fotografia de casamento dos anos 1950*; ajuda a IA.
+
+### Digitalizações: fotografias de um scanner de mesa
+
+![Digitalizações](images/screenshots/pt-PT/scans.jpg)
+
+**Digitalizações** (no menu *Digitalizar*, abaixo de Restaurar) recorta as fotografias de digitalizações de scanner de mesa: o branco
+da tampa do scanner à volta desaparece, cada fotografia é endireitada e várias fotografias numa digitalização passam a
+ser um ficheiro cada. Arraste digitalizações PNG ou JPEG para a página ou escolha ficheiros ou uma pasta inteira com
+**Carregar digitalizações …**; as fotografias são encontradas de imediato, sem IA (cerca de um segundo para uma
+digitalização A4 a 600 dpi).
+
+Cada fotografia recebe uma moldura numerada. Arraste a moldura para a mover, os cantos e margens para mudar o tamanho e
+a pega redonda por cima para a endireitar à mão. **↻** roda 90° no sentido dos ponteiros do relógio uma fotografia que
+estava de lado ou ao contrário; a seta no meio indica que lado fica em cima. **×** remove uma moldura e com **Nova
+moldura** desenha uma sobre uma fotografia que não foi encontrada (pode acontecer com uma fotografia clara numa tampa
+branca). A margem branca de papel das cópias antigas é recortada juntamente com a tampa. Uma fotografia dividida em duas molduras (uma faixa clara atravessa-a): remova as duas
+e desenhe uma; duas fotografias a menos de um milímetro: desenhe uma moldura para cada.
+
+**Exportar tudo** guarda cada fotografia como PNG com o nome da sua digitalização, por exemplo *Álbum 3 – Fotografia
+1.png*, na pasta de exportação (Definições → Pastas → *Digitalizações recortadas*, por omissão `~/VulKara/scans`). Os
+números seguem o lugar das fotografias na digitalização, linha a linha de cima para baixo. Uma digitalização de 16 bits
+dá fotografias de 16 bits; DPI e perfil de cor são mantidos. Um ficheiro existente nunca é substituído: o novo recebe
+(2), (3) …
+
+**Restaurar no Restore** envia todas as fotografias exportadas para o Restaurar como lote, com **Também na pasta de
+exportação** ligado: cada fotografia restaurada é copiada para lá como *… – restaurada.png*, ao lado da fotografia
+recortada, que fica como está. As fotografias restauradas têm 8 bits por cor.
