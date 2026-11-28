@@ -59,6 +59,7 @@ Klicke auf eine Kachel, um sie in der [großen Ansicht](Die-grosse-Ansicht-de#18
 | **Steuerung** | Keine, Pose, Tiefe, Kanten, Strichzeichnung, Skizze, Kachel | Lenkt den Bildaufbau mit einem Steuerbild, siehe unten. Nur sichtbar, wenn das Modell es unterstützt. |
 | **Sampler** | je nach Familie | Das Verfahren, das Schritt für Schritt das Rauschen entfernt. *Standard* ist der eigene des Modells. Die zweite Liste legt den Rauschverlauf fest (Karras, Exponential, Beta); sie ist aus, solange der Sampler auf *Standard* steht. |
 | **Seed** | Zahl oder leer | Derselbe Seed mit denselben Einstellungen ergibt dasselbe Bild. Leer heißt zufällig; der Würfel-Button stellt wieder auf zufällig. |
+| **Seeds** (mehrere Bilder) | Hochzählen oder Jedes zufällig | Hochzählen: Die Bilder bekommen den Seed, dann Seed + 1, + 2 … Jedes zufällig: Jedes Bild bekommt einen eigenen zufälligen Seed. Der Verlauf behält den Seed jedes Bildes, „Erneut erzeugen“ trifft also genau dieses Bild. |
 | **Bilder** | 1–20 | Wie viele Bilder erstellt werden, jedes mit eigenem Seed. |
 | **LoRAs** | bis zu 3 | Erweiterungen, die dem Modell einen Stil, eine Person oder ein Objekt beibringen, jede mit eigener Gewichtung (−2 bis 2; − und + daneben ändern sie in Zehntelschritten, auch am Handy). Angeboten werden nur LoRAs der Familie des Modells. |
 | **Nicht im Bild** | Text | Der Negativ-Prompt: was nicht erscheinen soll. Nur sichtbar, wenn das Modell einen unterstützt. |

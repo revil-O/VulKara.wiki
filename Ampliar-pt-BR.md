@@ -24,6 +24,7 @@ detalhes, limites de tamanho e tamanho do download e, abaixo de uma linha, a lic
 
 | Ferramenta | O que faz | Roda em | Tamanho · licença |
 | --- | --- | --- | --- |
+| **Linhas convergentes** | endireita as verticais convergentes de prédios fotografados de baixo ou de cima, sem modelo; os cantos vazios são recortados. **Intensidade** define quanto (70–90 % costuma parecer mais natural). Uma foto sem verticais claras, ou tirada quase na vertical para cima, fica como está | CPU | embutida · VulKara |
 | **Nitidez (NAFNet)** | remove o desfoque de fotos tremidas ou levemente fora de foco | CPU | 92 MB · MIT |
 | **Reduzir ruído (SCUNet)** | remove o ruído de fotos reais (ISO alto, pouca luz) | GPU | 72 MB · Apache-2.0 |
 | **Ampliar ×4 (SwinIR)** | amplia fotos reais quatro vezes e recria detalhes finos; uma imagem com mais de 2048 px no lado maior é primeiro reduzida a 2048 (a nota do resultado avisa isso), então os resultados chegam a no máximo 8192 px | GPU | 67 MB · Apache-2.0 |

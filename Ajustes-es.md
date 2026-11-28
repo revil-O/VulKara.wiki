@@ -186,6 +186,7 @@ disponible; una que nunca se eligió muestra el mensaje *no se entregó a la app
   LoRAs sin origen conocido (importados desde el disco) se buscan en Civitai por su SHA-256: sus palabras clave, una
   imagen de vista previa y la licencia en la página Licencias. Solo se envía la suma de verificación, pero le dice a
   Civitai qué archivos hay en este Mac. Desactivado, indica tú mismo la página de ese archivo en la página Licencias.
+- **Vistas previas de modelos y LoRAs** (sin ajuste): en cada inicio VulKara obtiene las vistas previas que faltan del lugar de donde vino el modelo o la LoRA (Civitai, o Hugging Face: una imagen del repositorio o de su ficha del modelo); no se consulta ningún otro servidor, y una fuente sin imagen no se vuelve a consultar. Las imágenes de las fichas pasan antes por el filtro de contenido.
 - **Buscar actualizaciones de la app y de los runtimes una vez al día**: activado por defecto; consulta
   [Búsqueda de actualizaciones](#búsqueda-de-actualizaciones). Desactivado, **Comprobar ahora** sigue preguntando cuando quieras.
 - **Caché de prompts**: los prompts ya codificados se guardan en este Mac (como máximo 2 GB, primero se van los que

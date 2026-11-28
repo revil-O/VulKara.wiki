@@ -54,6 +54,7 @@ running job shows its progress on its tile, and a waiting job shows its place in
 | **Control** | None, Pose, Depth, Edges, Line art, Scribble, Tile | Guides the composition with a control picture, see below. Only shown when the model supports it. |
 | **Sampler** | depends on the family | The method that removes noise step by step. *Default* is the model's own. The second list sets the noise schedule (Karras, Exponential, Beta); it is off while the sampler is *Default*. |
 | **Seed** | number or empty | The same seed with the same settings gives the same picture. Empty means random; the dice button sets it back to random. |
+| **Seeds** (several pictures) | Counting up or Each one random | Counting up: the pictures take the seed, then seed + 1, + 2 … Each one random: every picture its own random seed. The history keeps each picture's seed, so Generate again makes exactly that picture. |
 | **Pictures** | 1–20 | How many pictures are made, each with its own seed. |
 | **LoRAs** | up to 3 | Add-ons that teach the model a style, person or object, each with its own weight (−2 to 2; the − and + next to it step it by a tenth, also on a phone). Only LoRAs of the model's family are offered. |
 | **Not in the picture** | text | The negative prompt: what should not appear. Only shown when the model supports one. |

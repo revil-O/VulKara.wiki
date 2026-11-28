@@ -25,6 +25,7 @@ nota y el origen.
 
 | Herramienta | Qué hace | Se ejecuta en | Tamaño · licencia |
 | --- | --- | --- | --- |
+| **Líneas convergentes** | endereza las verticales convergentes de edificios fotografiados desde abajo o desde arriba, sin modelo; las esquinas vacías se recortan. **Intensidad** fija cuánto (70–90 % suele verse más natural). Una foto sin verticales claras, o tomada casi en vertical hacia arriba, queda igual | CPU | integrada · VulKara |
 | **Enfocar (NAFNet)** | elimina el desenfoque de fotos movidas o ligeramente desenfocadas | CPU | 92 MB · MIT |
 | **Reducir ruido (SCUNet)** | elimina el ruido de fotos reales (ISO alto, poca luz) | GPU | 72 MB · Apache-2.0 |
 | **Ampliar ×4 (SwinIR)** | amplía fotos reales cuatro veces y recrea el detalle fino; una imagen de más de 2048 px en el lado más largo se reduce primero a 2048 (la nota del resultado lo indica), así que los resultados llegan como máximo a 8192 px | GPU | 67 MB · Apache-2.0 |

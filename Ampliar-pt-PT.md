@@ -25,6 +25,7 @@ origem.
 
 | Ferramenta | O que faz | Executada em | Tamanho · licença |
 | --- | --- | --- | --- |
+| **Linhas convergentes** | endireita as verticais convergentes de edifícios fotografados de baixo ou de cima, sem modelo; os cantos vazios são recortados. **Intensidade** define quanto (70–90 % parece muitas vezes mais natural). Uma fotografia sem verticais claras, ou tirada quase na vertical para cima, fica como está | CPU | integrada · VulKara |
 | **Nitidez (NAFNet)** | remove a desfocagem de fotos tremidas ou ligeiramente desfocadas | CPU | 92 MB · MIT |
 | **Reduzir ruído (SCUNet)** | remove o ruído de fotos reais (ISO elevado, pouca luz) | GPU | 72 MB · Apache-2.0 |
 | **Ampliar ×4 (SwinIR)** | amplia fotos reais quatro vezes e recria detalhes finos; uma imagem com mais de 2048 px no lado maior é primeiro reduzida a 2048 (a nota do resultado indica-o), pelo que os resultados chegam no máximo a 8192 px | GPU | 67 MB · Apache-2.0 |

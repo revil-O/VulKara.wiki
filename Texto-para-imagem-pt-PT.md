@@ -57,6 +57,7 @@ fila. Clique numa miniatura para a abrir na [vista grande](A-vista-grande-pt-PT#
 | **Controlo** | Nenhum, Pose, Profundidade, Contornos, Line art, Rabisco, Tile | Orienta a composição com uma imagem de controlo, consulte abaixo. Só aparece quando o modelo o suporta. |
 | **Sampler** | depende da família | O método que remove o ruído passo a passo. *Predefinido* é o do próprio modelo. A segunda lista define o escalonamento do ruído (Karras, Exponential, Beta); fica desativada enquanto o sampler é *Predefinido*. |
 | **Seed** | número ou vazio | A mesma seed com as mesmas definições dá a mesma imagem. Vazio significa aleatório; o botão do dado volta a aleatório. |
+| **Seeds** (várias imagens) | Em sequência ou Cada uma aleatória | Em sequência: as imagens usam a seed, depois seed + 1, + 2 … Cada uma aleatória: cada imagem recebe a sua própria seed aleatória. O histórico guarda a seed de cada imagem, por isso «Gerar de novo» repete exatamente essa imagem. |
 | **Imagens** | 1–20 | Quantas imagens são feitas, cada uma com a sua própria seed. |
 | **LoRAs** | até 3 | Complementos que ensinam ao modelo um estilo, uma pessoa ou um objeto, cada um com o seu próprio peso (−2 a 2; os botões − e + ao lado mudam em décimas, também no telemóvel). Só são oferecidas LoRAs da família do modelo. |
 | **Fora da imagem** | texto | O prompt negativo: o que não deve aparecer. Só aparece quando o modelo o suporta. |

@@ -57,6 +57,7 @@ clic en una miniatura para abrirla en la [vista grande](La-vista-grande-es#18-la
 | **Control** | Ninguno, Pose, Profundidad, Bordes, Dibujo lineal, Garabato, Tile | Guía la composición con una imagen de control, ver más abajo. Solo aparece si el modelo lo admite. |
 | **Sampler** | depende de la familia | El método que elimina el ruido paso a paso. *Predeterminado* es el del propio modelo. La segunda lista ajusta el programa de ruido (Karras, Exponential, Beta); está desactivada mientras el sampler sea *Predeterminado*. |
 | **Seed** | número o vacío | La misma seed con los mismos ajustes da la misma imagen. Vacío significa aleatorio; el botón del dado la vuelve a poner en aleatorio. |
+| **Semillas** (varias imágenes) | Contando hacia arriba o Cada una al azar | Contando hacia arriba: las imágenes toman la seed, luego seed + 1, + 2 … Cada una al azar: cada imagen recibe su propia seed aleatoria. El historial guarda la seed de cada imagen, así que «Generar de nuevo» repite exactamente esa imagen. |
 | **Imágenes** | 1–20 | Cuántas imágenes se crean, cada una con su propia seed. |
 | **LoRAs** | hasta 3 | Complementos que enseñan al modelo un estilo, una persona o un objeto, cada uno con su propio peso (−2 a 2; los botones − y + de al lado la cambian en décimas, también en el móvil). Solo se ofrecen LoRAs de la familia del modelo. |
 | **No en la imagen** | texto | El prompt negativo: lo que no debe aparecer. Solo aparece si el modelo admite uno. |

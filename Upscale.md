@@ -23,6 +23,7 @@ download size, and below a line the licence, its note and the source.
 
 | Tool | What it does | Runs on | Size · licence |
 | --- | --- | --- | --- |
+| **Upright** | straightens converging verticals of buildings photographed from below or above, without a model; the empty corners are cut off. **Strength** sets how far (70–90 % often looks more natural). A photo without clear verticals, or one taken almost straight up, stays as it is | CPU | built in · VulKara |
 | **Sharpen (NAFNet)** | removes blur from shaken or slightly out-of-focus photos | CPU | 92 MB · MIT |
 | **Denoise (SCUNet)** | removes the noise of real photos (high ISO, low light) | GPU | 72 MB · Apache-2.0 |
 | **Upscale ×4 (SwinIR)** | enlarges real photos four times and recreates fine detail; a picture over 2048 px on the longer side is made smaller to 2048 first (the result's note says so), so results reach at most 8192 px | GPU | 67 MB · Apache-2.0 |

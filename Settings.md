@@ -173,6 +173,7 @@ chosen shows the message *was not given to the app: choose it again*.
   (imported from disk) are looked up on Civitai by their SHA-256: their trigger words, a preview picture and the
   licence on the Licenses page. Only the checksum is sent, but it tells Civitai which files are on this Mac. Off,
   enter the page of such a file on the Licenses page yourself.
+- **Previews of models and LoRAs** (no setting): at each start VulKara fetches the previews still missing from where the model or LoRA came from (Civitai, or Hugging Face: a picture of the repo or of its model card); no other server is asked, and a source without a picture is not asked again. Pictures from model cards go through the content filter first.
 - **Look for app and runtime updates once a day**: on by default; see [Update check](#update-check) and [App updates](#app-updates). Off, **Check now**
   still asks when you want.
 - **Prompt cache**: prompts encoded before are kept on this Mac (at most 2 GB, the least recently used go first), so
