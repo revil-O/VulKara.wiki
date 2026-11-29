@@ -34,7 +34,7 @@ Nenhum token é enviado, nem nada sobre seus arquivos; só as listas públicas d
 
 #### Atualizações do app
 
-Com a mesma verificação diária (e **Verificar atualização** na página Novidades, ou **Verificar atualização…** no menu do app e no da barra de menus, que abre essa página e verifica na hora) o VulKara pergunta ao GitHub pela sua
+A cada 15 minutos, com o mesmo ajuste e nunca enquanto imagens são criadas (e **Verificar atualização** na página Novidades, ou **Verificar atualização…** no menu do app e no da barra de menus, que abre essa página e verifica na hora) o VulKara pergunta ao GitHub pela sua
 versão mais recente. Se houver uma mais nova, um cartão no canto avisa: **Atualizar e reiniciar** baixa a versão,
 verifica (o checksum SHA-256 que o GitHub informa para o arquivo, a versão dentro dele, a assinatura Developer ID das
 versões do VulKara e o Gatekeeper) e a coloca no lugar do app quando o VulKara é encerrado; depois a nova versão
@@ -145,7 +145,7 @@ Um navegador mostra apenas as páginas para gerar e acompanhar — Texto, Imagem
 Modelos, Histórico (ver, favoritar, excluir), Favoritos, Dicas, Mudanças. Em **Modelos** ele escolhe, busca (*Encontrar
 modelos*, *Encontrar LoRAs*) e instala modelos e LoRAs de *Recomendados*, do Hugging Face e do Civitai; adicionar arquivos
 do Mac, renomear, exportar e remover fica no Mac, assim como os modelos auxiliares. As demais páginas que pertencem ao
-Mac ficam lá (Ajustes, Treinamento, Melhorar, Ampliar, Restaurar, Digitalizar, Tela, Hardware, Registros, Licenças, Sobre): um
+Mac ficam lá (Ajustes, Treinamento, Melhorar, Ampliar, Restaurar, Digitalizar, Revelar, Tela, Hardware, Registros, Licenças, Sobre): um
 navegador não pode mudar ajustes, instalar runtimes, nem acessar nenhum arquivo do Mac além das imagens que lhe são
 mostradas. Cada dispositivo mantém o próprio idioma, escolhido no navegador; o idioma do Mac não é alterado. No
 navegador, **Compartilhar** abre o menu de compartilhamento do celular (WhatsApp, Signal, Telegram, Threema, Mail …)
@@ -164,7 +164,7 @@ transformers) ficam desativados.
 
 O que o VulKara baixa da internet, e quando: **Hugging Face** e **Civitai** quando você procura, instala ou atualiza um
 modelo, uma LoRA ou um modelo auxiliar (Civitai também para a busca pelo checksum abaixo, se estiver ligada); **GitHub**
-para a verificação diária de atualizações do app e dos seus ambientes e para downloads como uv, ComfyUI e os modelos de
+para a verificação de atualizações do app (a cada 15 minutos) e dos seus ambientes (diária) e para downloads como uv, ComfyUI e os modelos de
 rosto do Restaurar; **PyPI** quando um ambiente é instalado ou atualizado. Cada um deles vê o endereço IP do Mac e o que
 é baixado; nenhum prompt, imagem ou caminho é enviado, e o VulKara não tem telemetria.
 
@@ -177,8 +177,9 @@ uma que nunca foi escolhida mostra a mensagem *não foi entregue ao app: escolha
   (importados do disco) são procurados no Civitai pelo SHA-256: as palavras-gatilho, uma imagem de prévia e a licença na
   página Licenças. Só o checksum é enviado, mas ele informa ao Civitai quais arquivos estão neste Mac. Desativado,
   indique você mesmo a página desse arquivo na página Licenças.
+- **Informações das fotos reveladas** (sem ajuste): todas as informações da câmera, inclusive a localização GPS, ficam nas fotos exportadas do Revelar. Se não devem ir junto, remova-as antes de compartilhar a foto. Os originais nunca são alterados.
 - **Pré-visualizações de modelos e LoRAs** (sem ajuste): a cada início o VulKara busca as pré-visualizações que faltam no lugar de onde o modelo ou a LoRA veio (Civitai, ou Hugging Face: uma imagem do repositório ou do seu cartão de modelo); nenhum outro servidor é consultado, e uma fonte sem imagem não é consultada de novo. Imagens de cartões de modelo passam antes pelo filtro de conteúdo.
-- **Procurar atualizações do app e dos runtimes uma vez por dia**: ativado por padrão; veja
+- **Procurar atualizações do app a cada 15 minutos e dos runtimes uma vez por dia**: ativado por padrão; veja
   [Verificação de atualizações](#verificação-de-atualizações). Desativado, **Verificar agora** continua consultando quando você quiser.
 - **Cache de prompts**: prompts já codificados ficam guardados neste Mac (no máximo 2 GB, os usados há mais tempo saem
   primeiro), então um prompt usado de novo não precisa do codificador de texto, também depois de reiniciar (Diffusers

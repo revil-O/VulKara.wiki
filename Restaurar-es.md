@@ -91,10 +91,53 @@ blanco de papel de las copias antiguas se recorta junto con la tapa. Una foto pa
 a menos de un milímetro: dibuja un marco para cada una.
 
 **Exportar todo** guarda cada foto como PNG con el nombre de su escaneo, p. ej. *Álbum 3 – Foto 1.png*, en la carpeta de
-exportación (Ajustes → Carpetas → *Escaneos recortados*, por defecto `~/VulKara/scans`). Los números siguen el lugar de
+exportación (Ajustes → Carpetas → *Carpeta de exportación*, por defecto `~/VulKara/scans`; Revelar usa la misma carpeta). Los números siguen el lugar de
 las fotos en el escaneo, fila por fila desde arriba. Un escaneo de 16 bits da fotos de 16 bits; se conservan los DPI y
 el perfil de color. Nunca se sobrescribe un archivo: el nuevo recibe (2), (3) …
 
 **Restaurarlas en Restore** envía todas las fotos exportadas a Restaurar como lote, con **También a la carpeta de
 exportación** activado: cada foto restaurada se copia allí como *… – restaurada.png*, junto a la foto recortada, que
 queda igual. Las fotos restauradas tienen 8 bits por color.
+
+### Revelar: fotos RAW y HEIC
+
+![Revelar](images/screenshots/es/develop.jpg)
+
+**Revelar** (en el menú, debajo de Escaneos) revela fotos RAW (DNG, NEF/NRW, CR2/CR3, ARW/SRF/SR2, RAF, RW2, ORF, PEF,
+SRW, 3FR, IIQ, ERF, MOS, X3F) y las fotos HEIC/HEIF de los móviles, sin tocar los originales: los ajustes de cada foto
+se guardan en la carpeta de datos de VulKara, junto a tus fotos no se escribe nada. Usa Core Image de Apple en el Mac,
+así que no hay modelo ni nada que descargar. Qué cámaras funcionan depende de la versión de macOS (macOS 27.2 conoce 917
+modelos de cámara); una cámara que macOS no conoce se indica con claridad. La página solo está en la app, no en la
+interfaz web remota.
+
+Arrastra fotos a la página, o elige archivos o una carpeta entera con **Cargar fotos …** (después **Añadir fotos**).
+Elige una foto de la lista y cámbiala con los controles; la vista previa responde en una fracción de segundo.
+
+- **Auto** deja que macOS sugiera valores; se convierten en valores normales de los controles que puedes cambiar.
+  **Restablecer** vuelve a los valores de la cámara, incluidos el recorte y el giro.
+- **Luz**: *Exposición*, *Contraste*, *Luces*, *Sombras* y *Recuperar luces* (necesita macOS 26 o posterior y una cámara
+  que lo ofrezca).
+- **Color**: *Temperatura*, *Matiz*, *Intensidad*, *Saturación*.
+- **Ruido y nitidez**: *Ruido (luminancia)*, *Ruido (color)*, *Nitidez*, *Detalle* y *Moiré*, donde la cámara los
+  ofrece. **Objetivo**: *Corrección del objetivo*, solo donde la foto lo admite.
+- **Recortar y girar**: una proporción (o *Libre*), un giro de un cuarto en el sentido de las agujas del reloj y
+  *Enderezar*; la parte más oscura se recorta.
+- **Antes / después** compara la foto con la versión de la cámara.
+- **Ajustes preestablecidos** guardan los controles con un nombre (guardar, aplicar, eliminar), nunca el recorte ni el
+  giro.
+- **Otras fotos**: **Aplicar a todas** copia los ajustes de esta foto a las demás (o a las marcadas); el recorte y el
+  giro solo se copian con la casilla **con recorte y giro**.
+
+**Exportar** guarda las fotos como JPEG (sRGB, calidad 92) o TIFF 16 bits (Display P3) en la carpeta de exportación
+(Ajustes → Carpetas → *Carpeta de exportación*, la misma que usa Escaneos). Nunca se sobrescribe un archivo: el nuevo
+recibe (2), (3) … Toda la información de la cámara, incluida la ubicación GPS, se conserva en las fotos exportadas.
+Mientras se generan imágenes, la exportación espera (*Esperando a que
+terminen las imágenes …*) y después arranca; **Detener** la termina.
+
+**Seguir con Restore** y **Seguir con Enhance** exportan primero y abren exactamente esos archivos allí como lote.
+Restore también escribe sus resultados en la carpeta de exportación (como Escaneos); los resultados de Enhance van al
+historial como siempre.
+
+En un Mac mini M4 de 16 GB la primera vista previa de una foto de 24 megapíxeles tarda unos 0,3 s, cada cambio
+siguiente una fracción de eso, y seis fotos de 24 a 61 megapíxeles se exportan en 2,0 s como JPEG o 3,5 s como TIFF de
+16 bits ([Mediciones](https://github.com/revil-O/VulKara/blob/main/docs/MEASUREMENTS.md)).

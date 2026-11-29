@@ -90,10 +90,51 @@ cópias antigas é recortada junto com a tampa. Uma foto dividida em duas moldur
 uma; duas fotos a menos de um milímetro: desenhe uma moldura para cada.
 
 **Exportar tudo** salva cada foto como PNG com o nome da sua digitalização, por exemplo *Álbum 3 – Foto 1.png*, na pasta
-de exportação (Ajustes → Pastas → *Digitalizações recortadas*, por padrão `~/VulKara/scans`). Os números seguem o lugar
+de exportação (Ajustes → Pastas → *Pasta de exportação*, por padrão `~/VulKara/scans`; Revelar usa a mesma pasta). Os números seguem o lugar
 das fotos na digitalização, linha por linha de cima para baixo. Uma digitalização de 16 bits dá fotos de 16 bits; DPI e
 perfil de cor são mantidos. Um arquivo existente nunca é sobrescrito: o novo recebe (2), (3) …
 
 **Restaurar no Restore** envia todas as fotos exportadas ao Restaurar como lote, com **Também na pasta de exportação**
 ligado: cada foto restaurada é copiada para lá como *… – restaurada.png*, ao lado da foto recortada, que fica como
 está. Fotos restauradas têm 8 bits por cor.
+
+### Revelar: fotos RAW e HEIC
+
+![Revelar](images/screenshots/pt-BR/develop.jpg)
+
+**Revelar** (no menu, abaixo de Digitalizações) revela fotos RAW (DNG, NEF/NRW, CR2/CR3, ARW/SRF/SR2, RAF, RW2, ORF,
+PEF, SRW, 3FR, IIQ, ERF, MOS, X3F) e as fotos HEIC/HEIF de celulares, sem tocar nos originais: os ajustes de cada foto
+ficam na pasta de dados do VulKara, ao lado das suas fotos nada é gravado. Usa o Core Image da Apple no Mac, então não
+há modelo nem nada para baixar. Quais câmeras funcionam depende da versão do macOS (o macOS 27.2 conhece 917 modelos de
+câmera); uma câmera que o macOS não conhece é indicada claramente. A página existe só no app, não na interface web
+remota.
+
+Arraste fotos para a página ou escolha arquivos ou uma pasta inteira com **Carregar fotos …** (depois **Adicionar
+fotos**). Escolha uma foto da lista e mude-a com os controles; a prévia acompanha em uma fração de segundo.
+
+- **Auto** deixa o macOS sugerir valores; eles viram valores normais dos controles, que você pode mudar.
+  **Redefinir** volta aos valores da câmera, incluindo corte e giro.
+- **Luz**: *Exposição*, *Contraste*, *Realces*, *Sombras* e *Recuperar realces* (precisa do macOS 26 ou mais novo e de
+  uma câmera que ofereça isso).
+- **Cor**: *Temperatura*, *Matiz*, *Vibração*, *Saturação*.
+- **Ruído e nitidez**: *Ruído (luminância)*, *Ruído (cor)*, *Nitidez*, *Detalhe* e *Moiré*, onde a câmera os oferece.
+  **Lente**: *Correção da lente*, só onde a foto permite.
+- **Cortar e girar**: uma proporção (ou *Livre*), um quarto de giro no sentido horário e *Endireitar*; a parte mais
+  escura é cortada.
+- **Antes / depois** compara a foto com a versão da câmera.
+- **Predefinições** guardam os controles com um nome (salvar, aplicar, excluir), nunca o corte nem o giro.
+- **Outras fotos**: **Aplicar a todas** copia os ajustes desta foto para as outras (ou para as marcadas); corte e giro
+  só vão junto com a caixa **com corte e giro**.
+
+**Exportar** salva as fotos como JPEG (sRGB, qualidade 92) ou TIFF 16 bits (Display P3) na pasta de exportação (Ajustes
+→ Pastas → *Pasta de exportação*, a mesma que Digitalizações usa). Um arquivo existente nunca é sobrescrito: o novo
+recebe (2), (3) … Todas as informações da câmera, inclusive a localização GPS, ficam nas fotos exportadas. Enquanto imagens estão sendo geradas, a exportação espera (*Esperando as
+imagens terminarem …*) e depois começa; **Parar** a encerra.
+
+**Continuar no Restore** e **Continuar no Enhance** exportam primeiro e abrem exatamente esses arquivos lá como lote. O
+Restore também grava seus resultados na pasta de exportação (como Digitalizações); os resultados do Enhance vão para o
+histórico como de costume.
+
+Num Mac mini M4 de 16 GB, a primeira prévia de uma foto de 24 megapixels leva cerca de 0,3 s, cada mudança seguinte uma
+fração disso, e seis fotos de 24 a 61 megapixels são exportadas em 2,0 s como JPEG ou 3,5 s como TIFF de 16 bits
+([Medições](https://github.com/revil-O/VulKara/blob/main/docs/MEASUREMENTS.md)).

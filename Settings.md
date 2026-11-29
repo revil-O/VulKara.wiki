@@ -33,7 +33,7 @@ No token is sent and nothing about your files; only the public version lists are
 
 #### App updates
 
-With the same daily check (and **Check for update** on the Changelog page, or **Check for Update…** in the app menu and the menu bar menu, which opens that page and checks at once) VulKara asks GitHub for its newest
+Every 15 minutes, with the same setting and never while pictures are made (and **Check for update** on the Changelog page, or **Check for Update…** in the app menu and the menu bar menu, which opens that page and checks at once) VulKara asks GitHub for its newest
 release. When there is a newer one, a card in the corner says so: **Update and restart** downloads it, checks it
 (the SHA-256 checksum GitHub lists for the file, the version inside, the Developer ID signature of the VulKara releases
 and Gatekeeper) and puts it in place of the app once VulKara has quit; then the new version starts. **What's new** opens
@@ -142,7 +142,7 @@ A browser shows only the pages for generating and watching — Text, Image, Vide
 Models, History (view, favourite, delete), Favorites, Tips, Changelog. On **Models** it chooses, finds (*Find models*,
 *Find LoRAs*) and installs models and LoRAs from *Recommended*, Hugging Face and Civitai; adding files of the Mac,
 renaming, exporting and removing stay on the Mac, as do helper models. The other pages that belong on the Mac stay
-there (Settings, Training, Enhance, Upscale, Restore, Scans, Canvas, Hardware, Logs, Licenses, About): a browser cannot change
+there (Settings, Training, Enhance, Upscale, Restore, Scans, Develop, Canvas, Hardware, Logs, Licenses, About): a browser cannot change
 settings, install runtimes, or reach any file on the Mac other than the pictures it is shown. Each device
 keeps its own language, chosen in the browser; the Mac's own language is untouched. In the browser, **Share** opens
 the phone's share sheet (WhatsApp, Signal, Telegram, Threema, Mail …) and **Copy picture** is there as well, both
@@ -159,8 +159,8 @@ Prompts, pictures and paths never leave the Mac, and the usage reports of the li
 transformers) are switched off.
 
 What VulKara fetches from the internet, and when: **Hugging Face** and **Civitai** when you find, install or update a
-model, LoRA or helper model (Civitai also for the checksum lookup below, if switched on); **GitHub** for the daily
-update check of the app and its runtimes and for downloads such as uv, ComfyUI and the face models of Restore; **PyPI**
+model, LoRA or helper model (Civitai also for the checksum lookup below, if switched on); **GitHub** for the update
+check of the app (every 15 minutes) and of its runtimes (daily) and for downloads such as uv, ComfyUI and the face models of Restore; **PyPI**
 when a runtime is installed or updated. Each of them sees the Mac's IP address and what is fetched; no prompt, picture
 or path is sent, and VulKara has no telemetry.
 
@@ -173,8 +173,9 @@ chosen shows the message *was not given to the app: choose it again*.
   (imported from disk) are looked up on Civitai by their SHA-256: their trigger words, a preview picture and the
   licence on the Licenses page. Only the checksum is sent, but it tells Civitai which files are on this Mac. Off,
   enter the page of such a file on the Licenses page yourself.
+- **Photo information of developed photos** (no setting): all photo information from the camera, including the GPS location, is kept in the exported photos of Develop. Remove it before sharing a photo if it should not travel along. The originals are never changed.
 - **Previews of models and LoRAs** (no setting): at each start VulKara fetches the previews still missing from where the model or LoRA came from (Civitai, or Hugging Face: a picture of the repo or of its model card); no other server is asked, and a source without a picture is not asked again. Pictures from model cards go through the content filter first.
-- **Look for app and runtime updates once a day**: on by default; see [Update check](#update-check) and [App updates](#app-updates). Off, **Check now**
+- **Look for app updates every 15 minutes and runtime updates once a day**: on by default; see [Update check](#update-check) and [App updates](#app-updates). Off, **Check now**
   still asks when you want.
 - **Prompt cache**: prompts encoded before are kept on this Mac (at most 2 GB, the least recently used go first), so
   a prompt used again needs no text encoder, also after a restart (Diffusers, and MLX models that load their text

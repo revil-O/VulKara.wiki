@@ -88,10 +88,48 @@ lid. A photo split into two frames (a light band across it): remove both and dra
 than about a millimetre apart: draw one frame for each.
 
 **Export all** saves every photo as a PNG named after its scan, e.g. *Album 3 – Photo 1.png*, into the export folder
-(Settings → Folders → *Cut-out scans*, by default `~/VulKara/scans`). The numbers follow the photos' places on the scan,
+(Settings → Folders → *Export folder*, by default `~/VulKara/scans`; Develop uses the same folder). The numbers follow the photos' places on the scan,
 row by row from the top. A 16-bit scan gives 16-bit photos; DPI and colour profile are kept. An existing file is
 never overwritten: the new one gets (2), (3) …
 
 **Restore them** sends all exported photos to Restore as a batch, with **Also into the export folder** switched on:
 each restored photo is copied there as *… – restored.png*, next to the cut-out photo, which stays as it is. Restored
 photos have 8 bits per colour.
+
+### Develop: RAW and HEIC photos
+
+![Develop](images/screenshots/develop.jpg)
+
+**Develop** (under Scans in the menu) develops RAW photos (DNG, NEF/NRW, CR2/CR3, ARW/SRF/SR2, RAF, RW2, ORF, PEF, SRW,
+3FR, IIQ, ERF, MOS, X3F) and the HEIC/HEIF photos of phones, without touching the originals: the settings of each photo
+are kept in VulKara's data folder, nothing is written next to your photos. It uses Apple's Core Image on the Mac, so
+there is no model and nothing to download. Which cameras work depends on the macOS version (macOS 27.2 knows 917
+camera models); a camera macOS does not know is reported clearly. The page is only in the app, not in the remote web UI.
+
+Drop photos onto the page, or choose files or a whole folder with **Load photos …** (later **Add photos**). Pick a
+photo in the list and change it with the sliders; the preview follows within a fraction of a second.
+
+- **Auto** lets macOS suggest values; they become normal slider values you can change. **Reset** goes back to the
+  camera's own values, crop and turn included.
+- **Light**: *Exposure*, *Contrast*, *Highlights*, *Shadows* and *Recover highlights* (needs macOS 26 or later and a
+  camera that offers it).
+- **Colour**: *Temperature*, *Tint*, *Vibrance*, *Saturation*.
+- **Noise and sharpness**: *Noise (brightness)*, *Noise (colour)*, *Sharpness*, *Detail* and *Moiré*, where the camera
+  offers them. **Lens**: *Lens correction*, only where the photo supports it.
+- **Crop and turn**: a ratio (or *Free*), a quarter turn clockwise, and *Straighten*; the darker part is cut off.
+- **Before / after** compares the photo with the camera's own version.
+- **Presets** keep the sliders under a name (save, apply, delete), never the crop or turn.
+- **Other photos**: **Apply to all** copies this photo's settings to the others (or to the ones you ticked); crop and
+  turn go along only with the box **with crop and turn**.
+
+**Export** saves the photos as JPEG (sRGB, quality 92) or TIFF 16 bit (Display P3) into the export folder (Settings →
+Folders → *Export folder*, the same folder Scans uses). An existing file is never overwritten: the new one gets (2),
+(3) … All photo information from the camera, including the GPS location, is kept in the exported photos. While pictures are being made the export waits (*Waiting until the pictures are done …*) and
+then runs; **Stop** ends it.
+
+**Continue in Restore** and **Continue in Enhance** export first and then open exactly those files there as a batch.
+Restore also writes its results into the export folder (like Scans); Enhance results go to the history as usual.
+
+On a Mac mini M4 with 16 GB the first preview of a 24-megapixel photo takes about 0.3 s, each further change a fraction
+of that, and six photos of 24 to 61 megapixels export in 2.0 s as JPEG or 3.5 s as TIFF 16 bit
+([Measurements](https://github.com/revil-O/VulKara/blob/main/docs/MEASUREMENTS.md)).

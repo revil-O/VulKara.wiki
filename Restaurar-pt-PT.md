@@ -92,7 +92,7 @@ branca). A margem branca de papel das cópias antigas é recortada juntamente co
 e desenhe uma; duas fotografias a menos de um milímetro: desenhe uma moldura para cada.
 
 **Exportar tudo** guarda cada fotografia como PNG com o nome da sua digitalização, por exemplo *Álbum 3 – Fotografia
-1.png*, na pasta de exportação (Definições → Pastas → *Digitalizações recortadas*, por omissão `~/VulKara/scans`). Os
+1.png*, na pasta de exportação (Definições → Pastas → *Pasta de exportação*, por omissão `~/VulKara/scans`; Revelar usa a mesma pasta). Os
 números seguem o lugar das fotografias na digitalização, linha a linha de cima para baixo. Uma digitalização de 16 bits
 dá fotografias de 16 bits; DPI e perfil de cor são mantidos. Um ficheiro existente nunca é substituído: o novo recebe
 (2), (3) …
@@ -100,3 +100,46 @@ dá fotografias de 16 bits; DPI e perfil de cor são mantidos. Um ficheiro exist
 **Restaurar no Restore** envia todas as fotografias exportadas para o Restaurar como lote, com **Também na pasta de
 exportação** ligado: cada fotografia restaurada é copiada para lá como *… – restaurada.png*, ao lado da fotografia
 recortada, que fica como está. As fotografias restauradas têm 8 bits por cor.
+
+### Revelar: fotografias RAW e HEIC
+
+![Revelar](images/screenshots/pt-PT/develop.jpg)
+
+**Revelar** (no menu, abaixo de Digitalizações) revela fotografias RAW (DNG, NEF/NRW, CR2/CR3, ARW/SRF/SR2, RAF, RW2,
+ORF, PEF, SRW, 3FR, IIQ, ERF, MOS, X3F) e as fotografias HEIC/HEIF de telemóveis, sem tocar nos originais: as
+definições de cada fotografia ficam na pasta de dados do VulKara, junto às suas fotografias nada é gravado. Usa o Core
+Image da Apple no Mac, por isso não há modelo nem nada para descarregar. Que câmaras funcionam depende da versão do
+macOS (o macOS 27.2 conhece 917 modelos de câmara); uma câmara que o macOS não conhece é indicada claramente. A página
+existe só na app, não na interface web remota.
+
+Arraste fotografias para a página ou escolha ficheiros ou uma pasta inteira com **Carregar fotografias …** (depois
+**Adicionar fotografias**). Escolha uma fotografia da lista e altere-a com os controlos; a pré-visualização acompanha
+numa fração de segundo.
+
+- **Auto** deixa o macOS sugerir valores; passam a valores normais dos controlos, que pode alterar. **Repor** volta aos
+  valores da câmara, incluindo recorte e rotação.
+- **Luz**: *Exposição*, *Contraste*, *Altas luzes*, *Sombras* e *Recuperar altas luzes* (precisa do macOS 26 ou mais
+  recente e de uma câmara que o ofereça).
+- **Cor**: *Temperatura*, *Tonalidade*, *Vibração*, *Saturação*.
+- **Ruído e nitidez**: *Ruído (luminância)*, *Ruído (cor)*, *Nitidez*, *Detalhe* e *Moiré*, onde a câmara os oferece.
+  **Objetiva**: *Correção da objetiva*, só onde a fotografia o permite.
+- **Recortar e rodar**: uma proporção (ou *Livre*), um quarto de rotação no sentido dos ponteiros do relógio e
+  *Endireitar*; a parte mais escura é cortada.
+- **Antes / depois** compara a fotografia com a versão da câmara.
+- **Predefinições** guardam os controlos com um nome (guardar, aplicar, eliminar), nunca o recorte nem a rotação.
+- **Outras fotografias**: **Aplicar a todas** copia as definições desta fotografia para as outras (ou para as
+  marcadas); recorte e rotação só vão juntos com a caixa **com recorte e rotação**.
+
+**Exportar** guarda as fotografias como JPEG (sRGB, qualidade 92) ou TIFF 16 bits (Display P3) na pasta de exportação
+(Definições → Pastas → *Pasta de exportação*, a mesma que as Digitalizações usam). Um ficheiro existente nunca é
+substituído: o novo recebe (2), (3) … Todas as informações da câmara, incluindo a localização GPS, ficam nas
+fotografias exportadas. Enquanto estão a ser geradas imagens, a exportação
+espera (*À espera que as imagens terminem …*) e depois arranca; **Parar** termina-a.
+
+**Continuar no Restore** e **Continuar no Enhance** exportam primeiro e abrem exatamente esses ficheiros lá como lote. O
+Restore também grava os seus resultados na pasta de exportação (como as Digitalizações); os resultados do Enhance vão
+para o histórico como de costume.
+
+Num Mac mini M4 de 16 GB, a primeira pré-visualização de uma fotografia de 24 megapíxeis demora cerca de 0,3 s, cada
+alteração seguinte uma fração disso, e seis fotografias de 24 a 61 megapíxeis são exportadas em 2,0 s como JPEG ou
+3,5 s como TIFF de 16 bits ([Medições](https://github.com/revil-O/VulKara/blob/main/docs/MEASUREMENTS.md)).

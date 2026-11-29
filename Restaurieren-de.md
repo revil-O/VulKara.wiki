@@ -94,10 +94,53 @@ quer hindurch): beide entfernen, einen neuen ziehen; zwei Fotos mit weniger als 
 Rahmen ziehen.
 
 **Alle exportieren** speichert jedes Foto als PNG mit dem Namen seines Scans, z. B. *Album 3 – Foto 1.png*, im
-Export-Ordner (Einstellungen → Ordner → *Ausgeschnittene Scans*, Standard `~/VulKara/scans`). Die Nummern folgen der
+Export-Ordner (Einstellungen → Ordner → *Export-Ordner*, Standard `~/VulKara/scans`; Entwickeln nutzt denselben Ordner). Die Nummern folgen der
 Lage der Fotos auf dem Scan, zeilenweise von oben. Ein 16-Bit-Scan ergibt 16-Bit-Fotos; DPI und Farbprofil bleiben
 erhalten. Eine vorhandene Datei wird nie überschrieben: Die neue bekommt (2), (3) …
 
 **In Restore wiederherstellen** schickt alle exportierten Fotos als Stapel an Restaurieren, mit eingeschaltetem **Auch
 in den Export-Ordner**: Jedes restaurierte Foto wird dort als *… – restauriert.png* abgelegt, neben dem ausgeschnittenen
 Foto, das unverändert bleibt. Restaurierte Fotos haben 8 Bit je Farbe.
+
+### Entwickeln: RAW- und HEIC-Fotos
+
+![Entwickeln](images/screenshots/de/develop.jpg)
+
+**Entwickeln** (im Menü unter Scans) entwickelt RAW-Fotos (DNG, NEF/NRW, CR2/CR3, ARW/SRF/SR2, RAF, RW2, ORF, PEF, SRW,
+3FR, IIQ, ERF, MOS, X3F) und die HEIC/HEIF-Fotos von Handys, ohne die Originale anzufassen: Die Einstellungen jedes
+Fotos liegen in VulKaras Datenordner, neben deinen Fotos wird nichts geschrieben. Es nutzt Apples Core Image auf dem
+Mac, also gibt es kein Modell und nichts herunterzuladen. Welche Kameras funktionieren, hängt von der macOS-Version ab
+(macOS 27.2 kennt 917 Kameramodelle); eine Kamera, die macOS nicht kennt, wird deutlich gemeldet. Die Seite gibt es nur
+in der App, nicht in der Remote-Web-Oberfläche.
+
+Zieh Fotos auf die Seite oder wähle mit **Fotos laden …** (später **Fotos hinzufügen**) Dateien oder einen ganzen
+Ordner. Wähle ein Foto in der Liste und ändere es mit den Reglern; die Vorschau folgt in Sekundenbruchteilen.
+
+- **Auto** lässt macOS Werte vorschlagen; sie werden zu normalen Reglerwerten, die du ändern kannst. **Zurücksetzen**
+  geht zurück zu den Werten der Kamera, Zuschnitt und Drehen eingeschlossen.
+- **Licht**: *Belichtung*, *Kontrast*, *Lichter*, *Tiefen* und *Lichter zurückholen* (braucht macOS 26 oder neuer und
+  eine Kamera, die es anbietet).
+- **Farbe**: *Temperatur*, *Tönung*, *Dynamik*, *Sättigung*.
+- **Rauschen und Schärfe**: *Rauschen (Helligkeit)*, *Rauschen (Farbe)*, *Schärfe*, *Details* und *Moiré*, wo die
+  Kamera sie anbietet. **Objektiv**: *Objektivkorrektur*, nur wo das Foto sie unterstützt.
+- **Zuschneiden und drehen**: ein Seitenverhältnis (oder *Frei*), eine Vierteldrehung im Uhrzeigersinn und
+  *Geraderichten*; der dunkle Teil wird abgeschnitten.
+- **Vorher / Nachher** vergleicht das Foto mit der Version der Kamera.
+- **Voreinstellungen** merken sich die Regler unter einem Namen (speichern, anwenden, löschen), nie Zuschnitt oder
+  Drehen.
+- **Andere Fotos**: **Auf alle übertragen** kopiert die Einstellungen dieses Fotos auf die anderen (oder auf die
+  angehakten); Zuschnitt und Drehen gehen nur mit dem Kästchen **mit Zuschnitt und Drehen** mit.
+
+Der **Export** speichert die Fotos als JPEG (sRGB, Qualität 92) oder TIFF 16 Bit (Display P3) im Export-Ordner
+(Einstellungen → Ordner → *Export-Ordner*, derselbe Ordner wie bei Scans). Eine vorhandene Datei wird nie
+überschrieben: Die neue bekommt (2), (3) … Alle Fotoangaben der Kamera, auch der GPS-Ort, bleiben in den exportierten
+Fotos erhalten. Während Bilder erzeugt werden, wartet der
+Export (*Wartet, bis die Bilder fertig sind …*) und läuft danach los; **Stopp** beendet ihn.
+
+**Weiter zu Restore** und **Weiter zu Enhance** exportieren zuerst und öffnen genau diese Dateien dort als Stapel.
+Restore schreibt seine Ergebnisse ebenfalls in den Export-Ordner (wie bei Scans); Ergebnisse von Enhance kommen wie
+gewohnt in den Verlauf.
+
+Auf einem Mac mini M4 mit 16 GB dauert die erste Vorschau eines 24-Megapixel-Fotos etwa 0,3 s, jede weitere Änderung
+einen Bruchteil davon, und sechs Fotos von 24 bis 61 Megapixeln werden in 2,0 s als JPEG oder 3,5 s als TIFF 16 Bit
+exportiert ([Messungen](https://github.com/revil-O/VulKara/blob/main/docs/MEASUREMENTS.md)).
