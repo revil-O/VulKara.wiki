@@ -3,7 +3,7 @@
 **Empfohlen** beginnt mit dem Mac, auf dem die App läuft (zum Beispiel *MacBook Pro (13-inch, M2, 2022) · 24 GB*); ein
 Modell, das nur per Streaming von der SSD passt, zeigt *SSD-Streaming* mit einem **!**.
 
-Die Seite Modelle hat drei Tabs: **Installiert**, **Empfohlen** und **Hinzufügen**. Downloads und Importe laufen
+Die Seite Modelle hat fünf Tabs: **Installiert**, **Empfohlen**, **Hinzufügen**, **Radar** und **Updates**. Downloads und Importe laufen
 nacheinander und werden oben auf der Seite mit ihrem Fortschritt gezeigt. Modelle und LoRAs werden nur installiert,
 solange auf dem Modelllaufwerk mindestens 50 GB frei sind; mit weniger lehnt der Import ab und nennt den freien Platz
 (die Finder markieren solche Karten und installieren sie nicht).
@@ -83,6 +83,7 @@ sein Arbeitsspeicher); ältere Importe werden am Arbeitsspeicher erkannt, für d
 | ERNIE-Image (Turbo, SFT) | MLX | stark bei Text im Bild, Postern und Comics; Turbo 8 Schritte ohne Guidance, etwa 6 Minuten pro Bild bei 1024 px (4 Bit) auf einem M2 mit 24 GB; eigener Prompt-Enhancer auf Wunsch (Option Prompt-Enhancer neben „Erstellen“, 7,7 GB einmal geladen); Text zu Bild | ja / ja (Apache 2.0) |
 | Fibo 2.0 Edit Turbo (auch Dev) | ComfyUI; MLX (8 Bit) | Das 8B-Modell von Bria AI; Qwen3-VL 4B liest Prompt und Bild (8 Bit, auf der CPU), der Transformer in 8 Bit, gerechnet in float16; bearbeitet ein Bild nach Anweisung (Bild zu Bild), nur innerhalb einer Maske (Inpainting, AI Canvas) und malt neue Bilder, 4 Schritte ohne Guidance (Dev: 50 Schritte, Guidance 5, zwei Durchläufe pro Schritt: etwa eine Stunde pro neuem Bild, zwei pro Bearbeitung): etwa 6 Minuten pro Bearbeitung und 3 pro neuem Bild bei 1024 px auf einem M2 mit 24 GB; eine Bearbeitung braucht etwa 14,5 GB, also nicht für Macs mit 16 GB; dort läuft die MLX-Version (8-Bit-Dateien von mflux-community: etwa 11 GB, der Text-Encoder nur für den Prompt, etwa 7 Minuten pro Bearbeitung); bis zu vier Bilder zusammen (Weitere Bilder), LoRAs im Diffusers- oder ComfyUI-Layout (jede Runtime bekommt ihres, einmal umgewandelt) | nein / nein (CC BY-NC 4.0) |
 | MOSS-Image (auch die 8-Schritt-Version mit DMD) | ComfyUI | Text im Bild (Englisch und Chinesisch), Poster und Layouts; Qwen 3.5 9B liest den Prompt (4 Bit, auf der CPU), der Transformer in 8 Bit, gerechnet in float16 (Größen bis 2048 px); die Einstellungen des Herstellers: 50 Schritte, Guidance 3, Schicht 22 im negativen Zweig ausgelassen, etwa 48 s pro Schritt bei 1024 px auf einem M2 mit 24 GB (40 Minuten pro Bild); die 8-Schritt-Version ohne Guidance etwa 4½ Minuten; höchstens 8,4 GB auf 16 GB; Text zu Bild, Bild zu Bild und LoRAs; Layouts als JSON (Kapitel 3) | ja / ja (Apache 2.0) |
+| Ming-Image 0.2 Design | ComfyUI | das 6B-Modell von inclusionAI für Gestaltung, Poster und Text im Bild; Ling-mini-2.0 liest den Prompt (W4A8, 12,8 GB), der Bildteil in 8 Bit (die Dateien von Comfy-Org; ein selbst importierter Bildteil, auch GGUF, bekommt denselben Text-Encoder und VAE); die Einstellungen des Herstellers: 12 Schritte, Guidance 1, Euler; 1024 px auf 16 und 24 GB, 2048 px ab 32 GB; etwa 21,5 s pro Schritt bei 1024 px auf einem Mac mini M4 mit 16 GB (etwa 7 Minuten pro Bild), dort kann der Text-Encoder auslagern; Text zu Bild und Bild zu Bild, keine LoRAs | ja / ja (MIT) |
 | AuraFlow, Pony V7 | ComfyUI; das Repository Diffusers | auf ComfyUI der Transformer als GGUF (Ponys Q8_0 / Q4_0); Prompts werden wie in Ponys Workflow auf 768 Token aufgefüllt; etwa 50 s pro Schritt bei 1024 px auf einem M2 mit 24 GB; die Repositories (fal/AuraFlow-v0.3, purplesmartai/pony-v7-base) auf Diffusers, dort mit 16 GB in 8 Bit; LoRAs für ComfyUI laufen auf beiden | mit Bedingungen (Pony License) |
 | Wan 2.2 5B / 14B (Video) | ComfyUI | aus einem Startbild | ja / ja (Apache 2.0) |
 | LTX-2.3 (Video mit Ton) | MLX (ltx-2-mlx) | die 4-Bit-MLX-Dateien von dgrauet (20,5 GB) und Gemma 3 12B als Hilfsmodell (8,1 GB); aus dem Prompt oder einem Startbild, 1–5 s mit 24 fps, auf 8 + 3 Schritte destilliert; etwa 5 Minuten für 2 s und 10 für 5 s in 896 × 512 auf einem Mac mini M4 mit 16 GB, höchstens 9,6 GB | mit Bedingungen (unter 10 Mio. US-Dollar Umsatz) |
@@ -151,7 +152,7 @@ ihrer Downloadgröße. Ein Modell, das mehr Arbeitsspeicher braucht, als der Mac
 
 | Gruppe | Modelle |
 | --- | --- |
-| **Basismodelle** | Stable Diffusion 1.5 (+ Inpainting), SD 2.1, SDXL 1.0 (+ Inpainting), SDXL Turbo, SD 3.5 Medium / Large, FLUX.1 schnell (4/8 Bit), Chroma1-Flash (schnell), Z-Image-Turbo, ERNIE-Image-Turbo, MOSS-Image, Fibo 2.0 Edit Turbo, FLUX.2 [klein] 4B / 9B, LTX-2.3 (Video) |
+| **Basismodelle** | Stable Diffusion 1.5 (+ Inpainting), SD 2.1, SDXL 1.0 (+ Inpainting), SDXL Turbo, SD 3.5 Medium / Large, FLUX.1 schnell (4/8 Bit), Chroma1-Flash (schnell), Z-Image-Turbo, ERNIE-Image-Turbo, MOSS-Image, Ming-Image 0.2 Design, Fibo 2.0 Edit Turbo, FLUX.2 [klein] 4B / 9B, LTX-2.3 (Video) |
 | **Community-Modelle** | GonzaLomo Chroma, DreamShaper 8, Realistic Vision 5.1, Counterfeit, DreamShaper XL Turbo, Juggernaut XL v9, RealVisXL V5.0, Animagine XL 4.0, NoobAI-XL 1.1, JANKU Illustrious XL, Anima Turbo, NetaYume Lumina v4, MOSS-Image 8-step (DMD) … |
 | **Explizite Modelle** | nur gelistet, wenn Nacktheit in den Einstellungen erlaubt ist |
 
@@ -231,3 +232,79 @@ Was beim Import passiert:
   nur noch das (Z-Image Turbo auf einem Mac mini M4: 10 statt 30 GB, das erste Bild 188 statt 214 Sekunden).
 
   ![Hinweis im Verlauf: mit Diffusers statt MLX erstellt](images/screenshots/de/history_note.jpg)
+
+### Radar
+
+![Modell-Radar](images/screenshots/de/models_radar.jpg)
+
+**Radar** zeigt neu veröffentlichte Bildmodelle und sagt zu jedem, was VulKara damit tun würde. Es ist aus, bis du es
+einschaltest (**Einschalten** im Tab oder Einstellungen → Datenschutz). Dann sucht es einmal pro Woche, ein paar
+Sekunden nach dem Start und nie, während Bilder entstehen; **Jetzt suchen** fragt sofort. Es liest nur öffentliche
+Listen:
+
+- **Hugging Face**: die neuesten und die gerade beliebten Text-zu-Bild-Modelle im diffusers-, Einzeldatei-, GGUF- oder
+  MLX-Format. LoRAs und Adapter bleiben draußen; Feinabstimmungen und Quantisierungen eines Modells werden bei ihm
+  gezählt (*3 Ableitungen*) statt einzeln aufgeführt.
+- **Comfy-Org** auf Hugging Face: deren Repositorys mit einem Diffusionsmodell.
+- **mflux**: die neuen Modelle aus seinen Release-Notizen auf GitHub.
+- **Civitai**: Checkpoints auf einem Grundmodell, das VulKara noch nicht kennt (eine Karte je Grundmodell, keine
+  Mischungen bekannter Familien; ohne Inhalte für Erwachsene, wenn Nacktheit in den Einstellungen nicht erlaubt ist).
+
+Der Tab beginnt mit einer Erklärkarte: was das Radar ist, die drei Schritte (*Ansehen*, *Prüfen*, *Importieren*), wann
+es zuletzt gesucht hat, **Jetzt suchen** und eine Legende aller Stufen. Darunter hat jedes Modell **einen Eintrag**,
+auch wenn es an mehreren Stellen liegt (beim Hersteller, bei Comfy-Org, in mflux oder auf Civitai; Kopien anderer
+Konten werden nur gezählt, nicht aufgeführt). Ein Eintrag zeigt Name, Stufe, *Installiert*, wenn du das Modell hast,
+einen Satz dazu, was die Stufe für dich heißt, eine Zeile mit Eckdaten (Familie, Lizenz, Zahl der Quellen oder Kopien)
+und die Knöpfe **Infos**, **Prüfen** (wo es passt) und **Importieren…**. Auch ein Klick auf den Namen öffnet die Infos. **Prüfen** gibt es nur bei Modellen, die noch nicht empfohlen sind und deren Original-Repository das Diffusers-Layout hat, nie bei Kopien; bei einem empfohlenen Modell füllt **Importieren…** das empfohlene Repository ein. Die Stufen:
+
+| Stufe | Bedeutung |
+| --- | --- |
+| **Empfohlen, auf 16 GB gemessen** | in Empfohlen und auf einem Mac mit 16 GB gemessen |
+| **Empfohlen, auf 24 GB getestet** | in Empfohlen, auf einem Mac mit 24 GB getestet |
+| **Familie läuft, dieses Modell ungetestet** | nach **Prüfen**: Der Import würde es nehmen; das Ergebnis enthält seinen Speicherplan |
+| **Die Runtime kann es, VulKara noch nicht** | eine Familie, die VulKara noch nicht ausführt, oder eine Neuheit von Comfy-Org oder mflux ohne VulKara-Familie |
+| **Nicht unterstützt** | nach **Prüfen**: der Grund, den der Import nennt |
+| **Ungeprüft** · Familie | Tags oder Grundmodell nennen eine Familie, geprüft wurde noch nichts |
+| **Unbekannt** | keine Familie erkennbar |
+
+Ein Name oder ein Tag allein macht ein Modell nie zu „läuft“: höchstens *Ungeprüft*. **Prüfen** (Modelle von Hugging
+Face im Diffusers-Aufbau, noch nicht empfohlen) führt die Prüfung des Imports aus, ohne etwas herunterzuladen: Sie
+liest die Dateiliste und die Kopfzeilen der Modelldateien (wenige kleine Abrufe) und setzt *Familie läuft* oder *Nicht
+unterstützt*; das Ergebnis bleibt gespeichert. Scheitert die Prüfung selbst (keine Verbindung, Lizenz nicht
+akzeptiert), zeigt der Eintrag den Fehler und behält seine Stufe. Einträge von Civitai haben kein Prüfen (dafür wäre
+ein Download nötig).
+
+**Infos** öffnet ein eigenes Fenster, wie die große Ansicht eines Bildes in der Historie, keine Webseite: Name und
+Stufe, *Was heißt das für dich?*, *Worum es geht* (ein kurzer Text aus der Modellkarte, gelesen beim Öffnen des
+Fensters und dann gemerkt; fehlt der Abschnitt, ließ er sich nicht lesen), eine Tabelle mit Eckdaten, *Wo es liegt*
+(jede Quelle mit Art und Name, dazu die Zahl der Kopien anderer Konten), *Ergebnis der Prüfung mit VulKara*, sobald es
+eines gibt, und die Knöpfe **Prüfen**, **Importieren…** und **Schließen**. **Importieren…** bringt das Hauptfenster zu
+Modelle → Hinzufügen, mit dem Namen des Modells eingetragen; heruntergeladen wird erst, wenn du dort den Import
+startest. **Prüfen** im Fenster prüft den Eintrag in der Liste. Ein installiertes Modell ist mit *Installiert*
+markiert. Einträge bleiben 60 Tage. Der Tab zeigt, wann zuletzt gesucht wurde. Ohne Verbindung bleibt die letzte
+Liste, und der Tab sagt, dass der letzte Lauf keine Verbindung fand. Auf einem Mac mini M4 dauerte der erste Lauf
+etwa 4 Sekunden und fand 59 Modelle.
+
+### Updates
+
+![Modell-Updates](images/screenshots/de/models_updates.jpg)
+
+**Updates** listet installierte Modelle (unter dem Namen, den die App zeigt), die dort, woher sie kamen, eine neuere Fassung haben; der Tab zeigt ihre
+Anzahl. Es ist standardmäßig an (Einstellungen → Datenschutz) und prüft einmal täglich ein paar Sekunden nach dem
+Start und nach jedem Import, nie, während Bilder entstehen oder etwas installiert wird; **Jetzt prüfen** fragt sofort.
+Beim ersten Öffnen des Tabs sagt ein Hinweis, was abgefragt wird, und verlinkt die Einstellung.
+
+- **Hugging Face**: Ein Modell gilt nur als aktualisiert, wenn sich eine seiner Modelldateien im Repository geändert
+  hat: Der Import (ab 0.11.6) speichert den Stand des Repositorys und die Prüfsummen der Modelldateien, und die Prüfung
+  vergleicht sie. Eine geänderte Beschreibung ist kein Update. Ältere Einzeldatei-Importe vergleichen ihre gespeicherte
+  Prüfsumme, außer die Datei wurde beim Import umgewandelt (eine FP8-Datei, als GGUF gespeichert): Ihre Prüfsumme ist
+  die der umgewandelten Datei. Solche Importe und ältere Ordner-Importe haben nichts zum Vergleichen und stehen unter
+  *Nicht prüfbar*, ebenso Modelle in einem zugangsbeschränkten Repository, das ohne Token nicht antwortet, und
+  entfernte Seiten.
+- **Civitai**: eine neuere Version desselben Modells (SafeTensor oder GGUF), auch für eine von der Festplatte
+  importierte Datei, die die Prüfsummen-Suche auf Civitai zugeordnet hat.
+
+**Aktualisieren** importiert die neuere Fassung wie jeden Import (Speicherplan, Kompression, 50-GB-Regel) unter dem
+Namen *Name (Datum)*; das alte Modell bleibt. Ist dieser Import fertig, wird dem alten Modell diese Fassung nicht mehr angeboten, und VulKara fragt, ob das alte Modell entfernt
+werden soll: OK legt es in den Papierkorb, Abbrechen behält beide. **Ausblenden** blendet diese Fassung aus; eine
+spätere erscheint wieder. LoRAs haben ihre eigene Prüfung auf der Seite LoRA.

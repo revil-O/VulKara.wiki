@@ -4,6 +4,7 @@
 | --- | --- |
 | Ajustes (incluidas las reglas y plantillas propias de Restaurar), posición de la ventana, entradas, carpetas de trabajo del entrenamiento | `~/Library/Application Support/VulKara` |
 | Tokens de acceso (cifrados) | `…/VulKara/tokens.json` |
+| Resultados del radar y de la comprobación de actualizaciones, la lista de modelos base de Civitai y la copia de los modelos recomendados para el radar | `…/VulKara/model-radar.json`, `…/VulKara/model-updates.json`, `…/VulKara/radar-enums.json`, `…/VulKara/curated_models.json` |
 | Registros | `…/VulKara/logs/session-<date>_<time>.log`, uno por inicio, se conservan los 10 últimos (5 MB cada uno como máximo) |
 | Historial | `…/VulKara/history/entries.jsonl`, o la carpeta establecida en Ajustes |
 | Runtimes | `…/VulKara/runtimes`, o la carpeta establecida en Ajustes |

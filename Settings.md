@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | **Diffusers (Apple GPU)** | ~0.9 GB | SD 1.x/2.x, SDXL, SD 3.5, FLUX.1, Chroma, FLUX.2, Qwen-Image and Qwen-Image 2.1, Z-Image, GGUF and FP8 files, LoRAs, ControlNet; also the importer, pose detection, photo restoration and the content filter. Qwen-Image 2.1 needs diffusers 0.41: a runtime installed before that says so and gets it with **Update** |
 | **MLX** | ~1 GB | FLUX models and Z-Image (as a repository, text to image), usually faster and leaner; Krea 2, Ideogram 4, FLUX 3 Image Klein and Fibo 2.0 for 16 GB Macs |
-| **ComfyUI** | ~1.5 GB | optional: Anima, Lumina 2, Pony V7, MOSS-Image, Fibo 2.0, Wan video, upscaling |
+| **ComfyUI** | ~1.5 GB | optional: Anima, Lumina 2, Pony V7, MOSS-Image, Ming-Image, Fibo 2.0, Wan video, upscaling |
 
 Each runtime is a separate Python environment in the runtimes folder. **Update** installs it again with the packages
 this VulKara version was tested with — every package at a fixed version, so a new release of one of them can not
@@ -177,6 +177,13 @@ chosen shows the message *was not given to the app: choose it again*.
 - **Previews of models and LoRAs** (no setting): at each start VulKara fetches the previews still missing from where the model or LoRA came from (Civitai, or Hugging Face: a picture of the repo or of its model card); no other server is asked, and a source without a picture is not asked again. Pictures from model cards go through the content filter first.
 - **Look for app updates every 15 minutes and runtime updates once a day**: on by default; see [Update check](#update-check) and [App updates](#app-updates). Off, **Check now**
   still asks when you want.
+- **Look once a day for newer versions of installed models**: on by default; see [Updates](Models#updates). It asks Hugging
+  Face for the repository and Civitai for the model ID of each model installed from there: they see which models you
+  have, nothing else is sent (no checksums, no file names). The Hugging Face token is only sent when a repository
+  refuses the request without it.
+- **Look once a week for newly published models**: off by default; see [Radar](Models#radar). It reads the public lists of
+  Hugging Face, Civitai and GitHub (mflux); nothing about you or your models is sent. **Check** on a card asks Hugging
+  Face about that one model.
 - **Prompt cache**: prompts encoded before are kept on this Mac (at most 2 GB, the least recently used go first), so
   a prompt used again needs no text encoder, also after a restart (Diffusers, and MLX models that load their text
   encoder only for new prompts on small Macs). The row shows its size; **Clear** removes it.

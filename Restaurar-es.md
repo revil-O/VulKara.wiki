@@ -113,6 +113,13 @@ interfaz web remota.
 Arrastra fotos a la página, o elige archivos o una carpeta entera con **Cargar fotos …** (después **Añadir fotos**).
 Elige una foto de la lista y cámbiala con los controles; la vista previa responde en una fracción de segundo.
 
+**Carpetas y teclas.** Una carpeta arrastrada o elegida aporta sus fotos, no las de sus subcarpetas; una sin fotos lo
+indica. VulKara solo recibe acceso a los archivos de las fotos, nunca a la carpeta. Con la lista enfocada, **↑** y **↓**
+eligen la foto anterior o siguiente (**Inicio** y **Fin** la primera y la última), **Supr** quita la elegida de la lista
+(nunca del disco) y la **barra espaciadora** la marca o desmarca; mientras escribes en un campo, como el nombre de un
+preajuste, las flechas se quedan en el campo. Un marco de recorte en el que has hecho clic se mueve con las flechas un
+1 % de la foto (con **⌥** un 0,2 %); con **⇧** las flechas cambian su tamaño.
+
 - **Auto** deja que macOS sugiera valores; se convierten en valores normales de los controles que puedes cambiar.
   **Restablecer** vuelve a los valores de la cámara, incluidos el recorte y el giro.
 - **Luz**: *Exposición*, *Contraste*, *Luces*, *Sombras* y *Recuperar luces* (necesita macOS 26 o posterior y una cámara
@@ -133,6 +140,10 @@ Elige una foto de la lista y cámbiala con los controles; la vista previa respon
 recibe (2), (3) … Toda la información de la cámara, incluida la ubicación GPS, se conserva en las fotos exportadas.
 Mientras se generan imágenes, la exportación espera (*Esperando a que
 terminen las imágenes …*) y después arranca; **Detener** la termina.
+
+Si algunas fotos no se pueden exportar (archivo dañado, carpeta llena o protegida), las demás se guardan igualmente; la
+página indica *n guardadas, m con error* con una lista de los archivos y los motivos, y la mantiene hasta la siguiente
+exportación. **Seguir con Restore** y **Seguir con Enhance** preguntan entonces si seguir solo con las guardadas.
 
 **Seguir con Restore** y **Seguir con Enhance** exportan primero y abren exactamente esos archivos allí como lote.
 Restore también escribe sus resultados en la carpeta de exportación (como Escaneos); los resultados de Enhance van al

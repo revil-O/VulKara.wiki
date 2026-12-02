@@ -146,3 +146,19 @@ imagem (um pôster de 768 px vai de −384 a 384); uma entrada é `text` (com o 
 
 Cole como prompt: a imagem segue as caixas. Imagem para imagem e LoRAs funcionam como nos outros modelos (o ComfyUI
 mapeia as camadas de uma LoRA nos arquivos fundidos do modelo).
+
+### Design e texto (Ming-Image)
+
+O Ming-Image 0.2 Design (inclusionAI, MIT) é feito para design: pôsteres, imagens de produto, rascunhos de interface e
+texto em imagens. Coloque cada palavra que deve aparecer entre aspas e diga o que ela é (título, subtítulo, botão) e
+como ela fica. Ele roda com o ComfyUI e os ajustes do fabricante, 12 passos e guidance 1 (portanto sem prompt negativo),
+em 1024 px em Macs com 16 ou 24 GB e em 2048 px a partir de 32 GB. Num Mac mini M4 com 16 GB uma imagem a 1024 px leva
+cerca de 7 minutos (cerca de 21,5 s por passo); lá o codificador de texto (12,8 GB) pode usar o swap enquanto lê um
+prompt novo, o que o cartão mostra com um **!** laranja e o trabalho anota. O mesmo prompt de novo é mais rápido.
+Imagem para imagem funciona: com força 0,5 ele mantém o layout da foto e muda a luz e a estação, com 0,8 pinta uma cena
+nova no mesmo layout. LoRAs não são oferecidas para o Ming-Image: as LoRAs dele não se distinguem das do Z-Image.
+
+Uma parte de imagem que você mesmo importa (um arquivo GGUF, o arquivo bf16 ou int8 da Comfy-Org) é reconhecida como
+Ming-Image e recebe o codificador de texto e o VAE do repositório da Comfy-Org. Arquivos do Ming que um VulKara anterior
+tomou por Z-Image são reclassificados como Ming-Image no próximo início: o codificador de texto e o VAE são baixados
+antes da primeira imagem, e as partes do Z-Image de que o modelo não precisa mais vão para a Lixeira.

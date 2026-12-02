@@ -112,6 +112,13 @@ remota.
 Arraste fotos para a página ou escolha arquivos ou uma pasta inteira com **Carregar fotos …** (depois **Adicionar
 fotos**). Escolha uma foto da lista e mude-a com os controles; a prévia acompanha em uma fração de segundo.
 
+**Pastas e teclas.** Uma pasta arrastada ou escolhida entrega as suas fotos, não as das subpastas; uma sem fotos avisa.
+O VulKara recebe acesso só aos arquivos das fotos, nunca à pasta. Com a lista em foco, **↑** e **↓** escolhem a foto
+anterior ou a seguinte (**Home** e **End** a primeira e a última), **Delete** tira a escolhida da lista (nunca do disco)
+e a **barra de espaço** a marca ou desmarca; enquanto você digita num campo, como o nome de uma predefinição, as setas
+ficam com o campo. Uma moldura de corte em que você clicou move-se com as setas 1 % da foto (com **⌥** 0,2 %); com **⇧**
+as setas mudam o tamanho dela.
+
 - **Auto** deixa o macOS sugerir valores; eles viram valores normais dos controles, que você pode mudar.
   **Redefinir** volta aos valores da câmera, incluindo corte e giro.
 - **Luz**: *Exposição*, *Contraste*, *Realces*, *Sombras* e *Recuperar realces* (precisa do macOS 26 ou mais novo e de
@@ -130,6 +137,10 @@ fotos**). Escolha uma foto da lista e mude-a com os controles; a prévia acompan
 → Pastas → *Pasta de exportação*, a mesma que Digitalizações usa). Um arquivo existente nunca é sobrescrito: o novo
 recebe (2), (3) … Todas as informações da câmera, inclusive a localização GPS, ficam nas fotos exportadas. Enquanto imagens estão sendo geradas, a exportação espera (*Esperando as
 imagens terminarem …*) e depois começa; **Parar** a encerra.
+
+Se algumas fotos não puderem ser exportadas (arquivo danificado, pasta cheia ou protegida), as outras são salvas mesmo
+assim; a página mostra *n salvas, m com falha* com uma lista dos arquivos e dos motivos e a mantém até a próxima
+exportação. **Continuar no Restore** e **Continuar no Enhance** perguntam então se devem seguir só com as salvas.
 
 **Continuar no Restore** e **Continuar no Enhance** exportam primeiro e abrem exatamente esses arquivos lá como lote. O
 Restore também grava seus resultados na pasta de exportação (como Digitalizações); os resultados do Enhance vão para o

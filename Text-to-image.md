@@ -141,3 +141,19 @@ the whole picture and one item per box. A box is `[top, left, bottom, right]` in
 
 Paste it as the prompt: the picture follows the boxes. Image to image and LoRAs work as with other models (ComfyUI
 maps a LoRA's layers onto the fused model files).
+
+### Design and text (Ming-Image)
+
+Ming-Image 0.2 Design (inclusionAI, MIT) is made for design: posters, product pictures, UI drafts and text in pictures.
+Put each word to render in quotes and say what it is (headline, subline, button) and how it looks. It runs on ComfyUI
+with the maker's settings, 12 steps and guidance 1 (so no negative prompt), at 1024 px on Macs with 16 or 24 GB and at
+2048 px from 32 GB. On a Mac mini M4 with 16 GB a picture at 1024 px takes about 7 minutes (about 21.5 s per step);
+there its text encoder (12.8 GB) may use the swap while it reads a new prompt, which the card shows with an orange **!**
+and the job notes. The same prompt again is quicker. Image to image works: at strength 0.5 it keeps the photo's layout
+and changes light and season, at 0.8 it paints a new scene in the same layout. LoRAs are not offered for Ming-Image:
+its LoRAs cannot be told apart from Z-Image's.
+
+An image part you import yourself (a GGUF file, Comfy-Org's bf16 or int8 file) is recognised as Ming-Image and gets
+the text encoder and VAE from Comfy-Org's repository. Ming files an earlier VulKara took for Z-Image are sorted to
+Ming-Image at the next start: the text encoder and VAE are downloaded before their first picture, and the Z-Image
+parts the model no longer needs go to the Trash.

@@ -147,3 +147,19 @@ escribir), `object` o `character`:
 
 Pégalo como prompt: la imagen sigue las cajas. Imagen a imagen y las LoRAs funcionan como con otros modelos (ComfyUI
 asigna las capas de una LoRA a los archivos fusionados del modelo).
+
+### Diseño y texto (Ming-Image)
+
+Ming-Image 0.2 Design (inclusionAI, MIT) está hecho para diseño: carteles, imágenes de producto, bocetos de interfaz y
+texto en imágenes. Pon cada palabra que deba aparecer entre comillas y di qué es (titular, subtítulo, botón) y cómo se
+ve. Funciona con ComfyUI y los ajustes del fabricante, 12 pasos y guidance 1 (así que sin prompt negativo), a 1024 px en
+Macs con 16 o 24 GB y a 2048 px desde 32 GB. En un Mac mini M4 con 16 GB una imagen a 1024 px tarda unos 7 minutos
+(unos 21,5 s por paso); allí su codificador de texto (12,8 GB) puede usar el swap mientras lee un prompt nuevo, lo que
+la tarjeta muestra con un **!** naranja y el trabajo anota. El mismo prompt otra vez va más rápido. Imagen a imagen
+funciona: con fuerza 0,5 conserva la composición de la foto y cambia la luz y la estación, con 0,8 pinta una escena
+nueva con la misma composición. Para Ming-Image no se ofrecen LoRAs: sus LoRAs no se distinguen de las de Z-Image.
+
+Una parte de imagen que importes tú (un archivo GGUF, el archivo bf16 o int8 de Comfy-Org) se reconoce como Ming-Image y
+recibe el codificador de texto y el VAE del repositorio de Comfy-Org. Los archivos de Ming que un VulKara anterior tomó
+por Z-Image se reclasifican como Ming-Image en el siguiente inicio: el codificador de texto y el VAE se descargan antes
+de su primera imagen, y las partes de Z-Image que el modelo ya no necesita van a la Papelera.

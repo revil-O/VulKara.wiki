@@ -5,7 +5,7 @@
 **Consejos** en la navegación reúne ayuda con los prompts y pautas: cómo se construye un prompt, anatomía creíble
 (manos, caras, ojos, poses), detalles y materiales, iluminación, cómo trabajar con LoRAs, complementos populares y lo
 que pide cada tipo de modelo (estilo de prompt, pasos, guidance, prompt negativo sí o no, tamaños), desde SD 1.5 hasta
-el vídeo de Wan 2.2, ERNIE-Image, MOSS-Image, Fibo 2.0, FLUX 3, Anima, Lumina 2 y AuraFlow (Pony V7).
+el vídeo de Wan 2.2, ERNIE-Image, MOSS-Image, Ming-Image, Fibo 2.0, FLUX 3, Anima, Lumina 2 y AuraFlow (Pony V7).
 
 - **Para tu modelo** va primero: los consejos para el modelo elegido en la página Texto.
 - **Buscar** encuentra los consejos que contienen todas las palabras escritas.

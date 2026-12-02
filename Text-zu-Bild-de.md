@@ -151,3 +151,20 @@ unten, rechts]` in Pixeln von der Bildmitte aus (ein Poster mit 768 px reicht vo
 
 Als Prompt einfügen: Das Bild folgt den Kästen. Bild zu Bild und LoRAs gehen wie bei anderen Modellen (ComfyUI
 bildet die Schichten einer LoRA auf die zusammengelegten Modelldateien ab).
+
+### Design und Text (Ming-Image)
+
+Ming-Image 0.2 Design (inclusionAI, MIT) ist für Gestaltung gemacht: Poster, Produktbilder, UI-Entwürfe und Text im
+Bild. Setz jedes Wort, das erscheinen soll, in Anführungszeichen und sag, was es ist (Überschrift, Unterzeile, Knopf)
+und wie es aussieht. Es läuft mit ComfyUI und den Einstellungen des Herstellers, 12 Schritte und Guidance 1 (also kein
+Negativ-Prompt), auf Macs mit 16 oder 24 GB bei 1024 px und ab 32 GB bei 2048 px. Auf einem Mac mini M4 mit 16 GB
+dauert ein Bild bei 1024 px etwa 7 Minuten (etwa 21,5 s pro Schritt); dort kann sein Text-Encoder (12,8 GB) beim Lesen
+eines neuen Prompts auslagern, das zeigt die Karte mit einem orangen **!**, und der Auftrag vermerkt es. Derselbe Prompt
+noch einmal geht schneller. Bild zu Bild funktioniert: Bei Stärke 0,5 behält es den Aufbau des Fotos und ändert Licht
+und Jahreszeit, bei 0,8 malt es eine neue Szene im selben Aufbau. LoRAs werden für Ming-Image nicht angeboten: Seine
+LoRAs lassen sich von denen für Z-Image nicht unterscheiden.
+
+Ein Bildteil, den du selbst importierst (eine GGUF-Datei, die bf16- oder int8-Datei von Comfy-Org), wird als Ming-Image
+erkannt und bekommt Text-Encoder und VAE aus dem Repository von Comfy-Org. Ming-Dateien, die ein früheres VulKara für
+Z-Image gehalten hat, werden beim nächsten Start zu Ming-Image umgeordnet: Text-Encoder und VAE werden vor ihrem ersten
+Bild geladen, und die Z-Image-Teile, die das Modell nicht mehr braucht, wandern in den Papierkorb.

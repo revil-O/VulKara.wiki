@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | **Diffusers (Apple GPU)** | ~0,9 GB | SD 1.x/2.x, SDXL, SD 3.5, FLUX.1, Chroma, FLUX.2, Qwen-Image y Qwen-Image 2.1, Z-Image, archivos GGUF y FP8, LoRAs, ControlNet; además el importador, la detección de poses, la restauración de fotos y el filtro de contenido. Qwen-Image 2.1 necesita diffusers 0.41: un runtime instalado antes lo indica y lo obtiene con **Actualizar** |
 | **MLX** | ~1 GB | Modelos FLUX y Z-Image (como repositorio, texto a imagen), normalmente más rápido y ligero; Krea 2, Ideogram 4, FLUX 3 Image Klein y Fibo 2.0 para Macs con 16 GB |
-| **ComfyUI** | ~1,5 GB | opcional: Anima, Lumina 2, Pony V7, MOSS-Image, Fibo 2.0, vídeo Wan, ampliación |
+| **ComfyUI** | ~1,5 GB | opcional: Anima, Lumina 2, Pony V7, MOSS-Image, Ming-Image, Fibo 2.0, vídeo Wan, ampliación |
 
 Cada runtime es un entorno de Python independiente en la carpeta de los runtimes. **Actualizar** lo vuelve a instalar
 con los paquetes con los que se probó esta versión de VulKara: cada paquete en una versión fija, así que una nueva
@@ -190,6 +190,13 @@ disponible; una que nunca se eligió muestra el mensaje *no se entregó a la app
 - **Vistas previas de modelos y LoRAs** (sin ajuste): en cada inicio VulKara obtiene las vistas previas que faltan del lugar de donde vino el modelo o la LoRA (Civitai, o Hugging Face: una imagen del repositorio o de su ficha del modelo); no se consulta ningún otro servidor, y una fuente sin imagen no se vuelve a consultar. Las imágenes de las fichas pasan antes por el filtro de contenido.
 - **Buscar actualizaciones de la app cada 15 minutos y de los runtimes una vez al día**: activado por defecto; consulta
   [Búsqueda de actualizaciones](#búsqueda-de-actualizaciones). Desactivado, **Comprobar ahora** sigue preguntando cuando quieras.
+- **Buscar una vez al día versiones más nuevas de los modelos instalados**: activado por defecto; ver
+  [Actualizaciones](Modelos-es#actualizaciones). Pregunta a Hugging Face por el repositorio y a Civitai por el ID de modelo de
+  cada modelo instalado desde allí: ven qué modelos tienes, no se envía nada más (ni sumas de comprobación ni nombres
+  de archivo). El token de Hugging Face solo se envía cuando un repositorio rechaza la petición sin él.
+- **Buscar una vez por semana modelos recién publicados**: desactivado por defecto; ver [Radar](Modelos-es#radar). Lee las
+  listas públicas de Hugging Face, Civitai y GitHub (mflux); no se envía nada sobre ti ni sobre tus modelos.
+  **Comprobar** en una tarjeta pregunta a Hugging Face por ese modelo.
 - **Caché de prompts**: los prompts ya codificados se guardan en este Mac (como máximo 2 GB, primero se van los que
   llevan más tiempo sin usarse), así un prompt usado de nuevo no necesita el codificador de texto, también tras un
   reinicio (Diffusers y los modelos MLX que en Macs pequeños cargan su codificador de texto solo para prompts nuevos).
