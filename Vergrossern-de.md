@@ -26,12 +26,28 @@ Linie die Lizenz, ihren Hinweis und die Quelle.
 | Werkzeug | Was es tut | Läuft auf | Größe · Lizenz |
 | --- | --- | --- | --- |
 | **Stürzende Linien** | richtet die stürzenden Linien von Gebäuden gerade, die von unten oder oben fotografiert wurden, ohne Modell; die leeren Ecken werden abgeschnitten. **Stärke** bestimmt, wie weit (70–90 % wirken oft natürlicher). Ein Foto ohne klare Senkrechten oder fast senkrecht nach oben aufgenommen bleibt, wie es ist | CPU | eingebaut · VulKara |
+| **Horizont** | richtet ein schiefes Foto gerade (Horizont, Ufer, Gebäude), ohne Modell. **Automatisch** misst die Schieflage aus den langen Linien des Fotos; ausgeschaltet stellst du den **Winkel** von Hand ein (±15°, Schritte von 0,1°). Ein Foto ohne klaren Horizont oder klare Senkrechten bleibt, wie es ist, und das Ergebnis sagt es | CPU | eingebaut · VulKara Einen dunstigen Horizont (grauer Himmel über grauem Meer) findet die Automatik oft nicht: dann den Winkel von Hand einstellen. |
+| **Objektivverzeichnung** | entfernt Tonnenverzeichnung (Weitwinkel, Action-Kameras) und Kissenverzeichnung, auch bei JPEG, HEIC und PNG, ohne RAW. **Automatisch** misst sie aus den langen geraden Linien des Fotos; ausgeschaltet stellt der Regler **Stärke** (−100 bis +100; 0 = nichts, plus = Tonne, minus = Kissen) sie von Hand ein. Ein Foto ohne lange gerade Linien bleibt, wie es ist; Fischaugen-Fotos sind dafür nicht gedacht | CPU | eingebaut · VulKara |
 | **Schärfen (NAFNet)** | entfernt Unschärfe aus verwackelten oder leicht unscharfen Fotos | CPU | 92 MB · MIT |
 | **Entrauschen (SCUNet)** | entfernt das Rauschen echter Fotos (hohe ISO, wenig Licht) | GPU | 72 MB · Apache-2.0 |
 | **Vergrößern ×4 (SwinIR)** | vergrößert echte Fotos auf das Vierfache und stellt feine Details neu her; ein Bild mit mehr als 2048 px an der längeren Seite wird zuerst auf 2048 verkleinert (der Hinweis zum Ergebnis sagt das), sodass Ergebnisse höchstens 8192 px erreichen | GPU | 67 MB · Apache-2.0 |
 | **JPEG-Bereinigung (FBCNN)** | entfernt die Blöcke und Säume starker JPEG-Kompression; ermittelt die Qualität selbst | GPU | 288 MB · Apache-2.0 |
 | **Hintergrund entfernen (BiRefNet)** | das Hauptmotiv auf transparentem Hintergrund oder seine Maske | CPU | 115 MB · MIT |
 | **Objekte auswählen (SAM 2.1)** | auf das klicken, was ausgewählt werden soll (⌥-Klick auf das, was nicht dazugehört) | CPU | 155 MB · Apache-2.0 |
+
+- **Ränder** (Stürzende Linien, Horizont und Objektivverzeichnung): Beim Drehen oder Entzerren eines Fotos bleiben leere
+  Ecken. **Zuschneiden** (Standard) schneidet sie weg, das Foto wird etwas kleiner. **Füllen** lässt LaMa, das Modell
+  aus Restaurieren, sie aus dem Bild malen; das geht bis etwa 12 % leerer Fläche, bei mehr wird zugeschnitten und das
+  Ergebnis sagt es (ebenso, wenn das Modell nicht geladen werden kann). LaMa wird beim ersten Einsatz einmal geladen
+  (0,2 GB). **Transparent** lässt die Ecken leer (ein PNG mit durchsichtigen Ecken); der Knopf **Ränder mit Bildmodell
+  füllen** unter dem Ergebnis öffnet dann [Inpainting](Inpainting-de#6-inpainting) mit dem Bild und den leeren Ecken als Maske.
+  Transparent gibt es für ein einzelnes Bild, nicht im Stapel. Füllen gelingt bei Himmel und ähnlichen Flächen gut;
+  bei Gebäuden am Bildrand kann die gefüllte Fläche milchig wirken, dann ist Zuschneiden oder ein Bildmodell besser.
+- **Automatisch** (Horizont, Objektivverzeichnung) arbeitet Bild für Bild, auch im Stapel; ein von Hand eingestellter
+  Winkel oder eine Stärke gilt für alle Bilder. Was gemessen wurde, steht im Hinweis des Ergebnisses (z. B. *Horizont
+  um 2,3° gedreht*).
+
+![Verbessern: Horizont, Objektivverzeichnung und Ränder](images/screenshots/de/enhance_geometry.jpg)
 
 - **Herunterladen** holt ein Werkzeug einmalig von seinem Herausgeber in einer festen, geprüften Version (ein Hugging-Face-Commit
   oder eine GitHub-Release-Datei mit ihrer Prüfsumme); alle sechs sind frei nutzbar, auch kommerziell. Das

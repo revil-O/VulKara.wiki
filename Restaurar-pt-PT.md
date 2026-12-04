@@ -91,6 +91,10 @@ moldura** desenha uma sobre uma fotografia que não foi encontrada (pode acontec
 branca). A margem branca de papel das cópias antigas é recortada juntamente com a tampa. Uma fotografia dividida em duas molduras (uma faixa clara atravessa-a): remova as duas
 e desenhe uma; duas fotografias a menos de um milímetro: desenhe uma moldura para cada.
 
+**Imagens e documentos fotografados.** Um quadro na parede, um cartaz, uma página sobre a mesa: **Fotografado …** (ao lado de **Carregar digitalizações …**), ou uma fotografia JPEG, PNG ou HEIC/HEIF de um telemóvel arrastada para a página, não é lida como digitalização de scanner de mesa mas como imagem fotografada. O VulKara procura a página como um quadrilátero e recorta-a como um retângulo reto num só passo. A moldura tem **quatro cantos que arrasta um a um**, e na app muda-se uma moldura entre *retângulo* e *quadrilátero*. A **Proporção** define a forma do resultado: *Como encontrado* (estimada a partir do próprio quadrilátero), *A4*, *A5*, *Carta*, *10 × 15* ou *Quadrado*. Dica: se a fotografia foi inclinada exatamente da frente para trás, a estimativa é incerta; escolha então um formato de papel. A página tem de se destacar do fundo e ocupar pelo menos cerca de um quinto da fotografia; se não for encontrada, ajuste a moldura manualmente.
+
+![Digitalizações: uma imagem fotografada](images/screenshots/pt-PT/scans_photographed.jpg)
+
 **Exportar tudo** guarda cada fotografia como PNG com o nome da sua digitalização, por exemplo *Álbum 3 – Fotografia
 1.png*, na pasta de exportação (Definições → Pastas → *Pasta de exportação*, por omissão `~/VulKara/scans`; Revelar usa a mesma pasta). Os
 números seguem o lugar das fotografias na digitalização, linha a linha de cima para baixo. Uma digitalização de 16 bits

@@ -93,6 +93,17 @@ auf weißem Deckel passieren). Ein weißer Papierrand alter Abzüge wird mit dem
 quer hindurch): beide entfernen, einen neuen ziehen; zwei Fotos mit weniger als etwa einem Millimeter Abstand: je einen
 Rahmen ziehen.
 
+**Abfotografierte Bilder und Dokumente.** Ein Bild an der Wand, ein Plakat, eine Seite auf dem Tisch: **Abfotografiert …**
+(neben **Scans laden …**) oder ein auf die Seite gezogenes JPEG-, PNG- oder HEIC/HEIF-Foto eines Handys wird nicht als
+Flachbett-Scan gelesen, sondern als abfotografiertes Bild. VulKara sucht die Seite als Viereck und schneidet sie in
+einem Schritt als gerades Rechteck aus. Der Rahmen hat **vier Ecken, die du einzeln ziehst**, und in der App schaltest
+du einen Rahmen zwischen *Rechteck* und *Viereck* um. Das **Seitenverhältnis** bestimmt die Form des Ergebnisses: *Wie
+gefunden* (aus dem Viereck selbst geschätzt), *A4*, *A5*, *Letter*, *10 × 15* oder *Quadrat*. Tipp: War das Foto genau
+von vorn nach hinten gekippt, ist die Schätzung unsicher; wähle dann ein Papierformat. Die Seite muss sich vom Untergrund
+abheben und mindestens etwa ein Fünftel des Fotos füllen; wird sie nicht gefunden, stellst du den Rahmen von Hand ein.
+
+![Scans: ein abfotografiertes Bild](images/screenshots/de/scans_photographed.jpg)
+
 **Alle exportieren** speichert jedes Foto als PNG mit dem Namen seines Scans, z. B. *Album 3 – Foto 1.png*, im
 Export-Ordner (Einstellungen → Ordner → *Export-Ordner*, Standard `~/VulKara/scans`; Entwickeln nutzt denselben Ordner). Die Nummern folgen der
 Lage der Fotos auf dem Scan, zeilenweise von oben. Ein 16-Bit-Scan ergibt 16-Bit-Fotos; DPI und Farbprofil bleiben

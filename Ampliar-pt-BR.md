@@ -25,12 +25,19 @@ detalhes, limites de tamanho e tamanho do download e, abaixo de uma linha, a lic
 | Ferramenta | O que faz | Roda em | Tamanho · licença |
 | --- | --- | --- | --- |
 | **Linhas convergentes** | endireita as verticais convergentes de prédios fotografados de baixo ou de cima, sem modelo; os cantos vazios são recortados. **Intensidade** define quanto (70–90 % costuma parecer mais natural). Uma foto sem verticais claras, ou tirada quase na vertical para cima, fica como está | CPU | embutida · VulKara |
+| **Horizonte** | endireita uma foto torta (horizonte, margem de água, edifícios), sem modelo. **Automático** mede a inclinação a partir das linhas longas da foto; desligado, você ajusta o **Ângulo** manualmente (±15°, passos de 0,1°). Uma foto sem horizonte claro nem verticais claras fica como está, e o resultado avisa | CPU | integrada · VulKara Um horizonte enevoado (céu cinza sobre mar cinza) muitas vezes não é encontrado: então ajuste o ângulo manualmente. |
+| **Distorção da lente** | remove a distorção de barril (grande-angulares, câmeras de ação) e de almofada, também em JPEG, HEIC e PNG, sem RAW. **Automático** a mede a partir das linhas retas longas da foto; desligado, o controle **Intensidade** (de −100 a +100; 0 = nada, mais = barril, menos = almofada) a ajusta manualmente. Uma foto sem linhas retas longas fica como está; fotos olho de peixe não são para isso | CPU | integrada · VulKara |
 | **Nitidez (NAFNet)** | remove o desfoque de fotos tremidas ou levemente fora de foco | CPU | 92 MB · MIT |
 | **Reduzir ruído (SCUNet)** | remove o ruído de fotos reais (ISO alto, pouca luz) | GPU | 72 MB · Apache-2.0 |
 | **Ampliar ×4 (SwinIR)** | amplia fotos reais quatro vezes e recria detalhes finos; uma imagem com mais de 2048 px no lado maior é primeiro reduzida a 2048 (a nota do resultado avisa isso), então os resultados chegam a no máximo 8192 px | GPU | 67 MB · Apache-2.0 |
 | **Limpeza de JPEG (FBCNN)** | remove os blocos e halos de compressão JPEG forte; detecta a qualidade sozinha | GPU | 288 MB · Apache-2.0 |
 | **Remover fundo (BiRefNet)** | o motivo principal sobre um fundo transparente, ou a máscara dele | CPU | 115 MB · MIT |
 | **Selecionar objetos (SAM 2.1)** | clique no que deve ser selecionado (⌥ + clique no que não faz parte) | CPU | 155 MB · Apache-2.0 |
+
+- **Bordas** (Linhas convergentes, Horizonte e Distorção da lente): ao girar ou endireitar uma foto ficam cantos vazios. **Cortar** (padrão) as corta, a foto fica um pouco menor. **Preencher** deixa o LaMa, o modelo de Restaurar, pintá-los a partir da imagem; funciona até cerca de 12 % de área vazia, com mais a foto é cortada e o resultado avisa (o mesmo se o modelo não puder ser carregado). O LaMa é baixado uma vez (0,2 GB) no primeiro uso. **Transparente** deixa os cantos vazios (um PNG com cantos transparentes); o botão **Preencher bordas com um modelo de imagem** sob o resultado abre então o [Inpainting](Inpainting-pt-BR#6-inpainting) com a imagem e os cantos vazios como máscara. Transparente é oferecido para uma só imagem, não em lote. Preencher funciona bem em céu e áreas semelhantes; em edifícios junto à borda a área preenchida pode parecer leitosa, e aí Cortar ou um modelo de imagem é melhor.
+- **Automático** (Horizonte, Distorção da lente) trabalha imagem a imagem, também em lote; um ângulo ou uma intensidade ajustados manualmente valem para todas as imagens. O que foi medido está na nota do resultado (por exemplo *Horizonte nivelado em 2,3°*).
+
+![Melhorar: Horizonte, Distorção da lente e Bordas](images/screenshots/pt-BR/enhance_geometry.jpg)
 
 - **Baixar** busca uma ferramenta uma única vez de quem a publica, numa versão fixa e verificada (um commit do Hugging
   Face ou um arquivo de release do GitHub com seu checksum); as seis são de uso livre, também comercial. O ícone da

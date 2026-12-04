@@ -265,12 +265,14 @@ checks the entry in the list. A model you installed is marked *Installed*. Entri
 it last looked. Without a connection the last list stays and the tab says that the last run found no connection. On a
 Mac mini M4 the first run took about 4 seconds and found 59 models.
 
+How far the radar looks back: the Hugging Face list of new models holds every text-to-image upload, LoRAs included (about 60 a day in December 2026), so the radar reads about the last 8 days of it, and new GGUF files (few LoRAs) for several weeks. *Recommended, tested on 24 GB* is green like *measured on 16 GB*, but outlined. When you check a model in the list, an open info window of it shows the result at once.
+
 ### Updates
 
 ![Model updates](images/screenshots/models_updates.jpg)
 
 **Updates** lists installed models, by the name the app shows for them, that have a newer version where they came from; the tab shows how many and when it last checked. It is on by
-default (Settings → Privacy) and checks once a day a few seconds after the start and after each import, never while
+default (Settings → Privacy) and checks once a day a few seconds after the start and after each import (then only the new model), never while
 pictures are made or something is installed; **Check now** asks at once. The first time you open the tab, a note says
 what is asked and links to the setting.
 

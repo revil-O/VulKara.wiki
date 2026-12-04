@@ -87,6 +87,17 @@ photo that was missed (a light photo on a white lid can be). A white paper borde
 lid. A photo split into two frames (a light band across it): remove both and draw one; two photos less
 than about a millimetre apart: draw one frame for each.
 
+**Photographed pictures and documents.** A picture on a wall, a poster, a page on the table: **Photographed …**
+(next to **Load scans …**), or a JPEG, PNG or HEIC/HEIF photo of a phone dropped onto the page, is not read as a flatbed
+scan but as a photographed picture. VulKara looks for the page as a quadrilateral and cuts it out as a straight
+rectangle in one step. The frame has **four corners you drag one by one**, and you switch a frame between *rectangle*
+and *quadrilateral* in the app. The **Aspect ratio** sets the shape of the result: *As found* (estimated from the
+quadrilateral itself), *A4*, *A5*, *Letter*, *10 × 15* or *Square*. Tip: if the photo was tilted exactly from front to
+back, the estimate is uncertain; then pick a paper size. The page must stand out from its background and fill at least
+about a fifth of the photo; if it is not found, set the frame by hand.
+
+![Scans: a photographed picture](images/screenshots/scans_photographed.jpg)
+
 **Export all** saves every photo as a PNG named after its scan, e.g. *Album 3 – Photo 1.png*, into the export folder
 (Settings → Folders → *Export folder*, by default `~/VulKara/scans`; Develop uses the same folder). The numbers follow the photos' places on the scan,
 row by row from the top. A 16-bit scan gives 16-bit photos; DPI and colour profile are kept. An existing file is

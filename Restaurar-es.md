@@ -90,6 +90,17 @@ marco** dibujas uno sobre una foto que no se encontró (puede pasar con una foto
 blanco de papel de las copias antiguas se recorta junto con la tapa. Una foto partida en dos marcos (una franja clara la cruza): quita ambos y dibuja uno; dos fotos
 a menos de un milímetro: dibuja un marco para cada una.
 
+**Imágenes y documentos fotografiados.** Un cuadro en la pared, un cartel, una página sobre la mesa: **Fotografiado …**
+(junto a **Cargar escaneos …**), o una foto JPEG, PNG o HEIC/HEIF de un móvil arrastrada a la página, no se lee como
+escaneo de escáner plano sino como imagen fotografiada. VulKara busca la página como un cuadrilátero y la recorta como
+un rectángulo recto en un solo paso. El marco tiene **cuatro esquinas que arrastras una a una**, y en la app cambias un
+marco entre *rectángulo* y *cuadrilátero*. La **Proporción** fija la forma del resultado: *Como se encontró* (estimada
+a partir del propio cuadrilátero), *A4*, *A5*, *Letter*, *10 × 15* o *Cuadrado*. Consejo: si la foto estaba inclinada
+justo de delante hacia atrás, la estimación es incierta; elige entonces un tamaño de papel. La página tiene que
+destacar del fondo y ocupar al menos una quinta parte de la foto; si no se encuentra, ajusta el marco a mano.
+
+![Escaneos: una imagen fotografiada](images/screenshots/es/scans_photographed.jpg)
+
 **Exportar todo** guarda cada foto como PNG con el nombre de su escaneo, p. ej. *Álbum 3 – Foto 1.png*, en la carpeta de
 exportación (Ajustes → Carpetas → *Carpeta de exportación*, por defecto `~/VulKara/scans`; Revelar usa la misma carpeta). Los números siguen el lugar de
 las fotos en el escaneo, fila por fila desde arriba. Un escaneo de 16 bits da fotos de 16 bits; se conservan los DPI y

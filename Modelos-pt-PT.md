@@ -280,13 +280,15 @@ lista. Um modelo instalado recebe a marca *Instalado*. As entradas ficam 60 dias
 pela última vez. Sem ligação, a última lista fica e o separador diz que a última pesquisa não encontrou ligação. Num Mac
 mini M4 a primeira pesquisa demorou cerca de 4 segundos e encontrou 59 modelos.
 
+Até onde o radar olha para trás: a lista de modelos novos do Hugging Face contém cada envio de texto para imagem, incluindo LoRAs (cerca de 60 por dia em dezembro de 2026); o radar lê dela aproximadamente os últimos 8 dias, e os ficheiros GGUF novos (poucos LoRAs) de várias semanas. *Recomendado, testado com 24 GB* é verde como *medido com 16 GB*, mas com contorno. Se verificares um modelo na lista, uma janela de informações aberta dele mostra o resultado de imediato.
+
 ### Atualizações
 
 ![Atualizações de modelos](images/screenshots/pt-PT/models_updates.jpg)
 
 **Atualizações** lista os modelos instalados (com o nome que a app mostra) que têm uma versão mais recente lá de onde vieram; o separador mostra
 quantos. Está ligado por predefinição (Definições → Privacidade) e verifica uma vez por dia, alguns segundos após o
-arranque e depois de cada importação, nunca enquanto se geram imagens ou se instala algo; **Verificar agora** pergunta
+arranque e depois de cada importação (então só o modelo novo), nunca enquanto se geram imagens ou se instala algo; **Verificar agora** pergunta
 de imediato. Da primeira vez que abres o separador, um aviso diz o que é consultado e leva à definição.
 
 - **Hugging Face**: um modelo só conta como atualizado quando um dos seus ficheiros de modelo mudou no repositório: a

@@ -285,13 +285,15 @@ markiert. Einträge bleiben 60 Tage. Der Tab zeigt, wann zuletzt gesucht wurde. 
 Liste, und der Tab sagt, dass der letzte Lauf keine Verbindung fand. Auf einem Mac mini M4 dauerte der erste Lauf
 etwa 4 Sekunden und fand 59 Modelle.
 
+Wie weit das Radar zurückschaut: Die Hugging-Face-Liste neuer Modelle enthält jeden Text-zu-Bild-Upload, auch LoRAs (im Dezember 2026 etwa 60 am Tag); das Radar liest davon etwa die letzten 8 Tage, neue GGUF-Dateien (kaum LoRAs) über mehrere Wochen. *Empfohlen, auf 24 GB getestet* ist grün wie *auf 16 GB gemessen*, aber umrandet. Prüfst du ein Modell in der Liste, zeigt ein offenes Infofenster dazu das Ergebnis sofort.
+
 ### Updates
 
 ![Modell-Updates](images/screenshots/de/models_updates.jpg)
 
 **Updates** listet installierte Modelle (unter dem Namen, den die App zeigt), die dort, woher sie kamen, eine neuere Fassung haben; der Tab zeigt ihre
 Anzahl. Es ist standardmäßig an (Einstellungen → Datenschutz) und prüft einmal täglich ein paar Sekunden nach dem
-Start und nach jedem Import, nie, während Bilder entstehen oder etwas installiert wird; **Jetzt prüfen** fragt sofort.
+Start und nach jedem Import (dann nur das neue Modell), nie, während Bilder entstehen oder etwas installiert wird; **Jetzt prüfen** fragt sofort.
 Beim ersten Öffnen des Tabs sagt ein Hinweis, was abgefragt wird, und verlinkt die Einstellung.
 
 - **Hugging Face**: Ein Modell gilt nur als aktualisiert, wenn sich eine seiner Modelldateien im Repository geändert
