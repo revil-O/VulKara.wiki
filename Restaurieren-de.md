@@ -127,12 +127,14 @@ in der App, nicht in der Remote-Web-Oberfläche.
 Zieh Fotos auf die Seite oder wähle mit **Fotos laden …** (später **Fotos hinzufügen**) Dateien oder einen ganzen
 Ordner. Wähle ein Foto in der Liste und ändere es mit den Reglern; die Vorschau folgt in Sekundenbruchteilen.
 
-**Ordner und Tasten.** Ein gezogener oder gewählter Ordner liefert seine Fotos, nicht die seiner Unterordner; einer
-ohne Fotos sagt das. VulKara bekommt nur Zugriff auf die Fotodateien selbst, nie auf den Ordner. Bei fokussierter Liste
+**Ordner und Tasten.** Ein gezogener oder gewählter Ordner liefert seine Fotos, nach Namen mit Zahlen sortiert (IMG_2
+vor IMG_10), nicht die seiner Unterordner; einer ohne Fotos sagt das. VulKara bekommt nur Zugriff auf die Fotodateien selbst, nie auf den Ordner. Bei fokussierter Liste
 wählen **↑** und **↓** das vorige oder nächste Foto (**Pos1** und **Ende** das erste und letzte), **Entf** nimmt das
-gewählte aus der Liste (nie von der Festplatte) und die **Leertaste** hakt es an oder ab; tippst du in einem Feld, etwa
+gewählte aus der Liste (nie von der Festplatte; **Widerrufen** in der Meldung holt es an seinen Platz zurück, mit Haken
+und Einstellungen) und die **Leertaste** hakt es an oder ab; tippst du in einem Feld, etwa
 dem Namen eines Presets, bleiben die Pfeiltasten beim Feld. Ein angeklickter Zuschnittrahmen bewegt sich mit den
-Pfeiltasten um 1 % des Fotos (mit **⌥** um 0,2 %); mit **⇧** ändern die Pfeiltasten stattdessen seine Größe.
+Pfeiltasten um 1 % des Fotos (mit **⌥** um 0,2 %); mit **⇧** ändern die Pfeiltasten stattdessen seine Größe, auch bei festem
+Seitenverhältnis.
 
 - **Auto** lässt macOS Werte vorschlagen; sie werden zu normalen Reglerwerten, die du ändern kannst. **Zurücksetzen**
   geht zurück zu den Werten der Kamera, Zuschnitt und Drehen eingeschlossen.
@@ -153,12 +155,14 @@ Der **Export** speichert die Fotos als JPEG (sRGB, Qualität 92) oder TIFF 16 Bi
 (Einstellungen → Ordner → *Export-Ordner*, derselbe Ordner wie bei Scans). Eine vorhandene Datei wird nie
 überschrieben: Die neue bekommt (2), (3) … Alle Fotoangaben der Kamera, auch der GPS-Ort, bleiben in den exportierten
 Fotos erhalten. Während Bilder erzeugt werden, wartet der
-Export (*Wartet, bis die Bilder fertig sind …*) und läuft danach los; **Stopp** beendet ihn.
+Export (*Wartet, bis die Bilder fertig sind …*) und läuft danach los; **Stopp** beendet ihn. Ein Foto, dessen Datei
+verschoben oder umbenannt wurde oder dessen Laufwerk nicht verbunden ist, meldet der Export sofort als *nicht gefunden*.
 
 Lassen sich einzelne Fotos nicht exportieren (beschädigte Datei, volles oder geschütztes Ziel), werden die übrigen
 trotzdem gespeichert; die Seite meldet *n gespeichert, m fehlgeschlagen* mit einer Liste der Dateien und Gründe und
 behält die Meldung bis zum nächsten Export. **Weiter zu Restore** und **Weiter zu Enhance** fragen dann erst, ob es nur
-mit den gespeicherten weitergehen soll.
+mit den gespeicherten weitergehen soll. Nach **Stopp** meldet die Seite *n gespeichert, m nicht exportiert* und listet
+die nicht exportierten Fotos; das Stoppen zählt nicht als Fehler, und die beiden Tasten fragen auch dann erst nach.
 
 **Weiter zu Restore** und **Weiter zu Enhance** exportieren zuerst und öffnen genau diese Dateien dort als Stapel.
 Restore schreibt seine Ergebnisse ebenfalls in den Export-Ordner (wie bei Scans); Ergebnisse von Enhance kommen wie

@@ -7,7 +7,7 @@
 | Runtime | Tamaño | Ejecuta |
 | --- | --- | --- |
 | **Diffusers (Apple GPU)** | ~0,9 GB | SD 1.x/2.x, SDXL, SD 3.5, FLUX.1, Chroma, FLUX.2, Qwen-Image y Qwen-Image 2.1, Z-Image, archivos GGUF y FP8, LoRAs, ControlNet; además el importador, la detección de poses, la restauración de fotos y el filtro de contenido. Qwen-Image 2.1 necesita diffusers 0.41: un runtime instalado antes lo indica y lo obtiene con **Actualizar** |
-| **MLX** | ~1 GB | Modelos FLUX y Z-Image (como repositorio, texto a imagen), normalmente más rápido y ligero; Krea 2, Ideogram 4, FLUX 3 Image Klein y Fibo 2.0 para Macs con 16 GB |
+| **MLX** | ~1 GB | Modelos FLUX y Z-Image (como repositorio, texto a imagen), normalmente más rápido y ligero; Krea 2, Ideogram 4, FLUX 3 Image Klein y Fibo 2.0 para Macs con 16 GB; paquetes listos en 4 bits de FLUX.2 [klein] 4B y Z-Image Turbo (solo texto a imagen); un Qwen-Image 2.1 importado por ti desde 36 GB (calculado, no medido) |
 | **ComfyUI** | ~1,5 GB | opcional: Anima, Lumina 2, Pony V7, MOSS-Image, Ming-Image, Fibo 2.0, vídeo Wan, ampliación |
 
 Cada runtime es un entorno de Python independiente en la carpeta de los runtimes. **Actualizar** lo vuelve a instalar

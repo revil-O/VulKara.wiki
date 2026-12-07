@@ -120,12 +120,13 @@ Arraste fotografias para a página ou escolha ficheiros ou uma pasta inteira com
 **Adicionar fotografias**). Escolha uma fotografia da lista e altere-a com os controlos; a pré-visualização acompanha
 numa fração de segundo.
 
-**Pastas e teclas.** Uma pasta arrastada ou escolhida dá as suas fotografias, não as das subpastas; uma sem fotografias
+**Pastas e teclas.** Uma pasta arrastada ou escolhida dá as suas fotografias, ordenadas pelo nome com números
+(IMG_2 antes de IMG_10), não as das subpastas; uma sem fotografias
 avisa. O VulKara recebe acesso só aos ficheiros das fotografias, nunca à pasta. Com a lista em foco, **↑** e **↓**
 escolhem a fotografia anterior ou a seguinte (**Home** e **End** a primeira e a última), **Delete** tira a escolhida da
-lista (nunca do disco) e a **barra de espaço** marca-a ou desmarca-a; enquanto escreve num campo, como o nome de uma
+lista (nunca do disco; **Desfazer** no aviso devolve-a ao seu lugar, com a marca e os ajustes) e a **barra de espaço** marca-a ou desmarca-a; enquanto escreve num campo, como o nome de uma
 predefinição, as setas ficam com o campo. Uma moldura de recorte em que clicou move-se com as setas 1 % da fotografia
-(com **⌥** 0,2 %); com **⇧** as setas alteram o seu tamanho.
+(com **⌥** 0,2 %); com **⇧** as setas alteram o seu tamanho, também com uma proporção fixa.
 
 - **Auto** deixa o macOS sugerir valores; passam a valores normais dos controlos, que pode alterar. **Repor** volta aos
   valores da câmara, incluindo recorte e rotação.
@@ -145,12 +146,14 @@ predefinição, as setas ficam com o campo. Uma moldura de recorte em que clicou
 (Definições → Pastas → *Pasta de exportação*, a mesma que as Digitalizações usam). Um ficheiro existente nunca é
 substituído: o novo recebe (2), (3) … Todas as informações da câmara, incluindo a localização GPS, ficam nas
 fotografias exportadas. Enquanto estão a ser geradas imagens, a exportação
-espera (*À espera que as imagens terminem …*) e depois arranca; **Parar** termina-a.
+espera (*À espera que as imagens terminem …*) e depois arranca; **Parar** termina-a. Uma fotografia cujo ficheiro foi movido ou mudou de nome, ou
+cujo disco não está ligado, é indicada de imediato como *não encontrada*.
 
 Se algumas fotografias não puderem ser exportadas (ficheiro danificado, pasta cheia ou protegida), as outras são
 guardadas na mesma; a página mostra *n guardadas, m com falha* com uma lista dos ficheiros e dos motivos e mantém-na
 até à próxima exportação. **Continuar no Restore** e **Continuar no Enhance** perguntam então se devem seguir só com as
-guardadas.
+guardadas. Depois de **Parar**, a página indica *n guardadas, m não exportadas* e lista as fotografias não exportadas;
+parar não conta como falha, e os dois botões também perguntam antes.
 
 **Continuar no Restore** e **Continuar no Enhance** exportam primeiro e abrem exatamente esses ficheiros lá como lote. O
 Restore também grava os seus resultados na pasta de exportação (como as Digitalizações); os resultados do Enhance vão

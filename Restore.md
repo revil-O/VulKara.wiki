@@ -120,12 +120,13 @@ camera models); a camera macOS does not know is reported clearly. The page is on
 Drop photos onto the page, or choose files or a whole folder with **Load photos …** (later **Add photos**). Pick a
 photo in the list and change it with the sliders; the preview follows within a fraction of a second.
 
-**Folders and keys.** A dropped or chosen folder gives its photos, not those of its subfolders; one without photos says
-so. Only the photo files themselves are opened to VulKara, never the folder. With the list focused, **↑** and **↓** pick
+**Folders and keys.** A dropped or chosen folder gives its photos, sorted by name with numbers (IMG_2 before IMG_10),
+not those of its subfolders; one without photos says so. Only the photo files themselves are opened to VulKara, never the folder. With the list focused, **↑** and **↓** pick
 the previous or next photo (**Home** and **End** the first and last), **Delete** removes the picked one from the list
-(never from the disk) and **Space** ticks or unticks it; while you type in a field, such as the preset name, the arrow
+(never from the disk; **Undo** in the note brings it back to its place, with its tick and settings) and **Space** ticks
+or unticks it; while you type in a field, such as the preset name, the arrow
 keys stay with the field. A crop frame you have clicked moves with the arrow keys by 1 % of the photo (**⌥** for 0.2 %);
-with **⇧** the arrow keys resize it instead.
+with **⇧** the arrow keys resize it instead, also with a fixed ratio.
 
 - **Auto** lets macOS suggest values; they become normal slider values you can change. **Reset** goes back to the
   camera's own values, crop and turn included.
@@ -143,11 +144,14 @@ with **⇧** the arrow keys resize it instead.
 **Export** saves the photos as JPEG (sRGB, quality 92) or TIFF 16 bit (Display P3) into the export folder (Settings →
 Folders → *Export folder*, the same folder Scans uses). An existing file is never overwritten: the new one gets (2),
 (3) … All photo information from the camera, including the GPS location, is kept in the exported photos. While pictures are being made the export waits (*Waiting until the pictures are done …*) and
-then runs; **Stop** ends it.
+then runs; **Stop** ends it. A photo whose file was moved or renamed, or whose disk is not connected, is reported at
+once as *not found*.
 
 If some photos cannot be exported (a damaged file, a full or protected folder), the others are still saved and the
 page says *n saved, m failed* with a list of the files and the reasons; it stays until the next export. **Continue in
-Restore** and **Continue in Enhance** then ask first whether to go on with the saved ones only.
+Restore** and **Continue in Enhance** then ask first whether to go on with the saved ones only. After **Stop** the page
+says *n saved, m not exported* and lists the photos not exported; stopping is not counted as a failure, and the two
+buttons ask first as well.
 
 **Continue in Restore** and **Continue in Enhance** export first and then open exactly those files there as a batch.
 Restore also writes its results into the export folder (like Scans); Enhance results go to the history as usual.
