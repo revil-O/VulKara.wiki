@@ -64,6 +64,10 @@ importe o modelo a partir do ficheiro em **Adicionar**. Cada importação regist
 (`imported_on`: um ID derivado do Mac, não o número de série nem o UUID, e a respetiva memória); as importações mais
 antigas são identificadas pela memória para a qual o plano foi feito.
 
+**Modelos incompletos.** Um modelo cuja pasta não tem ficheiros de pesos (uma importação cancelada ou ficheiros apagados) leva no cartão *Incompleto – importar de novo ou remover* com um **!** que dá o motivo; uma tarefa, um embutir ou um treino com ele é recusado com uma frase clara em vez de um erro do motor. **Importar de novo** e **Remover** funcionam como descrito acima; sem origem conhecida só há **Remover**. Um modelo cujos ficheiros estão num disco não ligado não é marcado.
+
+**Memória no limite.** O Qwen-Image 2.1 (Diffusers) num Mac de 16 GB leva a etiqueta *Memória no limite*: o plano de memória inclui o pico ao ler um prompt novo (medido cerca de 12,3 GB, [Medições](https://github.com/revil-O/VulKara/blob/main/docs/MEASUREMENTS.md) 7do), um pouco mais do que o plano deixa livre. O **!** explica, incluindo a conversão única para 8 bits no primeiro arranque, que usa o swap. Com 24 GB a etiqueta é calculada, não medida. Os modelos importados antes recebem-na pela verificação única da biblioteca no primeiro arranque desta versão.
+
 ### Famílias de modelos
 
 | Família | Runtime | Observações | Modelo / imagens para uso comercial |

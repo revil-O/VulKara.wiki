@@ -67,6 +67,10 @@ Entferne es und importiere das Modell aus seiner Datei unter **Hinzufügen**. Je
 gemacht wurde, in `model.json` (`imported_on`: eine aus dem Mac gebildete ID, nicht seine Seriennummer oder UUID, und
 sein Arbeitsspeicher); ältere Importe werden am Arbeitsspeicher erkannt, für den ihr Plan gemacht wurde.
 
+**Unvollständige Modelle.** Ein Modell, dessen Ordner keine Gewichtsdateien enthält (ein abgebrochener Import oder gelöschte Dateien), trägt auf seiner Karte *Unvollständig – erneut importieren oder entfernen* mit einem **!**, das den Grund nennt; ein Auftrag, ein Einbacken oder ein Training damit wird mit einem klaren Satz abgelehnt statt mit einem Engine-Fehler. **Erneut importieren** und **Entfernen** wirken wie oben beschrieben; ohne bekannte Quelle gibt es nur **Entfernen**. Ein Modell, dessen Dateien auf einem nicht angeschlossenen Laufwerk liegen, wird nicht markiert.
+
+**Speicher knapp.** Qwen-Image 2.1 (Diffusers) trägt auf einem Mac mit 16 GB die Marke *Speicher knapp*: Sein Speicherplan enthält die Spitze beim Lesen eines neuen Prompts (gemessen etwa 12,3 GB, [Messungen](https://github.com/revil-O/VulKara/blob/main/docs/MEASUREMENTS.md) 7do), etwas mehr, als der Plan frei lässt. Das **!** erklärt es, auch die einmalige Umwandlung in 8 Bit beim ersten Start, die den Swap nutzt. Bei 24 GB ist die Marke gerechnet, nicht gemessen. Früher importierte Modelle bekommen die Marke durch die einmalige Prüfung der Bibliothek beim ersten Start dieser Version.
+
 ### Modellfamilien
 
 | Familie | Runtime | Hinweise | Modell / Bilder kommerziell |

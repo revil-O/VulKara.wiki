@@ -128,6 +128,8 @@ or unticks it; while you type in a field, such as the preset name, the arrow
 keys stay with the field. A crop frame you have clicked moves with the arrow keys by 1 % of the photo (**⌥** for 0.2 %);
 with **⇧** the arrow keys resize it instead, also with a fixed ratio.
 
+**The photo list.** Each row has three controls next to each other, all named with the file name: the photo itself (opens it), a box to tick it and a button to remove it from the list; the list is no listbox, so VoiceOver and other screen readers reach every control with **Tab** and read its name. The keys above work as before.
+
 - **Auto** lets macOS suggest values; they become normal slider values you can change. **Reset** goes back to the
   camera's own values, crop and turn included.
 - **Light**: *Exposure*, *Contrast*, *Highlights*, *Shadows* and *Recover highlights* (needs macOS 26 or later and a

@@ -136,6 +136,8 @@ dem Namen eines Presets, bleiben die Pfeiltasten beim Feld. Ein angeklickter Zus
 Pfeiltasten um 1 % des Fotos (mit **⌥** um 0,2 %); mit **⇧** ändern die Pfeiltasten stattdessen seine Größe, auch bei festem
 Seitenverhältnis.
 
+**Die Fotoliste.** Jede Zeile hat drei Bedienelemente nebeneinander, alle mit dem Dateinamen benannt: das Foto selbst (öffnet es), ein Kästchen zum Anhaken und ein Knopf, der es aus der Liste nimmt; die Liste ist keine Listbox, darum erreichen VoiceOver und andere Screenreader jedes Element mit der **Tabulatortaste** und lesen seinen Namen vor. Die Tasten oben gelten wie bisher.
+
 - **Auto** lässt macOS Werte vorschlagen; sie werden zu normalen Reglerwerten, die du ändern kannst. **Zurücksetzen**
   geht zurück zu den Werten der Kamera, Zuschnitt und Drehen eingeschlossen.
 - **Licht**: *Belichtung*, *Kontrast*, *Lichter*, *Tiefen* und *Lichter zurückholen* (braucht macOS 26 oder neuer und

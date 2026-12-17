@@ -131,6 +131,8 @@ eligen la foto anterior o siguiente (**Inicio** y **Fin** la primera y la últim
 preajuste, las flechas se quedan en el campo. Un marco de recorte en el que has hecho clic se mueve con las flechas un
 1 % de la foto (con **⌥** un 0,2 %); con **⇧** las flechas cambian su tamaño, también con una proporción fija.
 
+**La lista de fotos.** Cada fila tiene tres controles juntos, todos con el nombre del archivo: la foto misma (la abre), una casilla para marcarla y un botón para quitarla de la lista; la lista no es un listbox, así que VoiceOver y otros lectores de pantalla llegan a cada control con **Tab** y leen su nombre. Las teclas de arriba funcionan como antes.
+
 - **Auto** deja que macOS sugiera valores; se convierten en valores normales de los controles que puedes cambiar.
   **Restablecer** vuelve a los valores de la cámara, incluidos el recorte y el giro.
 - **Luz**: *Exposición*, *Contraste*, *Luces*, *Sombras* y *Recuperar luces* (necesita macOS 26 o posterior y una cámara

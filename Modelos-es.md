@@ -62,6 +62,10 @@ importa el modelo desde su archivo en **Añadir**. Cada importación anota en `m
 (`imported_on`: un id derivado del Mac, no su número de serie ni su UUID, y su memoria); las importaciones más antiguas
 se identifican por la memoria para la que se hizo su plan.
 
+**Modelos incompletos.** Un modelo cuya carpeta no tiene archivos de pesos (una importación cancelada o archivos borrados) lleva en su tarjeta *Incompleto – importar de nuevo o eliminar* con un **!** que indica el motivo; un trabajo, un horneado o un entrenamiento con él se rechaza con una frase clara en lugar de un error del motor. **Importar de nuevo** y **Eliminar** funcionan como se describe arriba; sin un origen conocido solo hay **Eliminar**. Un modelo cuyos archivos están en una unidad no conectada no se marca.
+
+**Memoria justa.** Qwen-Image 2.1 (Diffusers) lleva en un Mac de 16 GB la etiqueta *Memoria justa*: su plan de memoria incluye el pico al leer un prompt nuevo (medido unos 12,3 GB, [Mediciones](https://github.com/revil-O/VulKara/blob/main/docs/MEASUREMENTS.md) 7do), algo más de lo que el plan deja libre. El **!** lo explica, también la conversión única a 8 bits en el primer inicio, que usa el swap. Con 24 GB la etiqueta es calculada, no medida. Los modelos importados antes la reciben con la comprobación única de la biblioteca en el primer inicio de esta versión.
+
 ### Familias de modelos
 
 | Familia | Runtime | Notas | Modelo / imágenes uso comercial |

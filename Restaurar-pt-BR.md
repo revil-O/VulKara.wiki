@@ -124,6 +124,8 @@ anterior ou a seguinte (**Home** e **End** a primeira e a última), **Delete** t
 ficam com o campo. Uma moldura de corte em que você clicou move-se com as setas 1 % da foto (com **⌥** 0,2 %); com **⇧**
 as setas mudam o tamanho dela, também com uma proporção fixa.
 
+**A lista de fotos.** Cada linha tem três controles lado a lado, todos com o nome do arquivo: a própria foto (abre-a), uma caixa para marcá-la e um botão para tirá-la da lista; a lista não é um listbox, então o VoiceOver e outros leitores de tela chegam a cada controle com **Tab** e leem o nome. As teclas acima funcionam como antes.
+
 - **Auto** deixa o macOS sugerir valores; eles viram valores normais dos controles, que você pode mudar.
   **Redefinir** volta aos valores da câmera, incluindo corte e giro.
 - **Luz**: *Exposição*, *Contraste*, *Realces*, *Sombras* e *Recuperar realces* (precisa do macOS 26 ou mais novo e de
