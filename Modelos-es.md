@@ -91,6 +91,7 @@ se identifican por la memoria para la que se hizo su plan.
 | AuraFlow, Pony V7 | ComfyUI; el repositorio Diffusers | en ComfyUI el transformer como GGUF (Q8_0 / Q4_0 de Pony); los prompts se rellenan hasta 768 tokens como en el workflow de Pony; unos 50 s por paso a 1024 px en un M2 con 24 GB; los repositorios (fal/AuraFlow-v0.3, purplesmartai/pony-v7-base) en Diffusers, allí en 8 bits con 16 GB; los LoRA para ComfyUI funcionan en ambos | con condiciones (Pony License) |
 | Wan 2.2 5B / 14B (vídeo) | ComfyUI | a partir de una imagen inicial | sí / sí (Apache 2.0) |
 | LTX-2.3 (vídeo con sonido) | MLX (ltx-2-mlx) | los archivos MLX de 4 bits de dgrauet (20,5 GB) y Gemma 3 12B como modelo auxiliar (8,1 GB); a partir del prompt o de una imagen inicial, 1–5 s a 24 fps, destilado a 8 + 3 pasos; unos 5 minutos para 2 s y 10 para 5 s a 896 × 512 en un Mac mini M4 con 16 GB, como mucho 9,6 GB | con condiciones (menos de 10 millones de dólares de ingresos) |
+| LTX-2.5 (vídeo con sonido) | MLX (ltx-2-mlx) | el paquete MLX de 4 bits de dgrauet (30,2 GB, de acceso restringido: aceptar la licencia en Hugging Face, token de acceso), con el codificador de texto Gemma 4 dentro; a partir del prompt o de una imagen inicial, 1–20 s o Automática, 24 o 30 fps, hasta 720p, destilado a 8 + 3 pasos; unos 5 minutos para 2 s, 8–10 para 5 s y 35–52 para 20 s (768 × 512 a 704 × 704) en un Mac mini M4 con 16 GB, como mucho 9,7 GB | con condiciones (LTX-2.x Community License, menos de 10 millones de dólares de ingresos) |
 
 La página Licencias contiene las condiciones completas. *Runtime preferido* en Ajustes decide entre Diffusers y MLX
 cuando ambos pueden ejecutar un modelo.
@@ -156,7 +157,7 @@ comparado con la memoria de este Mac, y su tamaño de descarga. Un modelo que ne
 
 | Grupo | Modelos |
 | --- | --- |
-| **Modelos base** | Stable Diffusion 1.5 (+ Inpainting), SD 2.1, SDXL 1.0 (+ Inpainting), SDXL Turbo, SD 3.5 Medium / Large, FLUX.1 schnell (4/8 bits), Chroma1-Flash (rápido), Z-Image-Turbo, ERNIE-Image-Turbo, MOSS-Image, Ming-Image 0.2 Design, Fibo 2.0 Edit Turbo, FLUX.2 [klein] 4B / 9B, FLUX.2 [klein] 4B (MLX, 4 bit), Z-Image Turbo (MLX, 4 bit), LTX-2.3 (vídeo) |
+| **Modelos base** | Stable Diffusion 1.5 (+ Inpainting), SD 2.1, SDXL 1.0 (+ Inpainting), SDXL Turbo, SD 3.5 Medium / Large, FLUX.1 schnell (4/8 bits), Chroma1-Flash (rápido), Z-Image-Turbo, ERNIE-Image-Turbo, MOSS-Image, Ming-Image 0.2 Design, Fibo 2.0 Edit Turbo, FLUX.2 [klein] 4B / 9B, FLUX.2 [klein] 4B (MLX, 4 bit), Z-Image Turbo (MLX, 4 bit), LTX-2.3 / LTX-2.5 (vídeo) |
 | **Modelos de la comunidad** | GonzaLomo Chroma, DreamShaper 8, Realistic Vision 5.1, Counterfeit, DreamShaper XL Turbo, Juggernaut XL v9, RealVisXL V5.0, Animagine XL 4.0, NoobAI-XL 1.1, JANKU Illustrious XL, Anima Turbo, NetaYume Lumina v4, MOSS-Image 8-step (DMD) … |
 | **Modelos explícitos** | solo aparecen cuando los desnudos están permitidos en Ajustes |
 
